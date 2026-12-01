@@ -249,6 +249,30 @@
     "note": ""
   },
   {
+    "area": "Independent checks",
+    "metric": "Hull extraction precision, blind sample 2039 (re-test after round 5 fixes; AI-labelled)",
+    "value": 1.0,
+    "ci95": [
+      0.968,
+      1.0
+    ],
+    "n": 118,
+    "method": "wilson",
+    "note": "200 contracts never checked before; rule output hidden from the labeller. Target >= 0.95: CI lower bound clears it."
+  },
+  {
+    "area": "Independent checks",
+    "metric": "Hull extraction recall, random half of blind sample 2039 (AI-labelled)",
+    "value": 0.773,
+    "ci95": [
+      0.566,
+      0.899
+    ],
+    "n": 22,
+    "method": "wilson",
+    "note": ""
+  },
+  {
     "area": "Encounters",
     "metric": "Straight-line alert precision, all traffic alerts (2024)",
     "value": 0.568,
@@ -299,7 +323,7 @@
   {
     "area": "Repair cost ledger",
     "metric": "Repair availabilities tied to one hull (closed)",
-    "value": 410,
+    "value": 411,
     "ci95": null,
     "n": null,
     "method": "count",
@@ -308,24 +332,24 @@
   {
     "area": "Repair cost ledger",
     "metric": "Median growth beyond base + options (closed availabilities)",
-    "value": 0.0853,
+    "value": 0.0854,
     "ci95": [
-      0.07,
+      0.071,
       0.1
     ],
-    "n": 410,
+    "n": 411,
     "method": "bootstrap",
     "note": "Descriptive only. Growth is in obligations, not costs."
   },
   {
     "area": "Repair cost ledger",
     "metric": "Share of closed availabilities that grew at all",
-    "value": 0.7122,
+    "value": 0.7129,
     "ci95": [
       0.667,
-      0.754
+      0.755
     ],
-    "n": 410,
+    "n": 411,
     "method": "wilson",
     "note": ""
   }

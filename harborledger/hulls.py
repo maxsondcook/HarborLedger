@@ -46,10 +46,10 @@ HULL_RE = re.compile(
 CLASS_REF_RE = re.compile(r"^\s*[-\s]?(?:CLASS|CL\b|FLIGHT|FLT)")
 # "USS ARLEIGH BURKE", "USNS RICHARD E. BYRD" - name runs until a stop token.
 NAME_RE = re.compile(L + r"(?P<pfx>USS|USNS|EX)[\s_\-:]+(?P<name>[A-Z][A-Z.' \-]{1,40}?)"
-                     r"(?=\s*(?:\(|\d|,|;|/|$|(?<![\s.][A-Z])\.(?:\s|$)|\s-\s|\s(?:FY|SRA|DSRA|EDSRA|PIA|DPIA|ROH|MTA|SIA|"
+                     r"(?=\s*(?:\(|\d|,|;|/|$|(?<![\s.][A-Z])\.(?:\s|$)|\s-|\s(?:FY|SRA|DSRA|EDSRA|PIA|DPIA|ROH|MTA|SIA|"
                      r"ISRA|CMAV|PMAV|DMP|RCOH|SSP|SERM|EOH|VOYAGE|MID|EMERGENT|CNO|DRY|DD\b|"
                      r"PSA|PMA|SELRES|AVAIL|REPAIR|CONUS|OCONUS|CODE|POP|IN\b|AT\b|FOR\b|AND\b|"
-                     r"PHASE|CLIN|MODERN|MAINT|OVERHAUL|SHIP\b|POST\b|SHAKEDOWN|PORT\b|STBD\b|STARBOARD\b|ARTICLE\b|ADVANCE|PLANNING|DOCKING|SHIPYARD|"
+                     r"PHASE|CLIN|MODERN|MAINT|OVERHAUL|SHIP\b|CAT\b|POST\b|SHAKEDOWN|PORT\b|STBD\b|STARBOARD\b|ARTICLE\b|ADVANCE|PLANNING|DOCKING|SHIPYARD|"
                      r"REGULAR|DOCKED|SELECTED|FISCAL|SSRA|DCMAV|LAY\b|EMERGENCY|MARUP|CATEGORY|DEPOT|RFP|DO\b|USS\b|USNS\b|"
                      r"JANUARY|FEBRUARY|MARCH|APRIL|MAY\b|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|"
                      r"NOVEMBER|DECEMBER|JAN\b|FEB\b|MAR\b|APR\b|JUN\b|JUL\b|AUG\b|SEP\b|OCT\b|"
@@ -89,7 +89,8 @@ RANGE_MAX = 10   # "T-AO 214 - 221" block buys (raised from 5 after blind sample
 
 def _prep(desc):
     """Upper-case and normalise spellings that would hide a designator ("YRBM(L)-46" -> "YRBML-46")."""
-    return desc.upper().replace("YRBM(L)", "YRBML")
+    t = desc.upper().replace("YRBM(L)", "YRBML")
+    return re.sub(r"JOINT HIGH SPEED VESSEL\s*(?=\d)", "JHSV ", t)   # spelled-out class name
 
 
 def _in_code(text, m):

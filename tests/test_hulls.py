@@ -26,7 +26,8 @@ def test_underscore_prefix_bug_fixed():
 def test_multi_hull_and_t_prefix():
     assert H("SSN 802 AND 803 LONG LEAD TIME MATERIAL") == ["SSN-802", "SSN-803"]
     assert H("USNS JOHN LEWIS (T-AO 205) PSA") == ["AO-205"]
-    assert H("JOINT HIGH SPEED VESSEL 11") == []  # spelled out: not a designator
+    # spelled out, it is still the class (JHSV -> EPF); changed 2026-12-01 after blind sample 2039
+    assert H("JOINT HIGH SPEED VESSEL 11") == ["EPF-11"]
     assert H("JHSV 11 LONG LEAD") == ["EPF-11"]
 
 
@@ -162,3 +163,13 @@ def test_round5_fixes_from_blind_sample_2037():
     assert [h for h, _ in hs("T-AO 214 - 221 DD&C BLOCK BUY")] == [f"AO-{n}" for n in range(214, 222)]
     assert hs("DETAIL DESIGN AND CONSTRUCTION OF LANDING CRAFT, UTILITY (LCU) 1700") in ([], [("LCU-1700", False)])
     assert hs("WORK ITEMS FOR USNS PATUXENT SHIP REPAIR") == [("AO-201", True)]
+
+
+def test_round6_fixes_from_blind_sample_2039():
+    g = hulls.Gazetteer()
+    g.add("AMELIA EARHART", "AKE-6", "curated")
+    g.add("MTW", "LCC-20", "curated")
+    hs = lambda d: [(x["hull"], x["confidence"] >= hulls.ASSERT_THRESHOLD) for x in hulls.resolve(d, g)]
+    assert hs("IGF::CL::IGF USNS AMELIA EARHART   CAT A FUNDING") == [("AKE-6", True)]
+    assert hs("USS MTW -ROH") == [("LCC-20", True)]
+    assert hs("JOINT HIGH SPEED VESSEL 11 LONG LEAD TIME MATERIAL UCA") == [("EPF-11", True)]

@@ -1,0 +1,60 @@
+{
+  "labeller": "AI labeller (blind: description only; rule output not shown)",
+  "adjudicated_items": [],
+  "precision_all_predictions": {
+    "precision": 1.0,
+    "precision_ci95": [
+      0.968,
+      1.0
+    ],
+    "tp": 118,
+    "fp": 0,
+    "pass": true
+  },
+  "recall_random_half": {
+    "recall": 0.773,
+    "recall_ci95": [
+      0.566,
+      0.899
+    ],
+    "tp": 17,
+    "fn": 5
+  },
+  "errors": [
+    [
+      "FN",
+      "N4523A23F1336",
+      "CG-65",
+      "",
+      "ACCOMPLISH WORK ITEMS FOR CHOSIN 3A3"
+    ],
+    [
+      "FN",
+      "N3220516C4301",
+      "AKE-6",
+      "",
+      "IGF::CL::IGF USNS AMELIA EARHART   CAT A FUNDING"
+    ],
+    [
+      "FN",
+      "N6817122C0007",
+      "LCC-20",
+      "",
+      "USS MTW -ROH"
+    ],
+    [
+      "FN",
+      "N0002416C2217",
+      "EPF-11",
+      "",
+      "JOINT HIGH SPEED VESSEL 11 LONG LEAD TIME MATERIAL UCA"
+    ],
+    [
+      "FN",
+      "N0002408C2110",
+      "CVN-78",
+      "",
+      "TAS::17 1611::TAS CVN 78 SHIP CONSTRUCTION"
+    ]
+  ]
+}

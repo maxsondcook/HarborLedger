@@ -54,14 +54,14 @@
       [
         "FN",
         "N0002408C4416",
-        "CVN-68",
+        "CVN-74",
         "",
         "EXECUTION PLANNING FOR CVN 72 FY09 PIA.  BASE AWARD FOR THE PLANNING AND ACCOMPLISHMENT OF"
       ],
       [
         "FN",
         "N0002408C4416",
-        "CVN-74",
+        "CVN-68",
         "",
         "EXECUTION PLANNING FOR CVN 72 FY09 PIA.  BASE AWARD FOR THE PLANNING AND ACCOMPLISHMENT OF"
       ]
@@ -99,14 +99,14 @@
       [
         "FN",
         "N0016721F0120",
-        "SSN-808",
+        "SSN-809",
         "",
         "SSN 807-809 FWD ASSEMBLY MATERIAL"
       ],
       [
         "FN",
         "N0016721F0120",
-        "SSN-809",
+        "SSN-808",
         "",
         "SSN 807-809 FWD ASSEMBLY MATERIAL"
       ],
@@ -226,14 +226,14 @@
       [
         "FN",
         "N4033926CF501",
-        "WPC-1144",
+        "WPC-1147",
         "",
         "USCGC GLEN HARRIS AND USCGC CLARENCE SUTPHIN QL3 FY26"
       ],
       [
         "FN",
         "N4033926CF501",
-        "WPC-1147",
+        "WPC-1144",
         "",
         "USCGC GLEN HARRIS AND USCGC CLARENCE SUTPHIN QL3 FY26"
       ],
@@ -452,14 +452,14 @@
       [
         "FN",
         "N0002416C2311",
-        "DDG-1000",
+        "DDG-1001",
         "",
         "DDG1000/1 CUT, FABRICATE&PREP SHIPMENT MAST"
       ],
       [
         "FN",
         "N0002416C2311",
-        "DDG-1001",
+        "DDG-1000",
         "",
         "DDG1000/1 CUT, FABRICATE&PREP SHIPMENT MAST"
       ],
@@ -644,7 +644,14 @@
       [
         "FN",
         "N0002424C2301",
-        "AO-215",
+        "AO-220",
+        "",
+        "T-AO 214 - 221 DD&C BLOCK BUY"
+      ],
+      [
+        "FN",
+        "N0002424C2301",
+        "AO-216",
         "",
         "T-AO 214 - 221 DD&C BLOCK BUY"
       ],
@@ -665,28 +672,21 @@
       [
         "FN",
         "N0002424C2301",
-        "AO-217",
-        "",
-        "T-AO 214 - 221 DD&C BLOCK BUY"
-      ],
-      [
-        "FN",
-        "N0002424C2301",
-        "AO-220",
-        "",
-        "T-AO 214 - 221 DD&C BLOCK BUY"
-      ],
-      [
-        "FN",
-        "N0002424C2301",
-        "AO-216",
-        "",
-        "T-AO 214 - 221 DD&C BLOCK BUY"
-      ],
-      [
-        "FN",
-        "N0002424C2301",
         "AO-221",
+        "",
+        "T-AO 214 - 221 DD&C BLOCK BUY"
+      ],
+      [
+        "FN",
+        "N0002424C2301",
+        "AO-215",
+        "",
+        "T-AO 214 - 221 DD&C BLOCK BUY"
+      ],
+      [
+        "FN",
+        "N0002424C2301",
+        "AO-217",
         "",
         "T-AO 214 - 221 DD&C BLOCK BUY"
       ],
@@ -703,6 +703,77 @@
         "LCU-1700",
         "regex_hull",
         "DETAIL DESIGN AND CONSTRUCTION OF LANDING CRAFT, UTILITY (LCU) 1700"
+      ]
+    ],
+    "pass": true
+  },
+  "hull_sample_2039.csv": {
+    "sample_file": "eval/hull_sample_2039.csv",
+    "precision": 1.0,
+    "precision_ci95": [
+      0.968,
+      1.0
+    ],
+    "recall": 0.959,
+    "recall_ci95": [
+      0.908,
+      0.983
+    ],
+    "tp": 118,
+    "fp": 0,
+    "fn": 5,
+    "by_method": {
+      "regex_hull": {
+        "correct": 73,
+        "n": 73,
+        "precision": 1.0
+      },
+      "gazetteer": {
+        "correct": 43,
+        "n": 43,
+        "precision": 1.0
+      },
+      "gazetteer_bare": {
+        "correct": 2,
+        "n": 2,
+        "precision": 1.0
+      }
+    },
+    "errors": [
+      [
+        "FN",
+        "N4523A23F1336",
+        "CG-65",
+        "",
+        "ACCOMPLISH WORK ITEMS FOR CHOSIN 3A3"
+      ],
+      [
+        "FN",
+        "N3220516C4301",
+        "AKE-6",
+        "",
+        "IGF::CL::IGF USNS AMELIA EARHART   CAT A FUNDING"
+      ],
+      [
+        "FN",
+        "N6817122C0007",
+        "LCC-20",
+        "",
+        "USS MTW -ROH"
+      ],
+      [
+        "FN",
+        "N0002416C2217",
+        "EPF-11",
+        "",
+        "JOINT HIGH SPEED VESSEL 11 LONG LEAD TIME MATERIAL UCA"
+      ],
+      [
+        "FN",
+        "N0002408C2110",
+        "CVN-78",
+        "",
+        "TAS::17 1611::TAS CVN 78 SHIP CONSTRUCTION"
       ]
     ],
     "pass": true
