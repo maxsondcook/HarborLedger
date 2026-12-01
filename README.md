@@ -51,7 +51,8 @@ Two things are built on the matched records. Both describe what happened; neithe
 | Raw records processed | 514.8 million, from five databases |
 | Ships after matching | 5,242 (4,124 found in two or more databases) |
 | Ship-position records matched to a Coast Guard record | 84% of 4,922 commercial ships; 180 of 180 hand-checked matches correct |
-| Hull numbers read from contract text | 26 of 26 correct on a hand-checked sample set aside until the rules were fixed |
+| Those matches checked on fields the rules never use (flag, ship type, length) | 98.7% have no unexplained disagreement, across all 4,117 matches |
+| Hull numbers read from contract text | 157 of 161 correct (97.5%) on a fresh 200-contract sample labelled blind by AI; 26 of 26 on an earlier hand-checked sample |
 | Award dollars matched to the right parent company | 98.7% |
 | Typical growth of a Navy repair period after award | **8.3%** (likely range 6.9–9.9%); 71% grow at all; one in ten grows 47% or more |
 | Simple collision warnings that came true (2025) | 57% of 865,576 |
@@ -63,12 +64,20 @@ Every number, its 95% confidence interval and how it was calculated are in
 
 Success targets were set before testing, and misses are reported instead of tuned away.
 
-- **The 180/180 check is not fully independent.** The reviewer compared the same fields the rule uses,
-  so it tests the rule's implementation more than true identity. A second check using fields the rule
-  ignores (length, tonnage, ship type) is planned.
-- **One person did the hand-checking.** No second labeller has confirmed the samples yet.
-- **The hull sample is small.** 26 of 26 correct still leaves a likely range of 87–100%, so it cannot yet
-  confirm the 95% target.
+- **The independent check found a real error, now fixed.** Comparing fields the rules never use showed
+  20 foreign ships linked to unrelated small U.S. boats in the vessel register (a foreign ship's Coast
+  Guard number can equal an unrelated U.S. official number). The register match now applies only to
+  U.S.-flagged ships. 54 smaller disagreements, mostly ships broadcasting a wrong type code, are listed
+  for review.
+- **No second person has checked the labels.** The first hand checks were done by one person and reused
+  the rules' own fields. The later checks avoid that (an automated comparison of unused fields, and a
+  blind AI labeller), but AI labels are not hand labels. In a blind review the AI reviewer confirmed 99
+  of 99 real matches, but it caught only 14 of 25 deliberately wrong pairs, so that review is weak
+  evidence on its own.
+- **The 95% hull target is still not confirmed.** 157 of 161 correct gives a likely range of 93.8–99.0%,
+  which dips below 95%. The errors: a dry dock ("DD1") read as a destroyer, old ship names mapped to newer
+  ships of the same name, and one self-contradicting description. Recall is 87%: Coast Guard cutters,
+  service craft, landing craft and "A & B" lists are missed.
 - **U.S. small boats match less often** (50%, against 95% for foreign ships). Many broadcast no call sign
   or international number, and the rules will not fall back to names.
 - **Only 7 of 254 Navy hulls match ship-position reports, by design.** All 7 are civilian-crewed supply
@@ -127,7 +136,7 @@ Requires Python 3.13 and Node 22.
 
 ```bash
 python3 -m pip install -r requirements-dev.txt
-python3 -I -m pytest tests -q          # 62 tests; needs no raw data
+python3 -I -m pytest tests -q          # 66 tests; needs no raw data
 npm --prefix site ci && npm --prefix site run dev   # site at http://localhost:5173/HarborLedger/
 ```
 
@@ -152,6 +161,9 @@ python3 -I run.py all            # tug-activity -> build -> growth -> encounters
 python3 -I run.py all --list     # show the 9 steps
 python3 -I run.py all --from export
 ```
+
+`run.py field-check` compares every Coast Guard match on fields the rules never use, and
+`run.py blind-samples` / `run.py score-blind` write and score the blind samples for an independent labeller.
 
 `run.py check` checks the graph's rules after each build: confidence in [0, 1], a licence and method on
 every link, no orphan links, ID-only match methods, and site counts that match the database. It exits

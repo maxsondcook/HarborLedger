@@ -126,5 +126,139 @@
       ]
     ],
     "pass": true
+  },
+  "hull_sample_2029.csv": {
+    "sample_file": "eval/hull_sample_2029.csv",
+    "precision": 0.975,
+    "precision_ci95": [
+      0.938,
+      0.99
+    ],
+    "recall": 0.94,
+    "recall_ci95": [
+      0.893,
+      0.967
+    ],
+    "tp": 157,
+    "fp": 4,
+    "fn": 10,
+    "by_method": {
+      "regex_hull": {
+        "correct": 103,
+        "n": 104,
+        "precision": 0.99
+      },
+      "gazetteer": {
+        "correct": 50,
+        "n": 53,
+        "precision": 0.943
+      },
+      "gazetteer_short": {
+        "correct": 4,
+        "n": 4,
+        "precision": 1.0
+      }
+    },
+    "errors": [
+      [
+        "FN",
+        "N5005422C0002",
+        "YFND-30",
+        "",
+        "USS DYNAMIC (AFDL-6) & BARGE (YFND-30) FY22 DPMA"
+      ],
+      [
+        "FN",
+        "N5523625F4004",
+        "CG-71",
+        "",
+        "C460A - AWARDING USS CAPE ST GEORGE DELIVERY ORDER"
+      ],
+      [
+        "FP",
+        "N4008522C0015",
+        "DD-1",
+        "regex_hull",
+        "BASE PRICE - DD1 CAISSON REPLACEMENT"
+      ],
+      [
+        "FN",
+        "N0002423C4424",
+        "DDG-95",
+        "",
+        "N00024-23-C-4424 USS CHUNG-HOON/USS JAMES E. WILLIAMS UNDEFINITIZED CONTRACT ACTION FOR PL"
+      ],
+      [
+        "FN",
+        "0006",
+        "LCS-1",
+        "",
+        "PLANNED MAINTENANCE LCS 1&3"
+      ],
+      [
+        "FN",
+        "N4034522F0202",
+        "AKE-10",
+        "",
+        "USNS MTA CHARLES DREW"
+      ],
+      [
+        "FP",
+        "N4002721F0011",
+        "ATF-171",
+        "gazetteer",
+        "USS SIOUX (LCS 11) PMAV OCONUS"
+      ],
+      [
+        "FP",
+        "N0002413C2112",
+        "CVN-80",
+        "gazetteer",
+        "USS ENTERPRISE (CVN 65) INACT ACCOMPLISH"
+      ],
+      [
+        "FP",
+        "N3220525C4008",
+        "AO-207",
+        "gazetteer",
+        "USNS EARL WARREN (T-AO 208) POST SHAKEDOWN AVAILIBILTY FISCAL YEAR 25"
+      ],
+      [
+        "FN",
+        "N4033926CF501",
+        "WPC-1144",
+        "",
+        "USCGC GLEN HARRIS AND USCGC CLARENCE SUTPHIN QL3 FY26"
+      ],
+      [
+        "FN",
+        "N4033926CF501",
+        "WPC-1147",
+        "",
+        "USCGC GLEN HARRIS AND USCGC CLARENCE SUTPHIN QL3 FY26"
+      ],
+      [
+        "FN",
+        "N0002417C2480",
+        "LCAC-109",
+        "",
+        "LCAC 109 AND 110 LONG LEAD TIME MATERIAL"
+      ],
+      [
+        "FN",
+        "N0002417C2480",
+        "LCAC-110",
+        "",
+        "LCAC 109 AND 110 LONG LEAD TIME MATERIAL"
+      ],
+      [
+        "FN",
+        "N4523A26C1001",
+        "YTT-10",
+        "",
+        "MAINTENANCE, REPAIR AND PRESERVATION OF YTT-10."
+      ]
+    ],
+    "pass": true
   }
 }

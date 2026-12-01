@@ -85,6 +85,9 @@ every source, in a way someone else can audit. Questions like:
 
 - **Identity at scale.** 514.8M raw records resolve into 5,242 vessels. Every merge goes through a
   tested rule on a stable ID, and the precision is published (180/180, 26/26, 7/7 call-sign agreement).
+- **Checked independently.** All 4,117 AIS-to-Coast-Guard matches were compared on fields no rule uses
+  (flag coded in the radio ID, ship type, length): 98.7% have no unexplained disagreement. A fresh
+  200-contract hull sample, labelled blind by AI, gave 157/161 correct (97.5%).
 - **Repair cost growth, for maintenance planning.** Finished non-nuclear Navy repair periods grow a
   median **8.3%** (95% CI 6.9–9.9%) beyond their original award and pre-priced options; 71% grow at all,
   and one in ten grows **47%** or more. Growth differs by type of repair, which is what a planner needs.
@@ -95,6 +98,13 @@ every source, in a way someone else can audit. Questions like:
 
 ## What failed, and what I did about it
 
+- **The independent check found 20 wrong register links.** A foreign ship's Coast Guard number can
+  equal an unrelated U.S. official number, so 20 foreign ships had been linked to small U.S. boats. The
+  register match now applies only to U.S.-flagged ships, with a test.
+- **The blind AI reviewer is weak evidence on its own.** It confirmed 99 of 99 real matches but caught
+  only 14 of 25 deliberately wrong pairs, because the hidden fields are coarse. It is reported, not
+  relied on. No second person has checked any labels.
+- **The 95% hull target is still not confirmed:** 157/161 gives a likely range of 93.8–99.0%.
 - **Hull extraction, development sample: 92.3%, below the 95% target.** Both errors were "DDG 51"
   used as a programme name rather than a ship. I fixed that, then scored the fix on a *new* sample
   drawn afterwards.
@@ -114,7 +124,7 @@ every source, in a way someone else can audit. Questions like:
   on held-out samples.
 - **Data engineering:** a data-source register enforced by tests, snapshot manifests with hashes and
   licences, resumable throttled downloads, caching, a one-command rebuild, integrity checks that fail
-  the build, and 62 unit tests.
+  the build, and 66 unit tests.
 - **Text extraction from messy government records**, evaluated on held-out samples.
 - **Geospatial and time-series processing at scale:** 514M AIS reports, resampling, a spatial grid for
   pair search and closest-point-of-approach maths.
@@ -131,8 +141,9 @@ every source, in a way someone else can audit. Questions like:
 
 - Get feedback from autonomy and port practitioners on the encounter dataset, and add higher-rate
   AIS to remove its interpolation label noise.
-- Make the match evaluation independent: a second labeller, and identity checked on fields the rules
-  don't use (length, tonnage, vessel type).
+- A second human labeller for the hull and match samples.
+- Fix the hull errors the fresh sample found (prefer an explicit hull number over a ship name that
+  several ships have carried; don't read "DD1" dry docks as destroyers), then re-test on a new sample.
 
 ---
 

@@ -1,0 +1,19 @@
+{
+  "labeller": "AI reviewer (blind: no names, call signs, IMO numbers or rule decision shown)",
+  "sample_file": "eval/matchcheck_2030_ai.csv",
+  "matches": 100,
+  "decoys": 25,
+  "matches_judged": 99,
+  "matches_cannot_tell": 1,
+  "matches_confirmed_same": 99,
+  "matches_flagged_different": 0,
+  "confirmed_rate": 1.0,
+  "confirmed_ci95": [
+    0.963,
+    1.0
+  ],
+  "decoys_caught": 14,
+  "decoys_judged": 25,
+  "decoy_catch_rate": 0.56,
+  "flagged_items": []
+}

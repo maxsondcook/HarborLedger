@@ -57,6 +57,102 @@
     "note": "7 of 254 hull articles; 0 conflicts. 147 have IDs not in the commercial AIS set."
   },
   {
+    "area": "Independent checks",
+    "metric": "AIS -> Coast Guard matches with no unexplained disagreement on flag, type or length",
+    "value": 0.987,
+    "ci95": [
+      0.983,
+      0.99
+    ],
+    "n": 4117,
+    "method": "wilson",
+    "note": "Fields no match rule uses. 54 unexplained disagreements are listed in eval/field_check_disagreements.csv for review; known conventions (re-flagging, charter boats, tug-plus-barge length) are counted as explained."
+  },
+  {
+    "area": "Independent checks",
+    "metric": "Raw agreement on flag (radio-ID country vs Coast Guard country)",
+    "value": 0.9327,
+    "ci95": [
+      0.924,
+      0.94
+    ],
+    "n": 3950,
+    "method": "wilson",
+    "note": "Before explaining known conventions."
+  },
+  {
+    "area": "Independent checks",
+    "metric": "Raw agreement on ship type (broadcast vs Coast Guard)",
+    "value": 0.9827,
+    "ci95": [
+      0.978,
+      0.986
+    ],
+    "n": 4049,
+    "method": "wilson",
+    "note": "Before explaining known conventions."
+  },
+  {
+    "area": "Independent checks",
+    "metric": "Raw agreement on length (broadcast vs U.S. register)",
+    "value": 0.9194,
+    "ci95": [
+      0.894,
+      0.939
+    ],
+    "n": 558,
+    "method": "wilson",
+    "note": "Before explaining known conventions."
+  },
+  {
+    "area": "Independent checks",
+    "metric": "Fresh blind sample: matches judged the same ship (AI reviewer)",
+    "value": 1.0,
+    "ci95": [
+      0.963,
+      1.0
+    ],
+    "n": 99,
+    "method": "wilson",
+    "note": "AI labels, not hand labels. Names, call signs, IMO and the rule's decision hidden. 1 of 100 had too little to judge."
+  },
+  {
+    "area": "Independent checks",
+    "metric": "Deliberately wrong pairs caught by the AI reviewer",
+    "value": 0.56,
+    "ci95": [
+      0.371,
+      0.733
+    ],
+    "n": 25,
+    "method": "wilson",
+    "note": "Shows whether the reviewer can tell a wrong pair from a right one."
+  },
+  {
+    "area": "Independent checks",
+    "metric": "Hull extraction precision, fresh 200-contract sample (AI-labelled)",
+    "value": 0.975,
+    "ci95": [
+      0.938,
+      0.99
+    ],
+    "n": 161,
+    "method": "wilson",
+    "note": "AI labels from the description only; rule output hidden. Target >= 0.95: not confirmed by the CI."
+  },
+  {
+    "area": "Independent checks",
+    "metric": "Hull extraction recall, random half of the fresh sample (AI-labelled)",
+    "value": 0.869,
+    "ci95": [
+      0.762,
+      0.932
+    ],
+    "n": 61,
+    "method": "wilson",
+    "note": ""
+  },
+  {
     "area": "Encounters",
     "metric": "Straight-line alert precision, all traffic alerts (2024)",
     "value": 0.568,

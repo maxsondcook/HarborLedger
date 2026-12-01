@@ -97,6 +97,48 @@ def encounter_rows():
     return rows
 
 
+def independent_rows():
+    """Checks that do not reuse the fields the match rules use (added 2026-11-30)."""
+    rows = []
+    p = os.path.join(EVAL, "field_check_results.json")
+    if os.path.exists(p):
+        f = _load("field_check_results.json")
+        n = f["matches_checked"]
+        k = f["matches_consistent_or_explained"]
+        rows.append(_row("Independent checks", "AIS -> Coast Guard matches with no unexplained disagreement on flag, type or length",
+                         round(k / n, 3), wilson(k, n), n, "wilson",
+                         f"Fields no match rule uses. {f['disagreements_unexplained']} unexplained disagreements are listed in "
+                         "eval/field_check_disagreements.csv for review; known conventions (re-flagging, charter boats, "
+                         "tug-plus-barge length) are counted as explained."))
+        for key, label in (("flag", "flag (radio-ID country vs Coast Guard country)"),
+                           ("ship_type", "ship type (broadcast vs Coast Guard)"),
+                           ("length", "length (broadcast vs U.S. register)")):
+            x = f["fields"][key]
+            rows.append(_row("Independent checks", f"Raw agreement on {label}", x["rate"], x["ci95"], x["comparable"],
+                             "wilson", "Before explaining known conventions."))
+    p = os.path.join(EVAL, "match_review_results.json")
+    if os.path.exists(p):
+        m = _load("match_review_results.json")
+        rows.append(_row("Independent checks", "Fresh blind sample: matches judged the same ship (AI reviewer)",
+                         m["confirmed_rate"], m["confirmed_ci95"], m["matches_judged"], "wilson",
+                         f"AI labels, not hand labels. Names, call signs, IMO and the rule's decision hidden. "
+                         f"{m['matches_cannot_tell']} of {m['matches']} had too little to judge."))
+        rows.append(_row("Independent checks", "Deliberately wrong pairs caught by the AI reviewer", m["decoy_catch_rate"],
+                         wilson(m["decoys_caught"], m["decoys_judged"]), m["decoys_judged"], "wilson",
+                         "Shows whether the reviewer can tell a wrong pair from a right one."))
+    p = os.path.join(EVAL, "hull_sample_2029_results.json")
+    if os.path.exists(p):
+        h = _load("hull_sample_2029_results.json")
+        pr, rc = h["precision_all_predictions"], h["recall_random_half"]
+        rows.append(_row("Independent checks", "Hull extraction precision, fresh 200-contract sample (AI-labelled)",
+                         pr["precision"], pr["precision_ci95"], pr["tp"] + pr["fp"], "wilson",
+                         "AI labels from the description only; rule output hidden. Target >= 0.95: "
+                         + ("CI lower bound clears it." if pr["precision_ci95"][0] >= 0.95 else "not confirmed by the CI.")))
+        rows.append(_row("Independent checks", "Hull extraction recall, random half of the fresh sample (AI-labelled)",
+                         rc["recall"], rc["recall_ci95"], rc["tp"] + rc["fn"], "wilson", ""))
+    return rows
+
+
 def ledger_rows():
     rows = []
     led = _load("ledger_results.json")
@@ -113,7 +155,7 @@ def ledger_rows():
 
 
 def build_table():
-    return entity_resolution_rows() + encounter_rows() + ledger_rows()
+    return entity_resolution_rows() + independent_rows() + encounter_rows() + ledger_rows()
 
 
 def _fmt(x):

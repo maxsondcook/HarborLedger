@@ -196,7 +196,10 @@ def export(out=OUT):
         _w(os.path.join(out, "ledger.json"), led)
     for src, dst in (("ledger_results.json", "ledger_summary.json"),
                      ("psix_match_results.json", "psix_match.json"),
-                     ("results.json", "identity_tests.json")):
+                     ("results.json", "identity_tests.json"),
+                     ("field_check_results.json", "field_check.json"),
+                     ("match_review_results.json", "match_review.json"),
+                     ("hull_sample_2029_results.json", "hull_check.json")):
         p = os.path.join(ROOT, "eval", src)
         if os.path.exists(p):
             shutil.copy(p, os.path.join(out, dst))

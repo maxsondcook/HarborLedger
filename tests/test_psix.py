@@ -74,3 +74,11 @@ def test_name_search_with_wrong_imo_does_not_link(fake_query):
 def test_callsign_with_no_hits_and_no_imo_is_unmatched(fake_query):
     r = psix.match_vessel({"mmsi": 1, "name": "SEA CHANGE", "call_sign": "WZZ9999", "imo": ""})
     assert r["rel"] is None and r["cs_hits"] == 0
+
+
+def test_official_number_join_only_for_us_flagged_records():
+    from harborledger.build import official_number_join_allowed
+    assert official_number_join_allowed("UNITED STATES")
+    assert official_number_join_allowed(None)                 # unknown country is not blocked
+    assert not official_number_join_allowed("MARSHALL ISLANDS")
+    assert not official_number_join_allowed("PANAMA")

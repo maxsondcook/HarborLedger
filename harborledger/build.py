@@ -246,6 +246,25 @@ def build_maritime(con):
     return stats
 
 
+def psix_countries():
+    """PSIX vessel id -> country, from the cached PSIX responses."""
+    import glob as _g
+    import json as _j
+    out = {}
+    for f in _g.glob(os.path.join(ROOT, "data", "raw", "psix", "*.json")):
+        try:
+            for r in _j.load(open(f)).get("results") or []:
+                out.setdefault(str(r.get("VesselId")), r.get("CountryLookupName"))
+        except (ValueError, AttributeError):
+            continue
+    return out
+
+
+def official_number_join_allowed(country):
+    """A U.S. official number can only identify a U.S.-flagged vessel. Unknown country is allowed."""
+    return not country or country.strip().upper() == "UNITED STATES"
+
+
 # ---- week 6 (site week 1): USCG register (MVUS) -> coastwise flags ----------------------
 def build_registry(con, edition="Jul24"):
     """Load MVUS editions and link vessels to them.
@@ -272,11 +291,19 @@ def build_registry(con, edition="Jul24"):
                     (vid, r["vessel_name"], None, r["service"], f"uscg_mvus_{edition}"))
         return vid
 
-    n_psix = n_cs = 0
+    # Official numbers exist only for U.S.-documented vessels. For foreign-flagged PSIX records the
+    # identification is an IMO or other number that can collide with an unrelated U.S. official
+    # number (found 2026-11-30 by the independent field check: 20 foreign ships had been linked
+    # to small U.S. boats). So the official-number join is limited to U.S.-flagged PSIX records.
+    country = psix_countries()
+    n_psix = n_cs = n_foreign_skipped = 0
     for r in con.execute("SELECT v.vessel_id, i.value FROM vessel v JOIN identifier i "
                          "ON i.vessel_id=v.vessel_id AND i.scheme='uscg_identification' "
                          "WHERE v.vessel_id LIKE 'psix:%'").fetchall():
         rec = by_on.get(r["value"])
+        if rec and not official_number_join_allowed(country.get(r["vessel_id"][5:])):
+            n_foreign_skipped += 1
+            continue
         if rec:
             cur.execute("INSERT INTO edge VALUES (?,?,?,?,?,?,?,?,?,?)", (
                 r["vessel_id"], "SAME_AS", add_node(rec), 0.99, "official_number",
@@ -318,4 +345,5 @@ def build_registry(con, edition="Jul24"):
            LEFT JOIN uscg_vessel r ON r.edition = '{edition}'
                 AND 'uscg:' || r.official_number = COALESCE(ua.uscg_node, ub.uscg_node);
     """)
-    return {"loaded": loaded, "psix_to_uscg": n_psix, "ais_to_uscg_by_callsign": n_cs}
+    return {"loaded": loaded, "psix_to_uscg": n_psix, "psix_foreign_not_joined": n_foreign_skipped,
+            "ais_to_uscg_by_callsign": n_cs}

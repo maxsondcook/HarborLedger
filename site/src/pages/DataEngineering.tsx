@@ -13,6 +13,13 @@ type Identity = {
   "hull_sample_2027.csv"?: HullTest;
 };
 type Psix = { correct: number; n: number; precision: number; precision_ci95: [number, number]; vessels: number; same_as: number; possible_same_as_held_back: number; recall_us: number; recall_foreign: number };
+type Rate = { agree: number; comparable: number; rate: number; ci95: [number, number] };
+type FieldCheck = { matches_checked: number; fields: { flag: Rate; ship_type: Rate; length: Rate };
+  matches_consistent_or_explained: number; share_consistent_or_explained: number; disagreements_unexplained: number; explained_by: Record<string, number> };
+type MatchReview = { matches: number; decoys: number; matches_judged: number; matches_confirmed_same: number; matches_flagged_different: number;
+  decoys_caught: number; decoys_judged: number; decoy_catch_rate: number };
+type HullCheck = { precision_all_predictions: { precision: number; precision_ci95: [number, number]; tp: number; fp: number };
+  recall_random_half: { recall: number; recall_ci95: [number, number]; tp: number; fn: number } };
 type EncVal = { n_sampled: number; n_comparable: number; median_abs_diff_m: number; p90_abs_diff_m: number; median_signed_diff_m: number; label_agreement: number; label_disagreements?: number; disagreements_within_100m_of_threshold?: number };
 type Enc = { definition: Record<string, string | number>; alert_precision_traffic: number; alert_precision_by_tcpa_min: Record<string, number> };
 
@@ -34,6 +41,9 @@ export default function DataEngineering() {
   const ev = useData<EncVal>(latest ? `encounter_validation_${latest}.json` : null);
   const en = useData<Enc>(latest ? `encounters_${latest}.json` : null);
   const h26 = id.data?.["hull_sample_2026.csv"], h27 = id.data?.["hull_sample_2027.csv"];
+  const fc = useData<FieldCheck>("field_check.json").data;
+  const mr = useData<MatchReview>("match_review.json").data;
+  const hc = useData<HullCheck>("hull_check.json").data;
 
   return (
     <>
@@ -144,7 +154,7 @@ export default function DataEngineering() {
             </tbody>
           </table>
         </div>
-        <p className="muted small">The hull and register labels were made by one person reading the source text; a second labeller has not checked them.</p>
+        <p className="muted small">The hull and register labels were made by one person reading the source text. See <a href="#/data" onClick={(e) => { e.preventDefault(); document.getElementById("independent")?.scrollIntoView({ behavior: "smooth" }); }}>independent checks</a> for the later checks that do not reuse the rules' fields.</p>
       </Section>
 
       <Section id="tests" title="4 · Checks (targets set before running)">
@@ -160,6 +170,49 @@ export default function DataEngineering() {
             </tbody>
           </table>
         </div>
+
+        <h3 id="independent">Independent checks (added after review)</h3>
+        <p className="small">
+          The hand checks above compared the same fields the match rules use, and one person did them. These checks avoid both problems.
+        </p>
+        <ul className="small">
+          {fc && (
+            <li>
+              <b>Every Coast Guard match, checked on fields the rules never use.</b> For all {num(fc.matches_checked)} accepted matches, the
+              flag coded in the radio ID was compared with the Coast Guard's country, the broadcast ship type with the Coast Guard's
+              service type, and (for U.S. ships) the broadcast length with the register's length. Raw agreement: flag{" "}
+              {pct(fc.fields.flag.rate, 1).replace("+", "")}, type {pct(fc.fields.ship_type.rate, 1).replace("+", "")}, length{" "}
+              {pct(fc.fields.length.rate, 1).replace("+", "")}. Most disagreements follow known conventions, each checked in the data:
+              ships that changed flag (their permanent IMO number still agrees), sportfishing charter boats broadcasting "fishing", and tugs
+              broadcasting tug-plus-barge length. {pct(fc.share_consistent_or_explained, 1).replace("+", "")} of matches have no unexplained
+              disagreement; the other {fc.disagreements_unexplained} (mostly ships broadcasting a wrong type code) are listed for review.
+            </li>
+          )}
+          <li>
+            <b>The check found a real error, now fixed.</b> 20 foreign ships had been linked to unrelated small U.S. boats in the vessel
+            register, because a foreign ship's Coast Guard number can equal an unrelated U.S. official number. The register match now
+            applies only to U.S.-flagged ships.
+          </li>
+          {mr && (
+            <li>
+              <b>Fresh blind review by an AI reviewer.</b> {mr.matches} new matches, mixed with {mr.decoys} deliberately wrong pairs, were
+              shown without names, call signs, ID numbers or the rule's decision. The reviewer judged {mr.matches_confirmed_same} of{" "}
+              {mr.matches_judged} real matches to be the same ship and flagged {mr.matches_flagged_different}. It caught{" "}
+              {mr.decoys_caught} of {mr.decoys_judged} wrong pairs ({pct(mr.decoy_catch_rate, 0).replace("+", "")}), so on its own it is weak
+              evidence: the hidden fields are coarse. These are AI labels, not hand labels.
+            </li>
+          )}
+          {hc && (
+            <li>
+              <b>Larger hull sample, labelled blind by AI.</b> 200 new contracts (half where the rules found a hull, half at random), with
+              the rules' answers hidden. Precision {hc.precision_all_predictions.tp}/{hc.precision_all_predictions.tp + hc.precision_all_predictions.fp}{" "}
+              ({pct(hc.precision_all_predictions.precision, 1).replace("+", "")}, likely range {ci(hc.precision_all_predictions.precision_ci95)}): above
+              the 95% target, but the range still dips below it. Recall on the random half {pct(hc.recall_random_half.recall, 0).replace("+", "")}.
+              The errors were a dry dock ("DD1") read as a destroyer, old ship names mapped to newer ships of the same name, and one
+              description that contradicts itself; misses were Coast Guard cutters, service craft, landing craft and "A &amp; B" lists.
+            </li>
+          )}
+        </ul>
       </Section>
 
       <Section id="misses" title="5 · What it misses">
@@ -170,7 +223,7 @@ export default function DataEngineering() {
           {tr.data?.funnel.bridge.outcomes && (
             <li><b>Navy hull ↔ position reports (limited by design):</b> of {tr.data.funnel.bridge.articles} ship articles checked, {tr.data.funnel.bridge.outcomes.linked ?? 0} matched, all civilian-crewed supply ships. {tr.data.funnel.bridge.outcomes.not_in_ais ?? 0} list IDs that are not in public position data, as expected for warships, and {tr.data.funnel.bridge.outcomes.no_ids ?? 0} give no ID numbers. The rule refuses to guess, so these stay unmatched.</li>
           )}
-          <li><b>One labeller:</b> the hand-checked samples were labelled by one person; a second labeller has not checked them.</li>
+          <li><b>No second human labeller:</b> the hand-checked samples were labelled by one person. The later checks are independent of the rules (an automated comparison of unused fields, and a blind AI labeller), but no second person has checked them.</li>
         </ul>
       </Section>
 

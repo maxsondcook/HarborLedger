@@ -1,0 +1,375 @@
+mmsi,method,imo_agree,flag_ais,flag_psix,flag_ok,type_ais,type_psix,type_ok,len_ais_m,len_register_m,len_ratio,len_ok,explanation
+367529240,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,18.0,11.5,1.57,False,unexplained
+367003000,callsign_gated,False,UNITED STATES,UNITED STATES,True,passenger,Passenger (Inspected),True,14.0,23.8,0.59,False,unexplained
+316002721,callsign_gated,False,CANADA,UNITED STATES,False,fishing,Commercial Fishing Vessel,True,20.0,,,,unexplained
+538010225,callsign_gated,True,MARSHALL ISLANDS,MARSHALL ISLANDS,True,fishing,Freight Ship,False,177.0,,,,unexplained
+352978260,callsign_gated,True,PANAMA,PANAMA,True,fishing,Freight Ship,False,177.0,,,,unexplained
+366840820,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,20.0,11.0,1.82,False,unexplained
+538008539,name_plus_imo,True,MARSHALL ISLANDS,MARSHALL ISLANDS,True,fishing,Freight Ship,False,225.0,,,,unexplained
+319061600,callsign_gated,True,,CAYMAN ISLANDS,,passenger,Recreational,False,81.0,,,,unexplained
+366786000,callsign_gated,False,UNITED STATES,UNITED STATES,True,passenger,Commercial Fishing Vessel,False,13.0,,,,unexplained
+338581000,callsign_gated,False,UNITED STATES,UNITED STATES,True,passenger,Passenger (Inspected),True,34.0,21.5,1.58,False,unexplained
+338492861,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Commercial Fishing Vessel,True,6.0,8.5,0.7,False,unexplained
+212583000,callsign_gated,True,CYPRUS,CYPRUS,True,fishing,Freight Ship,False,199.0,,,,unexplained
+376162280,callsign_gated,False,,UNITED STATES,,tug,Freight Ship,False,23.0,22.4,1.03,True,unexplained
+477464100,callsign_gated,True,HONG KONG,HONG KONG,True,fishing,Freight Ship,False,180.0,,,,unexplained
+538008812,callsign_gated,True,MARSHALL ISLANDS,MARSHALL ISLANDS,True,fishing,Tank Ship,False,183.0,,,,unexplained
+367080000,callsign_gated,False,UNITED STATES,UNITED STATES,True,passenger,Recreational,False,255.0,,,,unexplained
+368099340,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Commercial Fishing Vessel,True,12.0,27.0,0.44,False,unexplained
+636021241,callsign_gated,True,LIBERIA,LIBERIA,True,fishing,Freight Ship,False,176.0,,,,unexplained
+338691000,callsign_gated,False,UNITED STATES,UNITED STATES,True,passenger,Passenger (Inspected),True,40.0,27.3,1.47,False,unexplained
+366868740,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Commercial Fishing Vessel,True,28.0,15.0,1.86,False,unexplained
+319172900,callsign_gated,True,,CAYMAN ISLANDS,,tug,Recreational,False,64.0,,,,unexplained
+367169560,callsign_gated,False,UNITED STATES,UNITED STATES,True,passenger,Passenger (Inspected),True,15.0,19.0,0.79,False,unexplained
+338500194,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Commercial Fishing Vessel,True,30.0,9.8,3.08,False,unexplained
+368132000,callsign_gated,False,UNITED STATES,HONG KONG,False,passenger,Passenger (Inspected),True,45.0,,,,unexplained
+368389050,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Passenger (Inspected),False,19.0,18.8,1.01,True,unexplained
+367797020,callsign_gated,False,UNITED STATES,UNITED STATES,True,passenger,Commercial Fishing Vessel,False,24.0,23.6,1.02,True,unexplained
+308921000,callsign_gated,True,BAHAMAS,BAHAMAS,True,fishing,Freight Ship,False,199.0,,,,unexplained
+319271000,callsign_gated,True,,CAYMAN ISLANDS,,passenger,Recreational,False,69.0,,,,unexplained
+367380880,callsign_gated,False,UNITED STATES,UNITED STATES,True,passenger,Passenger (Inspected),True,74.0,34.3,2.16,False,unexplained
+368171260,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,18.0,24.6,0.73,False,unexplained
+338408093,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Recreational,False,12.0,12.2,0.99,True,unexplained
+319063100,callsign_gated,True,,CAYMAN ISLANDS,,passenger,Recreational,False,50.0,,,,unexplained
+366980220,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Towing Vessel,False,,28.6,,,unexplained
+367338120,callsign_gated,False,UNITED STATES,UNITED STATES,True,passenger,Recreational,False,29.0,29.2,0.99,True,unexplained
+368092620,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Commercial Fishing Vessel,True,41.0,24.3,1.69,False,unexplained
+367583000,callsign_gated,False,UNITED STATES,UNITED STATES,True,passenger,Recreational,False,24.0,24.8,0.97,True,unexplained
+636014525,callsign_gated,True,LIBERIA,LIBERIA,True,fishing,Freight Ship,False,,,,,unexplained
+368017310,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Commercial Fishing Vessel,True,85.0,26.0,3.27,False,unexplained
+367318340,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,30.0,17.8,1.68,False,unexplained
+368052510,callsign_gated,False,UNITED STATES,UNITED STATES,True,passenger,Passenger (Inspected),True,8.0,19.8,0.4,False,unexplained
+367396870,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Commercial Fishing Vessel,True,23.0,29.9,0.77,False,unexplained
+477708900,callsign_gated,True,HONG KONG,HONG KONG,True,fishing,Tank Ship,False,333.0,,,,unexplained
+369275000,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Commercial Fishing Vessel,True,9.0,15.4,0.58,False,unexplained
+636014705,callsign_gated,True,LIBERIA,LIBERIA,True,fishing,Freight Ship,False,189.0,,,,unexplained
+241653000,callsign_gated,True,GREECE,GREECE,True,fishing,Tank Ship,False,274.0,,,,unexplained
+367404790,callsign_gated,False,UNITED STATES,FRANCE,False,passenger,Passenger (Inspected),True,22.0,,,,unexplained
+255803260,callsign_gated,True,,PORTUGAL,,passenger,Freight Ship,False,318.0,,,,unexplained
+338354317,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,12.0,15.8,0.76,False,type: sportfishing charter or recreational boat broadcasting 'fishing'; unexplained
+338429919,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Recreational,False,8.0,11.1,0.72,False,type: sportfishing charter or recreational boat broadcasting 'fishing'; unexplained
+368045360,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Uninspected),False,14.0,13.4,1.04,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+366890950,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,22.0,22.1,1.0,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+368089620,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,28.0,24.2,1.16,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+368406170,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,27.0,24.3,1.11,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+368078070,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,23.0,22.6,1.02,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+366749640,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Recreational,False,22.0,22.8,0.97,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+338300574,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Uninspected),False,16.0,14.8,1.08,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+366788260,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Recreational,False,15.0,11.8,1.27,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+338680000,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Recreational,False,,25.3,,,type: sportfishing charter or recreational boat broadcasting 'fishing'
+368003000,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Recreational,False,,13.9,,,type: sportfishing charter or recreational boat broadcasting 'fishing'
+368347000,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,21.0,21.1,0.99,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+368189960,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,20.0,19.8,1.01,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+367394750,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Recreational,False,29.0,29.2,0.99,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+338093000,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,18.0,18.4,0.98,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+367310560,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,19.0,19.5,0.97,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+367740760,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,25.0,25.9,0.96,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+338139339,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Recreational,False,,12.8,,,type: sportfishing charter or recreational boat broadcasting 'fishing'
+366947140,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,13.0,10.8,1.2,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+368437000,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,23.0,23.4,0.98,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+367329980,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Recreational,False,11.0,11.9,0.92,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+368557000,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,17.0,15.8,1.07,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+369713000,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,23.0,20.9,1.1,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+538071416,callsign_gated,False,MARSHALL ISLANDS,MARSHALL ISLANDS,True,fishing,Recreational,False,12.0,,,,type: sportfishing charter or recreational boat broadcasting 'fishing'
+368151210,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,17.0,16.5,1.03,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+367034320,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,20.0,19.8,1.01,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+367533950,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,27.0,24.6,1.1,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+368001030,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Recreational,False,13.0,13.2,0.98,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+367016050,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,14.0,13.9,1.01,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+367155580,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Recreational,False,,14.3,,,type: sportfishing charter or recreational boat broadcasting 'fishing'
+367130150,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,30.0,25.7,1.17,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+367367590,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Recreational,False,12.0,12.1,0.99,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+367146720,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,24.0,22.1,1.09,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+338776000,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,24.0,21.6,1.11,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+368014440,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,22.0,21.6,1.02,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+366918840,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,13.0,12.8,1.01,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+367095040,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Passenger (Inspected),False,25.0,23.3,1.07,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+366877020,callsign_gated,False,UNITED STATES,UNITED STATES,True,fishing,Recreational,False,14.0,14.1,0.99,True,type: sportfishing charter or recreational boat broadcasting 'fishing'
+367740790,callsign_gated,False,UNITED STATES,UNITED STATES,True,tanker,Towing Vessel,False,153.0,33.9,4.51,False,length: tug broadcasting tug-plus-barge length; unexplained
+367362010,callsign_gated,False,UNITED STATES,UNITED STATES,True,tanker,Towing Vessel,False,184.0,43.9,4.19,False,length: tug broadcasting tug-plus-barge length; unexplained
+367452280,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,60.0,20.3,2.95,False,length: tug broadcasting tug-plus-barge length
+368025250,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,162.0,33.5,4.83,False,length: tug broadcasting tug-plus-barge length
+368006870,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,153.0,33.9,4.51,False,length: tug broadcasting tug-plus-barge length
+338616000,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,205.0,38.3,5.35,False,length: tug broadcasting tug-plus-barge length
+368020980,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,145.0,32.2,4.5,False,length: tug broadcasting tug-plus-barge length
+368173000,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,118.0,27.5,4.29,False,length: tug broadcasting tug-plus-barge length
+367677130,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,154.0,33.9,4.54,False,length: tug broadcasting tug-plus-barge length
+367748490,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,50.0,15.2,3.28,False,length: tug broadcasting tug-plus-barge length
+369567000,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,179.0,37.1,4.82,False,length: tug broadcasting tug-plus-barge length
+366341000,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,209.0,39.5,5.29,False,length: tug broadcasting tug-plus-barge length
+338899000,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,208.0,39.5,5.27,False,length: tug broadcasting tug-plus-barge length
+369703000,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,179.0,37.2,4.82,False,length: tug broadcasting tug-plus-barge length
+368278830,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,148.0,34.2,4.33,False,length: tug broadcasting tug-plus-barge length
+338066000,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,123.0,31.0,3.96,False,length: tug broadcasting tug-plus-barge length
+367646810,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,148.0,33.9,4.36,False,length: tug broadcasting tug-plus-barge length
+367004670,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,88.0,19.6,4.5,False,length: tug broadcasting tug-plus-barge length
+367771000,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,210.0,39.5,5.32,False,length: tug broadcasting tug-plus-barge length
+369580000,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,183.0,37.1,4.93,False,length: tug broadcasting tug-plus-barge length
+303668000,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,206.0,37.1,5.55,False,length: tug broadcasting tug-plus-barge length
+367303000,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,137.0,29.2,4.69,False,length: tug broadcasting tug-plus-barge length
+366904000,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,207.0,39.5,5.24,False,length: tug broadcasting tug-plus-barge length
+367707480,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,160.0,38.0,4.21,False,length: tug broadcasting tug-plus-barge length
+368013040,callsign_gated,False,UNITED STATES,UNITED STATES,True,tug,Towing Vessel,True,162.0,33.9,4.78,False,length: tug broadcasting tug-plus-barge length
+367664390,name_plus_imo,True,UNITED STATES,GIBRALTAR,False,fishing,Tank Ship,False,15.0,,,,flag: changed flag (the permanent IMO number agrees); unexplained
+338513497,callsign_gated,True,UNITED STATES,PANAMA,False,tug,Recreational,False,,,,,flag: changed flag (the permanent IMO number agrees); unexplained
+367616970,name_plus_imo,True,UNITED STATES,PANAMA,False,fishing,Freight Ship,False,,,,,flag: changed flag (the permanent IMO number agrees); unexplained
+477713100,callsign_gated,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+257953000,name_plus_imo,True,NORWAY,PANAMA,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+229765000,name_plus_imo,True,MALTA,MARSHALL ISLANDS,False,passenger,Passenger (Inspected),True,181.0,,,,flag: changed flag (the permanent IMO number agrees)
+636021856,name_plus_imo,True,LIBERIA,UNITED KINGDOM,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+563208400,name_plus_imo,True,SINGAPORE,HONG KONG,False,cargo,Freight Ship,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+563246400,name_plus_imo,True,SINGAPORE,PANAMA,False,cargo,Freight Ship,True,333.0,,,,flag: changed flag (the permanent IMO number agrees)
+477886900,name_plus_imo,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+352004681,name_plus_imo,True,PANAMA,MARSHALL ISLANDS,False,cargo,Freight Ship,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+354736000,callsign_gated,True,PANAMA,BAHAMAS,False,cargo,Freight Ship,True,196.0,,,,flag: changed flag (the permanent IMO number agrees)
+215251000,name_plus_imo,True,MALTA,PANAMA,False,cargo,Freight Ship,True,172.0,,,,flag: changed flag (the permanent IMO number agrees)
+477333600,callsign_gated,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+477686700,name_plus_imo,True,HONG KONG,BAHAMAS,False,cargo,Freight Ship,True,199.0,,,,flag: changed flag (the permanent IMO number agrees)
+477945200,callsign_gated,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,272.0,,,,flag: changed flag (the permanent IMO number agrees)
+210109000,name_plus_imo,True,CYPRUS,PORTUGAL,False,tanker,Tank Ship,True,185.0,,,,flag: changed flag (the permanent IMO number agrees)
+356391000,name_plus_imo,True,PANAMA,SINGAPORE,False,cargo,Freight Ship,True,183.0,,,,flag: changed flag (the permanent IMO number agrees)
+371919000,callsign_gated,True,PANAMA,BAHAMAS,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+352001258,name_plus_imo,True,PANAMA,SINGAPORE,False,cargo,Freight Ship,True,183.0,,,,flag: changed flag (the permanent IMO number agrees)
+538007510,callsign_gated,True,MARSHALL ISLANDS,LIBERIA,False,cargo,Freight Ship,True,200.0,,,,flag: changed flag (the permanent IMO number agrees)
+210909000,name_plus_imo,True,CYPRUS,MARSHALL ISLANDS,False,tanker,Tank Ship,True,333.0,,,,flag: changed flag (the permanent IMO number agrees)
+636093090,name_plus_imo,True,LIBERIA,PORTUGAL,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+538008631,callsign_gated,True,MARSHALL ISLANDS,LIBERIA,False,cargo,Freight Ship,True,199.0,,,,flag: changed flag (the permanent IMO number agrees)
+355768000,callsign_gated,True,PANAMA,KOREA,False,cargo,Freight Ship,True,199.0,,,,flag: changed flag (the permanent IMO number agrees)
+538006167,name_plus_imo,True,MARSHALL ISLANDS,KOREA,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+538010895,name_plus_imo,True,MARSHALL ISLANDS,LIBERIA,False,tanker,Tank Ship,True,336.0,,,,flag: changed flag (the permanent IMO number agrees)
+374767000,callsign_gated,True,PANAMA,MARSHALL ISLANDS,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+477224800,name_plus_imo,True,HONG KONG,BAHAMAS,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+232002990,callsign_gated,True,UNITED KINGDOM,BERMUDA,False,passenger,Passenger (Inspected),True,330.0,,,,flag: changed flag (the permanent IMO number agrees)
+477708100,name_plus_imo,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+311035600,name_plus_imo,True,BAHAMAS,LIBERIA,False,cargo,Freight Ship,True,190.0,,,,flag: changed flag (the permanent IMO number agrees)
+636021686,name_plus_imo,True,LIBERIA,PORTUGAL,False,tanker,Tank Ship,True,250.0,,,,flag: changed flag (the permanent IMO number agrees)
+636023801,name_plus_imo,True,LIBERIA,MALTA,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+352986140,callsign_gated,True,PANAMA,SINGAPORE,False,cargo,Freight Ship,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+538010856,name_plus_imo,True,MARSHALL ISLANDS,PANAMA,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+477102200,callsign_gated,True,HONG KONG,BAHAMAS,False,cargo,Freight Ship,True,199.0,,,,flag: changed flag (the permanent IMO number agrees)
+219383000,callsign_gated,True,DENMARK,SINGAPORE,False,tanker,Tank Ship,True,183.0,,,,flag: changed flag (the permanent IMO number agrees)
+249123000,name_plus_imo,True,MALTA,LIBERIA,False,cargo,Freight Ship,True,300.0,,,,flag: changed flag (the permanent IMO number agrees)
+538009120,name_plus_imo,True,MARSHALL ISLANDS,PANAMA,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+477266900,callsign_gated,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,334.0,,,,flag: changed flag (the permanent IMO number agrees)
+477372700,callsign_gated,True,HONG KONG,MARSHALL ISLANDS,False,tanker,Tank Ship,True,336.0,,,,flag: changed flag (the permanent IMO number agrees)
+303539000,callsign_gated,True,UNITED STATES,MEXICO,False,fishing,Commercial Fishing Vessel,True,31.0,,,,flag: changed flag (the permanent IMO number agrees)
+232058706,name_plus_imo,True,UNITED KINGDOM,HONG KONG,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+636016420,name_plus_imo,True,LIBERIA,JAPAN,False,cargo,Freight Ship,True,200.0,,,,flag: changed flag (the permanent IMO number agrees)
+563280900,name_plus_imo,True,SINGAPORE,HONG KONG,False,cargo,Freight Ship,True,260.0,,,,flag: changed flag (the permanent IMO number agrees)
+477871200,callsign_gated,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,366.0,,,,flag: changed flag (the permanent IMO number agrees)
+636025250,name_plus_imo,True,LIBERIA,HONG KONG,False,cargo,Freight Ship,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+441266000,callsign_gated,True,KOREA,LIBERIA,False,cargo,Freight Ship,True,304.0,,,,flag: changed flag (the permanent IMO number agrees)
+636023545,name_plus_imo,True,LIBERIA,SINGAPORE,False,cargo,Freight Ship,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+338296000,callsign_gated,True,UNITED STATES,MEXICO,False,fishing,Industrial Vessel,,37.0,,,,flag: changed flag (the permanent IMO number agrees)
+477846600,callsign_gated,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,366.0,,,,flag: changed flag (the permanent IMO number agrees)
+563220000,callsign_gated,True,SINGAPORE,LIBERIA,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+477444700,callsign_gated,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,179.0,,,,flag: changed flag (the permanent IMO number agrees)
+374581000,name_plus_imo,True,PANAMA,SINGAPORE,False,cargo,Freight Ship,True,182.0,,,,flag: changed flag (the permanent IMO number agrees)
+636021831,name_plus_imo,True,LIBERIA,MARSHALL ISLANDS,False,cargo,Freight Ship,True,212.0,,,,flag: changed flag (the permanent IMO number agrees)
+636024283,name_plus_imo,True,LIBERIA,MARSHALL ISLANDS,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+477945300,callsign_gated,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,366.0,,,,flag: changed flag (the permanent IMO number agrees)
+538011698,name_plus_imo,True,MARSHALL ISLANDS,HONG KONG,False,tanker,Tank Ship,True,333.0,,,,flag: changed flag (the permanent IMO number agrees)
+563019500,callsign_gated,True,SINGAPORE,DENMARK,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+368591000,name_plus_imo,True,UNITED STATES,SINGAPORE,False,cargo,Freight Ship,True,275.0,,,,flag: changed flag (the permanent IMO number agrees)
+538011725,name_plus_imo,True,MARSHALL ISLANDS,SINGAPORE,False,cargo,Freight Ship,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+563288700,name_plus_imo,True,SINGAPORE,HONG KONG,False,cargo,Freight Ship,True,209.0,,,,flag: changed flag (the permanent IMO number agrees)
+563284700,name_plus_imo,True,SINGAPORE,PANAMA,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+563285800,name_plus_imo,True,SINGAPORE,HONG KONG,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+563291100,name_plus_imo,True,SINGAPORE,CHINA,False,cargo,,,,,,,flag: changed flag (the permanent IMO number agrees)
+563284200,name_plus_imo,True,SINGAPORE,PANAMA,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+538011061,name_plus_imo,True,MARSHALL ISLANDS,PANAMA,False,cargo,Freight Ship,True,200.0,,,,flag: changed flag (the permanent IMO number agrees)
+563302700,name_plus_imo,True,SINGAPORE,HONG KONG,False,cargo,Freight Ship,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+563303700,name_plus_imo,True,SINGAPORE,HONG KONG,False,cargo,Freight Ship,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+563285500,callsign_gated,True,SINGAPORE,HONG KONG,False,cargo,Freight Ship,True,336.0,,,,flag: changed flag (the permanent IMO number agrees)
+538011697,name_plus_imo,True,MARSHALL ISLANDS,HONG KONG,False,tanker,Tank Ship,True,336.0,,,,flag: changed flag (the permanent IMO number agrees)
+636024944,callsign_gated,True,LIBERIA,PANAMA,False,cargo,Freight Ship,True,229.0,,,,flag: changed flag (the permanent IMO number agrees)
+311001624,name_plus_imo,True,BAHAMAS,HONG KONG,False,cargo,Freight Ship,True,199.0,,,,flag: changed flag (the permanent IMO number agrees)
+563286800,name_plus_imo,True,SINGAPORE,HONG KONG,False,cargo,Public Freight,True,368.0,,,,flag: changed flag (the permanent IMO number agrees)
+563278200,name_plus_imo,True,SINGAPORE,HONG KONG,False,cargo,Freight Ship,True,334.0,,,,flag: changed flag (the permanent IMO number agrees)
+636013689,callsign_gated,True,LIBERIA,CYPRUS,False,cargo,Freight Ship,True,333.0,,,,flag: changed flag (the permanent IMO number agrees)
+477921800,callsign_gated,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,272.0,,,,flag: changed flag (the permanent IMO number agrees)
+636022375,name_plus_imo,True,LIBERIA,MALTA,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+219156000,callsign_gated,True,DENMARK,SINGAPORE,False,tanker,Tank Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+366758000,callsign_gated,True,UNITED STATES,COMOROS,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+352003612,name_plus_imo,True,PANAMA,LIBERIA,False,tanker,Tank Ship,True,250.0,,,,flag: changed flag (the permanent IMO number agrees)
+477867800,callsign_gated,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,366.0,,,,flag: changed flag (the permanent IMO number agrees)
+441120000,callsign_gated,True,KOREA,PANAMA,False,cargo,Freight Ship,True,232.0,,,,flag: changed flag (the permanent IMO number agrees)
+636021805,name_plus_imo,True,LIBERIA,PANAMA,False,cargo,Freight Ship,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+372802000,callsign_gated,True,PANAMA,KOREA,False,cargo,Freight Ship,True,231.0,,,,flag: changed flag (the permanent IMO number agrees)
+477177400,callsign_gated,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+636020252,callsign_gated,True,LIBERIA,MARSHALL ISLANDS,False,cargo,Freight Ship,True,293.0,,,,flag: changed flag (the permanent IMO number agrees)
+477624100,name_plus_imo,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,366.0,,,,flag: changed flag (the permanent IMO number agrees)
+477319400,callsign_gated,True,HONG KONG,BAHAMAS,False,cargo,Freight Ship,True,200.0,,,,flag: changed flag (the permanent IMO number agrees)
+636024641,callsign_gated,True,LIBERIA,SWITZERLAND,False,cargo,Freight Ship,True,181.0,,,,flag: changed flag (the permanent IMO number agrees)
+538010641,name_plus_imo,True,MARSHALL ISLANDS,PANAMA,False,cargo,Freight Ship,True,200.0,,,,flag: changed flag (the permanent IMO number agrees)
+563210400,name_plus_imo,True,SINGAPORE,HONG KONG,False,cargo,Public Freight,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+477004100,callsign_gated,True,HONG KONG,MARSHALL ISLANDS,False,tanker,Tank Ship,True,333.0,,,,flag: changed flag (the permanent IMO number agrees)
+352001832,callsign_gated,True,PANAMA,SINGAPORE,False,cargo,Freight Ship,True,183.0,,,,flag: changed flag (the permanent IMO number agrees)
+538011085,name_plus_imo,True,MARSHALL ISLANDS,ISLE OF MAN,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+636023573,callsign_gated,True,LIBERIA,SINGAPORE,False,tanker,Tank Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+212824000,name_plus_imo,True,CYPRUS,LIBERIA,False,tanker,Tank Ship,True,340.0,,,,flag: changed flag (the permanent IMO number agrees)
+257248000,name_plus_imo,True,NORWAY,SINGAPORE,False,cargo,Freight Ship,True,228.0,,,,flag: changed flag (the permanent IMO number agrees)
+229857000,name_plus_imo,True,MALTA,BAHAMAS,False,passenger,Passenger (Inspected),True,292.0,,,,flag: changed flag (the permanent IMO number agrees)
+636022702,callsign_gated,True,LIBERIA,SINGAPORE,False,cargo,Freight Ship,True,235.0,,,,flag: changed flag (the permanent IMO number agrees)
+477183100,name_plus_imo,True,HONG KONG,MARSHALL ISLANDS,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+367119160,name_plus_imo,True,UNITED STATES,PANAMA,False,tug,Towing Vessel,True,35.0,,,,flag: changed flag (the permanent IMO number agrees)
+636019396,name_plus_imo,True,LIBERIA,HONG KONG,False,cargo,Freight Ship,True,229.0,,,,flag: changed flag (the permanent IMO number agrees)
+477945100,callsign_gated,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,366.0,,,,flag: changed flag (the permanent IMO number agrees)
+477441400,callsign_gated,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,337.0,,,,flag: changed flag (the permanent IMO number agrees)
+355663000,callsign_gated,True,PANAMA,MARSHALL ISLANDS,False,cargo,Freight Ship,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+353108000,callsign_gated,True,PANAMA,SINGAPORE,False,tanker,Tank Ship,True,159.0,,,,flag: changed flag (the permanent IMO number agrees)
+636016403,callsign_gated,True,LIBERIA,SINGAPORE,False,tanker,Tank Ship,True,183.0,,,,flag: changed flag (the permanent IMO number agrees)
+636023051,callsign_gated,True,LIBERIA,MARSHALL ISLANDS,False,tanker,Tank Ship,True,250.0,,,,flag: changed flag (the permanent IMO number agrees)
+538011138,name_plus_imo,True,MARSHALL ISLANDS,PANAMA,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+636020463,name_plus_imo,True,LIBERIA,SINGAPORE,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+249522000,name_plus_imo,True,MALTA,FRANCE,False,cargo,Freight Ship,True,348.0,,,,flag: changed flag (the permanent IMO number agrees)
+477931400,callsign_gated,True,HONG KONG,SINGAPORE,False,cargo,,,366.0,,,,flag: changed flag (the permanent IMO number agrees)
+440073000,callsign_gated,True,KOREA,PANAMA,False,cargo,Freight Ship,True,178.0,,,,flag: changed flag (the permanent IMO number agrees)
+538006102,callsign_gated,True,MARSHALL ISLANDS,KOREA,False,cargo,Freight Ship,True,200.0,,,,flag: changed flag (the permanent IMO number agrees)
+477907900,callsign_gated,True,HONG KONG,SINGAPORE,False,cargo,Public Freight,True,366.0,,,,flag: changed flag (the permanent IMO number agrees)
+352003403,name_plus_imo,True,PANAMA,SAINT VINCENT AND THE GRENADINES,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+538005981,name_plus_imo,True,MARSHALL ISLANDS,KOREA,False,cargo,Freight Ship,True,200.0,,,,flag: changed flag (the permanent IMO number agrees)
+477713600,callsign_gated,True,HONG KONG,MARSHALL ISLANDS,False,tanker,Tank Ship,True,333.0,,,,flag: changed flag (the permanent IMO number agrees)
+477764600,callsign_gated,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,366.0,,,,flag: changed flag (the permanent IMO number agrees)
+477347400,name_plus_imo,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,368.0,,,,flag: changed flag (the permanent IMO number agrees)
+352986159,name_plus_imo,True,PANAMA,SINGAPORE,False,cargo,Freight Ship,True,333.0,,,,flag: changed flag (the permanent IMO number agrees)
+372956000,callsign_gated,True,PANAMA,MARSHALL ISLANDS,False,tanker,Tank Ship,True,174.0,,,,flag: changed flag (the permanent IMO number agrees)
+477886200,name_plus_imo,True,HONG KONG,MARSHALL ISLANDS,False,cargo,Freight Ship,True,190.0,,,,flag: changed flag (the permanent IMO number agrees)
+248403000,name_plus_imo,True,MALTA,LIBERIA,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+636023252,name_plus_imo,True,LIBERIA,SINGAPORE,False,cargo,Freight Ship,True,366.0,,,,flag: changed flag (the permanent IMO number agrees)
+477348300,name_plus_imo,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,337.0,,,,flag: changed flag (the permanent IMO number agrees)
+477528400,name_plus_imo,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,333.0,,,,flag: changed flag (the permanent IMO number agrees)
+374438000,callsign_gated,True,PANAMA,JAPAN,False,cargo,Freight Ship,True,199.0,,,,flag: changed flag (the permanent IMO number agrees)
+563197500,name_plus_imo,True,SINGAPORE,PANAMA,False,cargo,Freight Ship,True,190.0,,,,flag: changed flag (the permanent IMO number agrees)
+372627000,name_plus_imo,True,PANAMA,KOREA,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+355029000,name_plus_imo,True,PANAMA,MARSHALL ISLANDS,False,cargo,Freight Ship,True,200.0,,,,flag: changed flag (the permanent IMO number agrees)
+372367000,callsign_gated,True,PANAMA,SINGAPORE,False,cargo,Freight Ship,True,336.0,,,,flag: changed flag (the permanent IMO number agrees)
+538008309,name_plus_imo,True,MARSHALL ISLANDS,CYPRUS,False,tanker,Tank Ship,True,333.0,,,,flag: changed flag (the permanent IMO number agrees)
+563157200,name_plus_imo,True,SINGAPORE,PANAMA,False,cargo,Freight Ship,True,235.0,,,,flag: changed flag (the permanent IMO number agrees)
+373119000,name_plus_imo,True,PANAMA,JAPAN,False,cargo,Freight Ship,True,335.0,,,,flag: changed flag (the permanent IMO number agrees)
+563205100,name_plus_imo,True,SINGAPORE,THAILAND,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+477198000,name_plus_imo,True,HONG KONG,BAHAMAS,False,cargo,Public Freight,True,199.0,,,,flag: changed flag (the permanent IMO number agrees)
+248296000,name_plus_imo,True,MALTA,LIBERIA,False,cargo,Freight Ship,True,190.0,,,,flag: changed flag (the permanent IMO number agrees)
+368473000,callsign_gated,True,UNITED STATES,MARSHALL ISLANDS,False,cargo,Freight Ship,True,200.0,,,,flag: changed flag (the permanent IMO number agrees)
+636023121,callsign_gated,True,LIBERIA,MARSHALL ISLANDS,False,tanker,Tank Ship,True,250.0,,,,flag: changed flag (the permanent IMO number agrees)
+352001128,name_plus_imo,True,PANAMA,SINGAPORE,False,tanker,Tank Ship,True,157.0,,,,flag: changed flag (the permanent IMO number agrees)
+373054000,name_plus_imo,True,PANAMA,MALTA,False,cargo,Freight Ship,True,179.0,,,,flag: changed flag (the permanent IMO number agrees)
+220413000,name_plus_imo,True,DENMARK,HONG KONG,False,cargo,Freight Ship,True,367.0,,,,flag: changed flag (the permanent IMO number agrees)
+357336000,name_plus_imo,True,PANAMA,MARSHALL ISLANDS,False,cargo,Freight Ship,True,179.0,,,,flag: changed flag (the permanent IMO number agrees)
+235103357,callsign_gated,True,UNITED KINGDOM,BERMUDA,False,passenger,Passenger (Inspected),True,288.0,,,,flag: changed flag (the permanent IMO number agrees)
+477723900,name_plus_imo,True,HONG KONG,PANAMA,False,cargo,Freight Ship,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+477202600,callsign_gated,True,HONG KONG,MARSHALL ISLANDS,False,tanker,Tank Ship,True,333.0,,,,flag: changed flag (the permanent IMO number agrees)
+477939800,name_plus_imo,True,HONG KONG,MARSHALL ISLANDS,False,tanker,Tank Ship,True,333.0,,,,flag: changed flag (the permanent IMO number agrees)
+538007405,callsign_gated,True,MARSHALL ISLANDS,LIBERIA,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+477430100,callsign_gated,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,368.0,,,,flag: changed flag (the permanent IMO number agrees)
+355006000,name_plus_imo,True,PANAMA,LIBERIA,False,cargo,Freight Ship,True,269.0,,,,flag: changed flag (the permanent IMO number agrees)
+477836900,name_plus_imo,True,HONG KONG,CHINA,False,cargo,,,330.0,,,,flag: changed flag (the permanent IMO number agrees)
+220596000,name_plus_imo,True,DENMARK,HONG KONG,False,cargo,Freight Ship,True,367.0,,,,flag: changed flag (the permanent IMO number agrees)
+477184900,callsign_gated,True,HONG KONG,MARSHALL ISLANDS,False,tanker,Tank Ship,True,331.0,,,,flag: changed flag (the permanent IMO number agrees)
+548910000,callsign_gated,True,PHILIPPINES,SINGAPORE,False,cargo,Freight Ship,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+538009734,name_plus_imo,True,MARSHALL ISLANDS,SINGAPORE,False,cargo,Freight Ship,True,167.0,,,,flag: changed flag (the permanent IMO number agrees)
+477023800,callsign_gated,True,HONG KONG,SINGAPORE,False,tanker,Tank Ship,True,237.0,,,,flag: changed flag (the permanent IMO number agrees)
+311070400,callsign_gated,True,BAHAMAS,LIBERIA,False,cargo,Freight Ship,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+311478000,callsign_gated,True,BAHAMAS,CYPRUS,False,passenger,Passenger (Inspected),True,312.0,,,,flag: changed flag (the permanent IMO number agrees)
+355222000,name_plus_imo,True,PANAMA,MARSHALL ISLANDS,False,cargo,Freight Ship,True,199.0,,,,flag: changed flag (the permanent IMO number agrees)
+372104000,name_plus_imo,True,PANAMA,LIBERIA,False,cargo,Freight Ship,True,336.0,,,,flag: changed flag (the permanent IMO number agrees)
+338679000,callsign_gated,True,UNITED STATES,MALTA,False,cargo,Freight Ship,True,300.0,,,,flag: changed flag (the permanent IMO number agrees)
+538004536,callsign_gated,True,MARSHALL ISLANDS,MALTA,False,tanker,Tank Ship,True,183.0,,,,flag: changed flag (the permanent IMO number agrees)
+477906700,callsign_gated,True,HONG KONG,MARSHALL ISLANDS,False,tanker,Tank Ship,True,333.0,,,,flag: changed flag (the permanent IMO number agrees)
+636022875,name_plus_imo,True,LIBERIA,MALTA,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+240681000,name_plus_imo,True,GREECE,MARSHALL ISLANDS,False,tanker,Tank Ship,True,228.0,,,,flag: changed flag (the permanent IMO number agrees)
+538005269,callsign_gated,True,MARSHALL ISLANDS,LIBERIA,False,tanker,Tank Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+338430168,name_plus_imo,True,UNITED STATES,NIGERIA,False,fishing,Commercial Fishing Vessel,True,20.0,,,,flag: changed flag (the permanent IMO number agrees)
+367578740,callsign_gated,True,UNITED STATES,MALTA,False,cargo,Freight Ship,True,277.0,,,,flag: changed flag (the permanent IMO number agrees)
+477076500,name_plus_imo,True,HONG KONG,BAHAMAS,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+477201100,callsign_gated,True,HONG KONG,MARSHALL ISLANDS,False,tanker,Tank Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+357983000,callsign_gated,True,PANAMA,MARSHALL ISLANDS,False,cargo,Freight Ship,True,179.0,,,,flag: changed flag (the permanent IMO number agrees)
+374696000,callsign_gated,True,PANAMA,MARSHALL ISLANDS,False,cargo,Freight Ship,True,230.0,,,,flag: changed flag (the permanent IMO number agrees)
+357441000,callsign_gated,True,PANAMA,MARSHALL ISLANDS,False,tanker,Tank Ship,True,174.0,,,,flag: changed flag (the permanent IMO number agrees)
+303340000,callsign_gated,True,UNITED STATES,MALTA,False,cargo,Freight Ship,True,300.0,,,,flag: changed flag (the permanent IMO number agrees)
+311000742,name_plus_imo,True,BAHAMAS,MARSHALL ISLANDS,False,tanker,Tank Ship,True,336.0,,,,flag: changed flag (the permanent IMO number agrees)
+538005415,callsign_gated,True,MARSHALL ISLANDS,PANAMA,False,tanker,Tank Ship,True,183.0,,,,flag: changed flag (the permanent IMO number agrees)
+373485000,name_plus_imo,True,PANAMA,JAPAN,False,cargo,Freight Ship,True,335.0,,,,flag: changed flag (the permanent IMO number agrees)
+372955000,callsign_gated,True,PANAMA,LIBERIA,False,cargo,Freight Ship,True,293.0,,,,flag: changed flag (the permanent IMO number agrees)
+477166300,callsign_gated,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,336.0,,,,flag: changed flag (the permanent IMO number agrees)
+303352000,callsign_gated,True,UNITED STATES,MALTA,False,cargo,Freight Ship,True,299.0,,,,flag: changed flag (the permanent IMO number agrees)
+538006227,callsign_gated,True,MARSHALL ISLANDS,KOREA,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+371103000,callsign_gated,True,PANAMA,LIBERIA,False,tanker,Tank Ship,True,181.0,,,,flag: changed flag (the permanent IMO number agrees)
+538003777,callsign_gated,True,MARSHALL ISLANDS,LIBERIA,False,cargo,Freight Ship,True,189.0,,,,flag: changed flag (the permanent IMO number agrees)
+354519000,callsign_gated,True,PANAMA,BANGLADESH,False,cargo,Freight Ship,True,199.0,,,,flag: changed flag (the permanent IMO number agrees)
+370808000,name_plus_imo,True,PANAMA,KOREA,False,cargo,Freight Ship,True,232.0,,,,flag: changed flag (the permanent IMO number agrees)
+636018610,name_plus_imo,True,LIBERIA,SINGAPORE,False,tanker,Tank Ship,True,183.0,,,,flag: changed flag (the permanent IMO number agrees)
+371140000,name_plus_imo,True,PANAMA,KOREA,False,cargo,Freight Ship,True,199.0,,,,flag: changed flag (the permanent IMO number agrees)
+368264270,name_plus_imo,True,UNITED STATES,PANAMA,False,fishing,Commercial Fishing Vessel,True,34.0,,,,flag: changed flag (the permanent IMO number agrees)
+477398000,callsign_gated,True,HONG KONG,BAHAMAS,False,cargo,Freight Ship,True,199.0,,,,flag: changed flag (the permanent IMO number agrees)
+538007681,name_plus_imo,True,MARSHALL ISLANDS,MALTA,False,cargo,Freight Ship,True,262.0,,,,flag: changed flag (the permanent IMO number agrees)
+477950600,name_plus_imo,True,HONG KONG,SINGAPORE,False,tanker,Tank Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+477307700,name_plus_imo,True,HONG KONG,MARSHALL ISLANDS,False,tanker,Tank Ship,True,333.0,,,,flag: changed flag (the permanent IMO number agrees)
+477282600,callsign_gated,True,HONG KONG,BAHAMAS,False,cargo,Public Freight,True,199.0,,,,flag: changed flag (the permanent IMO number agrees)
+538009338,callsign_gated,True,MARSHALL ISLANDS,SINGAPORE,False,tanker,Tank Ship,True,147.0,,,,flag: changed flag (the permanent IMO number agrees)
+256884000,callsign_gated,True,MALTA,UNITED STATES,False,cargo,,,255.0,,,,flag: changed flag (the permanent IMO number agrees)
+477554000,name_plus_imo,True,HONG KONG,BAHAMAS,False,cargo,Freight Ship,True,199.0,,,,flag: changed flag (the permanent IMO number agrees)
+368680000,name_plus_imo,True,UNITED STATES,LIBERIA,False,cargo,Freight Ship,True,255.0,,,,flag: changed flag (the permanent IMO number agrees)
+440334000,name_plus_imo,True,KOREA,SINGAPORE,False,cargo,Freight Ship,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+477392300,name_plus_imo,True,HONG KONG,MARSHALL ISLANDS,False,tanker,Tank Ship,True,332.0,,,,flag: changed flag (the permanent IMO number agrees)
+538010017,name_plus_imo,True,MARSHALL ISLANDS,MALTA,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+636020537,name_plus_imo,True,LIBERIA,PANAMA,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+477455500,callsign_gated,True,HONG KONG,MARSHALL ISLANDS,False,tanker,Tank Ship,True,332.0,,,,flag: changed flag (the permanent IMO number agrees)
+636020483,name_plus_imo,True,LIBERIA,MARSHALL ISLANDS,False,cargo,Freight Ship,True,261.0,,,,flag: changed flag (the permanent IMO number agrees)
+256175000,callsign_gated,True,MALTA,DENMARK,False,cargo,Freight Ship,True,179.0,,,,flag: changed flag (the permanent IMO number agrees)
+310620000,name_plus_imo,True,BERMUDA,CYPRUS,False,tanker,Tank Ship,True,274.0,,,,flag: changed flag (the permanent IMO number agrees)
+258954000,callsign_gated,True,NORWAY,LIBERIA,False,cargo,Freight Ship,True,198.0,,,,flag: changed flag (the permanent IMO number agrees)
+210848000,callsign_gated,True,CYPRUS,MARSHALL ISLANDS,False,cargo,Freight Ship,True,225.0,,,,flag: changed flag (the permanent IMO number agrees)
+352062000,name_plus_imo,True,PANAMA,JAPAN,False,cargo,Freight Ship,True,200.0,,,,flag: changed flag (the permanent IMO number agrees)
+636017583,callsign_gated,True,LIBERIA,MARSHALL ISLANDS,False,cargo,Freight Ship,True,179.0,,,,flag: changed flag (the permanent IMO number agrees)
+636018606,name_plus_imo,True,LIBERIA,SINGAPORE,False,tanker,Tank Ship,True,183.0,,,,flag: changed flag (the permanent IMO number agrees)
+372290000,name_plus_imo,True,PANAMA,MARSHALL ISLANDS,False,cargo,Freight Ship,True,186.0,,,,flag: changed flag (the permanent IMO number agrees)
+441115000,name_plus_imo,True,KOREA,MARSHALL ISLANDS,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+636018613,name_plus_imo,True,LIBERIA,SINGAPORE,False,tanker,Tank Ship,True,183.0,,,,flag: changed flag (the permanent IMO number agrees)
+235113772,callsign_gated,True,UNITED KINGDOM,MARSHALL ISLANDS,False,tanker,Tank Ship,True,183.0,,,,flag: changed flag (the permanent IMO number agrees)
+538010891,callsign_gated,True,MARSHALL ISLANDS,BELGIUM,False,tanker,Tank Ship,True,328.0,,,,flag: changed flag (the permanent IMO number agrees)
+477050700,name_plus_imo,True,HONG KONG,BAHAMAS,False,cargo,Freight Ship,True,199.0,,,,flag: changed flag (the permanent IMO number agrees)
+636018604,name_plus_imo,True,LIBERIA,SINGAPORE,False,tanker,Tank Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+636018611,name_plus_imo,True,LIBERIA,SINGAPORE,False,tanker,Tank Ship,True,183.0,,,,flag: changed flag (the permanent IMO number agrees)
+357144000,name_plus_imo,True,PANAMA,BAHAMAS,False,cargo,Freight Ship,True,151.0,,,,flag: changed flag (the permanent IMO number agrees)
+215138000,callsign_gated,True,MALTA,UNITED STATES,False,cargo,Freight Ship,True,195.0,,,,flag: changed flag (the permanent IMO number agrees)
+431449000,name_plus_imo,True,JAPAN,PANAMA,False,cargo,Freight Ship,True,292.0,,,,flag: changed flag (the permanent IMO number agrees)
+477738200,name_plus_imo,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,334.0,,,,flag: changed flag (the permanent IMO number agrees)
+636015110,callsign_gated,True,LIBERIA,SINGAPORE,False,cargo,Freight Ship,True,177.0,,,,flag: changed flag (the permanent IMO number agrees)
+311004900,name_plus_imo,True,BAHAMAS,JAPAN,False,cargo,Freight Ship,True,200.0,,,,flag: changed flag (the permanent IMO number agrees)
+219550000,name_plus_imo,True,DENMARK,SINGAPORE,False,cargo,Freight Ship,True,180.0,,,,flag: changed flag (the permanent IMO number agrees)
+477027600,callsign_gated,True,HONG KONG,MARSHALL ISLANDS,False,cargo,Freight Ship,True,179.0,,,,flag: changed flag (the permanent IMO number agrees)
+538007684,name_plus_imo,True,MARSHALL ISLANDS,LIBERIA,False,cargo,Freight Ship,True,260.0,,,,flag: changed flag (the permanent IMO number agrees)
+477883200,name_plus_imo,True,HONG KONG,BAHAMAS,False,cargo,Public Freight,True,199.0,,,,flag: changed flag (the permanent IMO number agrees)
+477931500,name_plus_imo,True,HONG KONG,SINGAPORE,False,cargo,Freight Ship,True,366.0,,,,flag: changed flag (the permanent IMO number agrees)
+538009726,name_plus_imo,True,MARSHALL ISLANDS,SINGAPORE,False,cargo,Freight Ship,True,167.0,,,,flag: changed flag (the permanent IMO number agrees)
+477439200,name_plus_imo,True,HONG KONG,MARSHALL ISLANDS,False,tanker,Tank Ship,True,333.0,,,,flag: changed flag (the permanent IMO number agrees)
+352002165,name_plus_imo,True,PANAMA,SINGAPORE,False,cargo,Freight Ship,True,183.0,,,,flag: changed flag (the permanent IMO number agrees)
+309286000,callsign_gated,True,BAHAMAS,PORTUGAL,False,tanker,Tank Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+356046000,callsign_gated,True,PANAMA,MARSHALL ISLANDS,False,cargo,Freight Ship,True,177.0,,,,flag: changed flag (the permanent IMO number agrees)
+371752000,name_plus_imo,True,PANAMA,CYPRUS,False,cargo,Freight Ship,True,332.0,,,,flag: changed flag (the permanent IMO number agrees)
+477379000,name_plus_imo,True,HONG KONG,BAHAMAS,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+215354000,callsign_gated,True,MALTA,SINGAPORE,False,cargo,Freight Ship,True,365.0,,,,flag: changed flag (the permanent IMO number agrees)
+636023772,name_plus_imo,True,LIBERIA,PANAMA,False,cargo,Freight Ship,True,229.0,,,,flag: changed flag (the permanent IMO number agrees)
+477657600,callsign_gated,True,HONG KONG,BAHAMAS,False,cargo,Freight Ship,True,199.0,,,,flag: changed flag (the permanent IMO number agrees)
+538008516,callsign_gated,True,MARSHALL ISLANDS,DENMARK,False,tanker,Tank Ship,True,183.0,,,,flag: changed flag (the permanent IMO number agrees)
+538008502,name_plus_imo,True,MARSHALL ISLANDS,SINGAPORE,False,tanker,Tank Ship,True,183.0,,,,flag: changed flag (the permanent IMO number agrees)
+370852000,callsign_gated,True,PANAMA,JAPAN,False,cargo,Freight Ship,True,,,,,flag: changed flag (the permanent IMO number agrees)
+477969700,callsign_gated,True,HONG KONG,LIBERIA,False,tanker,Tank Ship,True,183.0,,,,flag: changed flag (the permanent IMO number agrees)
+538009669,name_plus_imo,True,MARSHALL ISLANDS,PORTUGAL,False,cargo,Freight Ship,True,178.0,,,,flag: changed flag (the permanent IMO number agrees)
+232006316,callsign_gated,True,UNITED KINGDOM,ISLE OF MAN,False,tanker,Tank Ship,True,228.0,,,,flag: Isle of Man ships use U.K. radio-ID codes
+232012087,callsign_gated,True,UNITED KINGDOM,ISLE OF MAN,False,tanker,Tank Ship,True,228.0,,,,flag: Isle of Man ships use U.K. radio-ID codes
+235076274,callsign_gated,True,UNITED KINGDOM,ISLE OF MAN,False,tanker,Tank Ship,True,250.0,,,,flag: Isle of Man ships use U.K. radio-ID codes
+232024278,callsign_gated,True,UNITED KINGDOM,ISLE OF MAN,False,cargo,Freight Ship,True,199.0,,,,flag: Isle of Man ships use U.K. radio-ID codes
+232012089,callsign_gated,True,UNITED KINGDOM,ISLE OF MAN,False,tanker,Tank Ship,True,228.0,,,,flag: Isle of Man ships use U.K. radio-ID codes
+235113773,callsign_gated,True,UNITED KINGDOM,ISLE OF MAN,False,tanker,Tank Ship,True,183.0,,,,flag: Isle of Man ships use U.K. radio-ID codes
+232008128,callsign_gated,True,UNITED KINGDOM,ISLE OF MAN,False,cargo,Freight Ship,True,,,,,flag: Isle of Man ships use U.K. radio-ID codes
+235076265,callsign_gated,True,UNITED KINGDOM,ISLE OF MAN,False,tanker,Tank Ship,True,145.0,,,,flag: Isle of Man ships use U.K. radio-ID codes
+235113768,callsign_gated,True,UNITED KINGDOM,ISLE OF MAN,False,tanker,Tank Ship,True,,,,,flag: Isle of Man ships use U.K. radio-ID codes
+232036827,callsign_gated,True,UNITED KINGDOM,ISLE OF MAN,False,cargo,Freight Ship,True,200.0,,,,flag: Isle of Man ships use U.K. radio-ID codes
+235076276,callsign_gated,True,UNITED KINGDOM,ISLE OF MAN,False,tanker,Tank Ship,True,250.0,,,,flag: Isle of Man ships use U.K. radio-ID codes
+232027158,name_plus_imo,True,UNITED KINGDOM,ISLE OF MAN,False,tanker,Tank Ship,True,183.0,,,,flag: Isle of Man ships use U.K. radio-ID codes
+232027081,callsign_gated,True,UNITED KINGDOM,ISLE OF MAN,False,tanker,Tank Ship,True,183.0,,,,flag: Isle of Man ships use U.K. radio-ID codes
+232012083,callsign_gated,True,UNITED KINGDOM,ISLE OF MAN,False,tanker,Tank Ship,True,228.0,,,,flag: Isle of Man ships use U.K. radio-ID codes
+235113769,callsign_gated,True,UNITED KINGDOM,ISLE OF MAN,False,tanker,Tank Ship,True,183.0,,,,flag: Isle of Man ships use U.K. radio-ID codes
+235076283,callsign_gated,True,UNITED KINGDOM,ISLE OF MAN,False,tanker,Tank Ship,True,250.0,,,,flag: Isle of Man ships use U.K. radio-ID codes

@@ -24,6 +24,9 @@ Commands:
     export                 write static JSON for the website to site/public/data/
     growth                 build the availability ledger and its descriptive summary
     benchmark              write the open encounter benchmark files to data/benchmark/
+    field-check            compare every AIS -> Coast Guard match on fields the rules never use
+    blind-samples          write the blind match-review and hull samples for an independent labeller
+    score-blind            score the labelled blind samples (eval/*_ai.csv) against their keys
     results                headline results table with confidence intervals (eval/headline_results.*)
     check                  integrity checks on the graph and the site JSON (exit 1 on any error)
     all [--list] [--from STEP]   the whole offline pipeline, in order
@@ -42,6 +45,7 @@ PIPELINE = [
     ("build", "graph from raw snapshots, curated tables, PSIX matches and tug hours"),
     ("growth", "availability ledger and descriptive summary (needs build)"),
     ("evaluate", "hull-extraction success tests (needs build)"),
+    ("field-check", "independent-field check of every AIS -> Coast Guard match (needs build)"),
     ("encounters", "close-quarters encounters and validation per year"),
     ("benchmark", "open encounter benchmark files (needs encounters)"),
     ("export", "site JSON (needs build, growth and encounters)"),
@@ -133,6 +137,18 @@ def main(argv):
     elif cmd == "growth":
         from harborledger import ledger_summary
         ledger_summary.run()
+    elif cmd == "field-check":
+        from harborledger import validate
+        validate.field_check()
+    elif cmd == "blind-samples":
+        from harborledger import validate
+        validate.write_match_review()
+        validate.write_hull_sample()
+    elif cmd == "score-blind":
+        from harborledger import validate
+        ev = os.path.join(HERE, "eval")
+        validate.score_match_review(os.path.join(ev, "matchcheck_2030_ai.csv"), os.path.join(ev, "matchcheck_2030_key.csv"))
+        validate.score_hull_sample(os.path.join(ev, "hullcheck_2029_ai.csv"), os.path.join(ev, "hullcheck_2029_key.csv"))
     elif cmd == "benchmark":
         from harborledger import benchmark
         benchmark.build()

@@ -51,6 +51,11 @@ Coast Guard records, port activity), with a public static website planned on top
   removed at export (`export.redact`, tested over every published file). The ledger is framed as
   maintenance planning, and site text is plain English (technical terms defined on `/data` only). The
   disadvantaged-community code and its source were removed.
+- **Independent checks (decided 2026-11-30):** `validate.py` (`run.py field-check`, `blind-samples`,
+  `score-blind`) compares every AIS -> PSIX match on fields no rule uses (MMSI flag code, ship type,
+  length) and scores blind samples labelled by an AI labeller. AI labels are always reported as AI
+  labels, with the decoy catch rate. The check found foreign PSIX records joined to U.S. register
+  records by number collision; `build.official_number_join_allowed` limits that join to U.S. flag.
 - **Navy hull <-> AIS bridge** (`bridge.py`): linked only when the hull's Wikipedia infobox IMO and/or
   MMSI equal the AIS record's (0.98 both, 0.95 one, conflicts never linked); names never used.
 - **Hosting target:** static site (GitHub Pages) built from exported JSON; no server.

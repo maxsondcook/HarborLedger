@@ -1,0 +1,126 @@
+item,ai_verdict,ai_reason
+1,same,"flag and type match, size plausible"
+2,same,"flag and type match, size plausible"
+3,same,"flag and type match, size plausible"
+4,same,open-registry reflag; type and size fit
+5,same,flag matches; fishing type implausible for 176 m so likely misset AIS type
+6,same,"flag and type match, size plausible"
+7,same,"flag and type match, size plausible"
+8,same,open-registry reflag; type fits
+9,cannot tell,"only ship type comparable; flag unknown, no length"
+10,same,"flag and type match, size plausible"
+11,different,tanker broadcast vs CG freight ship
+12,same,"flag and type match, size plausible"
+13,different,cargo broadcast vs CG tank ship
+14,same,open-registry reflag; type fits
+15,same,open-registry reflag; type fits
+16,different,"tanker broadcast vs CG freight ship, non-open flags differ"
+17,same,"fishing, US, length fits register"
+18,same,"flag and type match, size plausible"
+19,same,"flag and type match, size plausible"
+20,same,"flag and type match, size plausible"
+21,same,"flag and type match, size plausible"
+22,same,"flag and type match, size plausible"
+23,same,"flag and type match, size plausible"
+24,same,"flag and type match, size plausible"
+25,same,"flag and type match, size plausible"
+26,same,"US freight, register 5% shorter"
+27,same,"flag and type match, size plausible"
+28,same,open-registry reflag; tanker fits
+29,same,"flag and type match, size plausible"
+30,same,"tug, length fits register"
+31,same,"flag and type match, size plausible"
+32,same,"passenger, length fits register"
+33,same,"flag and type match, size plausible"
+34,same,"flag and type match, size plausible"
+35,same,"tug, length fits register"
+36,different,tug 68 m vs CG tank ship
+37,same,"flag and type match, size plausible"
+38,same,"flag and type match, size plausible"
+39,same,"flag and type match, size plausible"
+40,same,"flag and type match, size plausible"
+41,same,"tug, length fits register"
+42,same,"flag and type match, size plausible"
+43,same,"flag and type match, size plausible"
+44,same,"flag and type match, size plausible"
+45,same,open-registry reflag; type fits
+46,different,US passenger 49 m vs Korean freight ship
+47,same,"flag and type match, size plausible"
+48,different,US passenger 17 m vs Liberian freight ship
+49,same,"flag and type match, size plausible"
+50,same,"flag and type match, size plausible"
+51,same,"flag and type match, size plausible"
+52,same,"flag and type match, size plausible"
+53,same,open-registry reflag; freight fits
+54,same,"flag and type match, size plausible"
+55,same,plausible reflag; tanker fits
+56,same,plausible reflag; cargo fits
+57,same,"flag and type match, size plausible"
+58,different,cargo broadcast vs CG tank ship
+59,same,"flag and type match, size plausible"
+60,same,"flag and type match, size plausible"
+61,same,"flag and type match, size plausible"
+62,same,"flag and type match, size plausible"
+63,same,"flag and type match, size plausible"
+64,different,US tanker vs Korean freight ship
+65,same,"flag and type match, size plausible"
+66,same,"flag and type match, size plausible"
+67,same,"flag and type match, size plausible"
+68,same,"flag and type match, size plausible"
+69,same,"tug, length fits register"
+70,same,"flag and type match, size plausible"
+71,same,"flag and type match, size plausible"
+72,same,"flag and type match, size plausible"
+73,different,cargo broadcast vs CG tank ship
+74,same,"flag and type match, size plausible"
+75,different,US passenger 25 m vs Singapore tank ship
+76,same,open-registry reflag; type fits
+77,same,"flag and type match, size plausible"
+78,same,"flag and type match, size plausible"
+79,same,"flag and type match, size plausible"
+80,same,"flag and type match, size plausible"
+81,same,"flag and type match, size plausible"
+82,different,US tug 18 m vs Marshall Islands freight ship
+83,same,"flag and type match, size plausible"
+84,same,plausible reflag; large cargo fits
+85,same,"flag and type match, size plausible"
+86,same,"flag and type match, size plausible"
+87,same,"flag and type match, size plausible"
+88,same,"flag and type match, size plausible"
+89,same,open-registry reflag; type fits
+90,same,tug length includes barge; register fits tug
+91,same,"flag and type match, size plausible"
+92,same,"flag and type match, size plausible"
+93,same,"flag and type match, size plausible"
+94,same,"flag and type match, size plausible"
+95,same,"cargo, register ~6% shorter"
+96,same,"flag and type match, size plausible"
+97,same,"fishing, length fits register"
+98,different,US tug vs Marshall Islands freight ship
+99,same,"flag and type match, size plausible"
+100,same,"fishing, length fits register"
+101,same,"flag and type match, size plausible"
+102,same,"tanker, register ~4% shorter"
+103,same,"flag and type match, size plausible"
+104,same,"flag and type match, size plausible"
+105,same,"fishing, register ~12% shorter"
+106,same,"flag and type match, size plausible"
+107,same,"flag and type match, size plausible"
+108,same,open-registry reflag; type fits
+109,same,"flag and type match, size plausible"
+110,same,"flag and type match, size plausible"
+111,same,"flag and type match, size plausible"
+112,same,"flag and type match, size plausible"
+113,same,"flag and type match, size plausible"
+114,different,Panama tanker vs US 58 ft passenger vessel
+115,different,tanker broadcast vs CG public freight
+116,same,"flag and type match, size plausible"
+117,same,open-registry reflag; tanker fits
+118,same,plausible reflag; cargo fits
+119,same,"flag and type match, size plausible"
+120,same,"flag and type match, size plausible"
+121,same,plausible reflag; cargo fits
+122,same,"flag and type match, size plausible"
+123,same,open-registry reflag; tanker fits
+124,same,"flag and type match, size plausible"
+125,same,"tug, length fits register"

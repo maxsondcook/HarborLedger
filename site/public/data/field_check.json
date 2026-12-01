@@ -1,0 +1,48 @@
+{
+  "matches_checked": 4117,
+  "fields": {
+    "flag": {
+      "agree": 3684,
+      "comparable": 3950,
+      "rate": 0.9327,
+      "ci95": [
+        0.924,
+        0.94
+      ]
+    },
+    "ship_type": {
+      "agree": 3979,
+      "comparable": 4049,
+      "rate": 0.9827,
+      "ci95": [
+        0.978,
+        0.986
+      ]
+    },
+    "length": {
+      "agree": 513,
+      "comparable": 558,
+      "rate": 0.9194,
+      "ci95": [
+        0.894,
+        0.939
+      ]
+    }
+  },
+  "matches_with_any_comparable_field": 4112,
+  "matches_with_no_disagreement": 3738,
+  "matches_with_a_disagreement": 374,
+  "length_rule": "AIS length / register length between 0.8 and 1.35",
+  "note": "Fields not used by any match rule. A disagreement can be a data error on either side (e.g. a wrong AIS type code), not necessarily a wrong match; disagreements are listed for review.",
+  "disagreements_explained": 320,
+  "disagreements_unexplained": 54,
+  "explained_by": {
+    "flag: changed flag (the permanent IMO number agrees)": 247,
+    "unexplained": 54,
+    "type: sportfishing charter or recreational boat broadcasting 'fishing'": 39,
+    "length: tug broadcasting tug-plus-barge length": 25,
+    "flag: Isle of Man ships use U.K. radio-ID codes": 16
+  },
+  "matches_consistent_or_explained": 4063,
+  "share_consistent_or_explained": 0.9869
+}
