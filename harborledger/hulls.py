@@ -14,8 +14,11 @@ import json
 import re
 
 # Hull classification prefixes seen in Navy ship repair / construction awards.
+# "DD" is left out on purpose (2026-12-01): no DD-designated destroyer has served since 2005, and
+# in these contracts "DD" means a dry dock ("DD1 CAISSON", "ROH/DD 16"), a programme ("DD 21") or
+# a document code. Every DD link in the graph was wrong.
 CLASSES = [
-    "CVN", "CV", "CG", "DDG", "DD", "FFG", "LCS", "LHA", "LHD", "LPD", "LSD", "LCC", "AS",
+    "CVN", "CV", "CG", "DDG", "FFG", "LCS", "LHA", "LHD", "LPD", "LSD", "LCC", "AS",
     "ESB", "ESD", "EPF", "JHSV", "MCM", "PC", "SSN", "SSBN", "SSGN", "AGOS", "AGS", "AGM",
     "AO", "AOE", "AKE", "AH", "ARS", "ATS", "AKR", "AK", "ACS", "AE", "AFSB", "LCU", "YP",
     "ARDM", "AFDM", "AFDL", "APL", "YRBM", "ATF", "AGSE", "AOT", "AVB", "AP", "ARC", "ESB",
@@ -97,6 +100,11 @@ def extract_hulls(desc):
 
 
 def extract_names(desc):
+    return [(pfx, n) for pfx, n, _ in extract_names_spans(desc)]
+
+
+def extract_names_spans(desc):
+    """[(prefix, normalised name, end position)] for each USS/USNS name."""
     if not desc:
         return []
     text = desc.upper().replace("_", " ")
@@ -105,8 +113,26 @@ def extract_names(desc):
         n = norm_name(m.group("name"))
         n = re.sub(r"\s+(?:T|LPD|DDG|CG|LSD|LHD|LHA|LCS|CVN|SSN)$", "", n).strip()
         if len(n) >= 3:
-            out.append((m.group("pfx"), n))
+            out.append((m.group("pfx"), n, m.end("name")))
     return out
+
+
+def hull_spans(desc):
+    """[(hull, start, end)] for explicit hull designators (same filtering as extract_hulls)."""
+    if not desc:
+        return []
+    text = desc.upper()
+    out = []
+    for m in HULL_RE.finditer(text):
+        if CLASS_REF_RE.match(text[m.end():]):
+            continue
+        for n in [m.group("num")] + re.findall(r"\d{1,4}", m.group("more") or ""):
+            if int(n):
+                out.append((norm_hull(m.group("cls"), n), m.start(), m.end()))
+    return out
+
+
+PAIR_GAP = 4   # "USS SIOUX (LCS 11)": a hull designator starting within 4 characters of a name labels it
 
 
 def extract_avail(desc):
@@ -208,23 +234,53 @@ CLASS_LEAD = {"DDG-51", "DDG-1000", "CG-47", "LCS-1", "LCS-2", "FFG-62", "LPD-17
 ASSERT_THRESHOLD = 0.5   # edges below this are kept for audit but not counted as vessel links
 
 
+def _class(h):
+    return h.rsplit("-", 1)[0]
+
+
 def resolve(desc, gaz):
-    """Return list of dicts: hull, method, confidence, evidence. Explicit hulls win;
-    names are used only for ships with no explicit hull in the same description."""
+    """Return list of dicts: hull, method, confidence, evidence.
+
+    A ship name written right next to a hull designator ("USS SIOUX (LCS 11)") is that hull's
+    label, so the name is not looked up separately (fix 2026-12-01: names reused by several ships,
+    or cut short, had pulled in a second, wrong hull). If the name points at a different hull of
+    the same class ("USNS EARL WARREN (T-AO 208)" while the name list says AO-207), the text
+    contradicts itself and the hull is kept only for audit (below the threshold), never linked.
+    Names with no designator next to them are still looked up in the gazetteer."""
     hulls = extract_hulls(desc)
-    names = extract_names(desc)
+    names = extract_names_spans(desc)
+    spans = hull_spans(desc)
     res = []
     hull_set = {h for h, _ in hulls}
     multi = len(hulls) > 1
     has_avail = extract_avail(desc) is not None
+    conflict, paired = set(), set()
+    for pfx, n, end in names:
+        nxt = [h for h, st, _ in spans if 0 <= st - end <= PAIR_GAP]
+        if not nxt:
+            continue
+        paired.add(n)
+        h0 = nxt[0]
+        cands = set(gaz.by_name.get(n, {})) if gaz else set()
+        if not cands and gaz:
+            hit, _ = gaz.lookup_with_method(n)
+            cands = {hit} if hit else set()
+        if cands and h0 not in cands and any(_class(c) == _class(h0) for c in cands):
+            conflict.add(h0)
     for h, span in hulls:
+        if h in conflict:
+            res.append({"hull": h, "method": "regex_hull_name_conflict", "evidence": span,
+                        "confidence": 0.4})
+            continue
         if h in CLASS_LEAD and not names and not has_avail:
             res.append({"hull": h, "method": "regex_hull_classlead", "evidence": span,
                         "confidence": 0.4})
             continue
         res.append({"hull": h, "method": "regex_hull", "evidence": span,
                     "confidence": 0.75 if multi else 0.95})
-    for pfx, n in names:
+    for pfx, n, _ in names:
+        if n in paired:
+            continue
         h, how = gaz.lookup_with_method(n) if gaz else (None, None)
         if h and h not in hull_set:
             res.append({"hull": h, "method": "gazetteer" if how == "exact" else "gazetteer_short",

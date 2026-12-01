@@ -199,7 +199,8 @@ def export(out=OUT):
                      ("results.json", "identity_tests.json"),
                      ("field_check_results.json", "field_check.json"),
                      ("match_review_results.json", "match_review.json"),
-                     ("hull_sample_2029_results.json", "hull_check.json")):
+                     ("hull_sample_2029_results.json", "hull_check.json"),
+                     ("hull_sample_2031_results.json", "hull_retest.json")):
         p = os.path.join(ROOT, "eval", src)
         if os.path.exists(p):
             shutil.copy(p, os.path.join(out, dst))

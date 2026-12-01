@@ -39,7 +39,7 @@ enough on its own, and records whose IDs conflict are never combined. Every matc
 (a score from 0 to 1), the rule that made it, its evidence, its source file and its licence.
 
 Two things are built on the matched records. Both describe what happened; neither makes predictions.
-1. **Navy repair cost ledger:** 397 finished repair periods, each traced to its ship, its yard and every
+1. **Navy repair cost ledger:** 399 finished repair periods, each traced to its ship, its yard and every
    later contract change.
 2. **Close passes between ships:** two years of California ship traffic, published as an open dataset
    with a permanent citation link (DOI).
@@ -49,10 +49,10 @@ Two things are built on the matched records. Both describe what happened; neithe
 | | |
 |---|---|
 | Raw records processed | 514.8 million, from five databases |
-| Ships after matching | 5,242 (4,124 found in two or more databases) |
+| Ships after matching | 5,233 (4,124 found in two or more databases) |
 | Ship-position records matched to a Coast Guard record | 84% of 4,922 commercial ships; 180 of 180 hand-checked matches correct |
 | Those matches checked on fields the rules never use (flag, ship type, length) | 98.7% have no unexplained disagreement, across all 4,117 matches |
-| Hull numbers read from contract text | 157 of 161 correct (97.5%) on a fresh 200-contract sample labelled blind by AI; 26 of 26 on an earlier hand-checked sample |
+| Hull numbers read from contract text | 143 of 145 correct (98.6%, likely range 95.1–99.6%) on 200 new contracts labelled blind by AI, after fixing the errors an earlier sample found |
 | Award dollars matched to the right parent company | 98.7% |
 | Typical growth of a Navy repair period after award | **8.3%** (likely range 6.9–9.9%); 71% grow at all; one in ten grows 47% or more |
 | Simple collision warnings that came true (2025) | 57% of 865,576 |
@@ -74,10 +74,14 @@ Success targets were set before testing, and misses are reported instead of tune
   blind AI labeller), but AI labels are not hand labels. In a blind review the AI reviewer confirmed 99
   of 99 real matches, but it caught only 14 of 25 deliberately wrong pairs, so that review is weak
   evidence on its own.
-- **The 95% hull target is still not confirmed.** 157 of 161 correct gives a likely range of 93.8–99.0%,
-  which dips below 95%. The errors: a dry dock ("DD1") read as a destroyer, old ship names mapped to newer
-  ships of the same name, and one self-contradicting description. Recall is 87%: Coast Guard cutters,
-  service craft, landing craft and "A & B" lists are missed.
+- **Hull extraction errors were found, fixed and re-tested.** A first blind sample (157 of 161 correct)
+  showed "DD" dry docks read as destroyers and ship names reused by several ships pulling in a wrong hull.
+  After fixing both, 13 wrong links left the graph, and 4 correct ones were dropped where a description
+  contradicts itself (3 of them nuclear ships, which are not published). On 200 new contracts the fixed
+  rules got 143 of 145 right, so the likely range (95.1–99.6%) now clears the 95% target. The two
+  remaining errors (a class-level contract and a hull number inside a document code) are reported, not
+  fixed. Recall is 82%: service craft, abbreviations, misspelled names and ranges like "SSN 810-811" are
+  missed.
 - **U.S. small boats match less often** (50%, against 95% for foreign ships). Many broadcast no call sign
   or international number, and the rules will not fall back to names.
 - **Only 7 of 254 Navy hulls match ship-position reports, by design.** All 7 are civilian-crewed supply

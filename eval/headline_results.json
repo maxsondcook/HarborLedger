@@ -130,7 +130,7 @@
   },
   {
     "area": "Independent checks",
-    "metric": "Hull extraction precision, fresh 200-contract sample (AI-labelled)",
+    "metric": "Hull extraction precision before the fixes, fresh 200-contract sample (AI-labelled)",
     "value": 0.975,
     "ci95": [
       0.938,
@@ -142,13 +142,37 @@
   },
   {
     "area": "Independent checks",
-    "metric": "Hull extraction recall, random half of the fresh sample (AI-labelled)",
+    "metric": "Hull extraction recall before the fixes, random half of the fresh sample (AI-labelled)",
     "value": 0.869,
     "ci95": [
       0.762,
       0.932
     ],
     "n": 61,
+    "method": "wilson",
+    "note": ""
+  },
+  {
+    "area": "Independent checks",
+    "metric": "Hull extraction precision after the fixes, new 200-contract sample (AI-labelled)",
+    "value": 0.986,
+    "ci95": [
+      0.951,
+      0.996
+    ],
+    "n": 145,
+    "method": "wilson",
+    "note": "Re-test of the rules fixed after the 2029 sample, on contracts never checked before. Target >= 0.95: CI lower bound clears it."
+  },
+  {
+    "area": "Independent checks",
+    "metric": "Hull extraction recall after the fixes, random half of the new sample (AI-labelled)",
+    "value": 0.815,
+    "ci95": [
+      0.692,
+      0.896
+    ],
+    "n": 54,
     "method": "wilson",
     "note": ""
   },
@@ -203,7 +227,7 @@
   {
     "area": "Repair cost ledger",
     "metric": "Repair availabilities tied to one hull (closed)",
-    "value": 397,
+    "value": 399,
     "ci95": null,
     "n": null,
     "method": "count",
@@ -217,19 +241,19 @@
       0.069,
       0.099
     ],
-    "n": 397,
+    "n": 399,
     "method": "bootstrap",
     "note": "Descriptive only. Growth is in obligations, not costs."
   },
   {
     "area": "Repair cost ledger",
     "metric": "Share of closed availabilities that grew at all",
-    "value": 0.7103,
+    "value": 0.7118,
     "ci95": [
-      0.664,
-      0.753
+      0.665,
+      0.754
     ],
-    "n": 397,
+    "n": 399,
     "method": "wilson",
     "note": ""
   }

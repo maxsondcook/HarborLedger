@@ -56,6 +56,9 @@ Coast Guard records, port activity), with a public static website planned on top
   length) and scores blind samples labelled by an AI labeller. AI labels are always reported as AI
   labels, with the decoy catch rate. The check found foreign PSIX records joined to U.S. register
   records by number collision; `build.official_number_join_allowed` limits that join to U.S. flag.
+  Hull fixes (2026-12-01, found by blind sample 2029, re-tested on new sample 2031): "DD" is not a hull
+  class (dry docks), and a name next to a hull designator labels it rather than being looked up; a
+  same-class disagreement is a conflict kept below the threshold. Sample 2029 is now a development sample.
 - **Navy hull <-> AIS bridge** (`bridge.py`): linked only when the hull's Wikipedia infobox IMO and/or
   MMSI equal the AIS record's (0.98 both, 0.95 one, conflicts never linked); names never used.
 - **Hosting target:** static site (GitHub Pages) built from exported JSON; no server.

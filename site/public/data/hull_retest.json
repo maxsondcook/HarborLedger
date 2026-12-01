@@ -1,0 +1,115 @@
+{
+  "labeller": "AI labeller (blind: description only; rule output not shown)",
+  "precision_all_predictions": {
+    "precision": 0.986,
+    "precision_ci95": [
+      0.951,
+      0.996
+    ],
+    "tp": 143,
+    "fp": 2,
+    "pass": true
+  },
+  "recall_random_half": {
+    "recall": 0.815,
+    "recall_ci95": [
+      0.692,
+      0.896
+    ],
+    "tp": 44,
+    "fn": 10
+  },
+  "errors": [
+    [
+      "FP",
+      "N0002412C4403",
+      "LPD-4",
+      "regex_hull",
+      "SAN DIEGO LPD 4&LSD 41/49 NON-DOCKING MSMO"
+    ],
+    [
+      "FN",
+      "JG02",
+      "LCC-20",
+      "",
+      "USS MT WHITNEY  ROH - SETTLEMENT OF RFPS"
+    ],
+    [
+      "FN",
+      "N4523A22C1052",
+      "YTT-11",
+      "",
+      "YTT-11 SLEP"
+    ],
+    [
+      "FN",
+      "N3220517C4150",
+      "EPF-1",
+      "",
+      "IGF::CT::IGF SPEARHEAD-ROH-SOR-POP: 31 OCT 2017 - 08 JAN 2018; CNZR"
+    ],
+    [
+      "FP",
+      "N5523618F4014",
+      "CG-70",
+      "regex_hull",
+      "IGF::CT::IGF-440_USS CAPE ST GEORGE (CG-71) FISCAL YEAR 18 SCMAV; SSP: TPPC-CG70-SWRMC18-S"
+    ],
+    [
+      "FN",
+      "N0016722F0184",
+      "SSN-811",
+      "",
+      "SSN 810-811 FWD ASSEMBLY MATERIAL"
+    ],
+    [
+      "FN",
+      "N6817125F6144",
+      "DDG-51",
+      "",
+      "USS ARB FY26 CMAV ROTA-012-25"
+    ],
+    [
+      "FN",
+      "N5005418C0003",
+      "TSV-2",
+      "",
+      "USNS HUGO (TSV-2) DPMA"
+    ],
+    [
+      "FN",
+      "N3220516C4009",
+      "AO-204",
+      "",
+      "N104A CASTELLAT IGF::OT::IGF USNS RAPPAHANNICK MTA"
+    ],
+    [
+      "FN",
+      "N5005418F5121",
+      "YRBML-46",
+      "",
+      "YRBM(L)-46 BERTHING BARGE"
+    ],
+    [
+      "FN",
+      "N4215825FSW50",
+      "YWO-2",
+      "",
+      "YWO-2 OVERHAUL"
+    ],
+    [
+      "FN",
+      "N0002422F4301",
+      "SSN-571",
+      "",
+      "HS NAUTILUS PRESERVATION AVAILABILITY"
+    ],
+    [
+      "FN",
+      "N3220516C4307",
+      "AKE-8",
+      "",
+      "CONTRACT AWARD TO VIGOR MARINE, LLC. TO PERFORM THE ROH/DD ON THE USNS WALLY SCHIRRA. LEGE"
+    ]
+  ]
+}

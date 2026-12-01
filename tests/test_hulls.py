@@ -68,3 +68,22 @@ def test_class_lead_program_reference_downweighted():
 
 def test_parenthesised_designator():
     assert H("EXPEDITIONARY FAST TRANSPORT (EPF) 13") == ["EPF-13"]
+
+
+def test_dry_dock_dd_is_not_a_destroyer():
+    assert hulls.extract_hulls("BASE PRICE - DD1 CAISSON REPLACEMENT") == []
+    assert hulls.extract_hulls("USNS MERCY (T-AH 19) ROH/DD 16") == [("AH-19", "T-AH 19")]
+    assert [h for h, _ in hulls.extract_hulls("USS ROSS (DDG 71) FY19 SRA")] == ["DDG-71"]
+
+
+def test_name_next_to_hull_is_a_label_not_a_second_ship():
+    g = hulls.Gazetteer()
+    g.add("SIOUX", "ATF-171", "wikipedia")          # an older ship with a similar name
+    g.add("EARL WARREN", "AO-207", "wikipedia")
+    r = hulls.resolve("USS SIOUX (LCS 11) PMAV OCONUS", g)
+    assert [(x["hull"], x["method"]) for x in r] == [("LCS-11", "regex_hull")]
+    # name and written hull disagree within the same class: kept for audit only, never linked
+    r = hulls.resolve("USNS EARL WARREN (T-AO 208) POST SHAKEDOWN AVAILABILITY", g)
+    assert [(x["hull"], x["confidence"] < hulls.ASSERT_THRESHOLD) for x in r] == [("AO-208", True)]
+    # a name with no designator next to it is still looked up
+    assert [x["hull"] for x in hulls.resolve("USNS EARL WARREN MTA FY25", g)] == ["AO-207"]

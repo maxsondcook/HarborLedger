@@ -148,7 +148,10 @@ def main(argv):
         from harborledger import validate
         ev = os.path.join(HERE, "eval")
         validate.score_match_review(os.path.join(ev, "matchcheck_2030_ai.csv"), os.path.join(ev, "matchcheck_2030_key.csv"))
-        validate.score_hull_sample(os.path.join(ev, "hullcheck_2029_ai.csv"), os.path.join(ev, "hullcheck_2029_key.csv"))
+        for seed in (2029, 2031):   # 2029 found the errors; 2031 re-tests the fixed rules on new contracts
+            if os.path.exists(os.path.join(ev, f"hullcheck_{seed}_ai.csv")):
+                validate.score_hull_sample(os.path.join(ev, f"hullcheck_{seed}_ai.csv"),
+                                           os.path.join(ev, f"hullcheck_{seed}_key.csv"), seed=seed)
     elif cmd == "benchmark":
         from harborledger import benchmark
         benchmark.build()

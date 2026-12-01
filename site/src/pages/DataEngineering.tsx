@@ -44,6 +44,7 @@ export default function DataEngineering() {
   const fc = useData<FieldCheck>("field_check.json").data;
   const mr = useData<MatchReview>("match_review.json").data;
   const hc = useData<HullCheck>("hull_check.json").data;
+  const hr = useData<HullCheck>("hull_retest.json").data;
 
   return (
     <>
@@ -204,12 +205,26 @@ export default function DataEngineering() {
           )}
           {hc && (
             <li>
-              <b>Larger hull sample, labelled blind by AI.</b> 200 new contracts (half where the rules found a hull, half at random), with
-              the rules' answers hidden. Precision {hc.precision_all_predictions.tp}/{hc.precision_all_predictions.tp + hc.precision_all_predictions.fp}{" "}
-              ({pct(hc.precision_all_predictions.precision, 1).replace("+", "")}, likely range {ci(hc.precision_all_predictions.precision_ci95)}): above
-              the 95% target, but the range still dips below it. Recall on the random half {pct(hc.recall_random_half.recall, 0).replace("+", "")}.
-              The errors were a dry dock ("DD1") read as a destroyer, old ship names mapped to newer ships of the same name, and one
-              description that contradicts itself; misses were Coast Guard cutters, service craft, landing craft and "A &amp; B" lists.
+              <b>Larger hull sample, labelled blind by AI: it found errors.</b> 200 new contracts (half where the rules found a hull, half
+              at random), with the rules' answers hidden. Precision {hc.precision_all_predictions.tp}/{hc.precision_all_predictions.tp + hc.precision_all_predictions.fp}.
+              The errors: "DD" dry docks ("DD1 caisson") read as destroyers, and ship names reused by several ships pulling in a second,
+              wrong hull ("USS SIOUX (LCS 11)" also linked to an old tug named Sioux).
+            </li>
+          )}
+          <li>
+            <b>The fixes.</b> "DD" is no longer read as a hull class, and a ship name written right next to a hull number now labels that
+            hull instead of being looked up again. If the name and number disagree within the same class (a self-contradicting
+            description), neither is linked. Across the whole graph this removed 13 wrong links and dropped 4 correct ones in
+            self-contradicting descriptions (3 of them nuclear ships, which are not published).
+          </li>
+          {hr && (
+            <li>
+              <b>Re-test on 200 contracts never checked before (AI-labelled, blind).</b> Precision{" "}
+              {hr.precision_all_predictions.tp}/{hr.precision_all_predictions.tp + hr.precision_all_predictions.fp}{" "}
+              ({pct(hr.precision_all_predictions.precision, 1).replace("+", "")}, likely range {ci(hr.precision_all_predictions.precision_ci95)}):
+              the range now clears the 95% target. The 2 remaining errors (a class-level contract read as a ship, and a hull number inside a
+              document code) are reported, not fixed. Recall on the random half {pct(hr.recall_random_half.recall, 0).replace("+", "")}: service
+              craft, abbreviations, misspelled names and number ranges are missed.
             </li>
           )}
         </ul>

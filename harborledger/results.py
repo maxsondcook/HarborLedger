@@ -130,11 +130,21 @@ def independent_rows():
     if os.path.exists(p):
         h = _load("hull_sample_2029_results.json")
         pr, rc = h["precision_all_predictions"], h["recall_random_half"]
-        rows.append(_row("Independent checks", "Hull extraction precision, fresh 200-contract sample (AI-labelled)",
+        rows.append(_row("Independent checks", "Hull extraction precision before the fixes, fresh 200-contract sample (AI-labelled)",
                          pr["precision"], pr["precision_ci95"], pr["tp"] + pr["fp"], "wilson",
                          "AI labels from the description only; rule output hidden. Target >= 0.95: "
                          + ("CI lower bound clears it." if pr["precision_ci95"][0] >= 0.95 else "not confirmed by the CI.")))
-        rows.append(_row("Independent checks", "Hull extraction recall, random half of the fresh sample (AI-labelled)",
+        rows.append(_row("Independent checks", "Hull extraction recall before the fixes, random half of the fresh sample (AI-labelled)",
+                         rc["recall"], rc["recall_ci95"], rc["tp"] + rc["fn"], "wilson", ""))
+    p = os.path.join(EVAL, "hull_sample_2031_results.json")
+    if os.path.exists(p):
+        h = _load("hull_sample_2031_results.json")
+        pr, rc = h["precision_all_predictions"], h["recall_random_half"]
+        rows.append(_row("Independent checks", "Hull extraction precision after the fixes, new 200-contract sample (AI-labelled)",
+                         pr["precision"], pr["precision_ci95"], pr["tp"] + pr["fp"], "wilson",
+                         "Re-test of the rules fixed after the 2029 sample, on contracts never checked before. Target >= 0.95: "
+                         + ("CI lower bound clears it." if pr["precision_ci95"][0] >= 0.95 else "not confirmed by the CI.")))
+        rows.append(_row("Independent checks", "Hull extraction recall after the fixes, random half of the new sample (AI-labelled)",
                          rc["recall"], rc["recall_ci95"], rc["tp"] + rc["fn"], "wilson", ""))
     return rows
 
