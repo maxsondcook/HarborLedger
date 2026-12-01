@@ -1,15 +1,20 @@
 {
   "ledger_funnel": {
     "contracts": 1965,
-    "single_vessel": 955,
-    "repair_type": 525,
-    "non_nuclear": 517,
-    "not_planning": 512,
-    "base_ge_5m": 438,
-    "closed": 399
+    "single_vessel": 980,
+    "repair_type": 536,
+    "non_nuclear": 528,
+    "not_planning": 523,
+    "base_ge_5m": 448,
+    "closed": 409
   },
   "censoring": {
     "by_start_fy": [
+      {
+        "start_fy": 2011,
+        "n": 1,
+        "closed": 1
+      },
       {
         "start_fy": 2012,
         "n": 1,
@@ -27,18 +32,18 @@
       },
       {
         "start_fy": 2015,
-        "n": 14,
-        "closed": 14
+        "n": 15,
+        "closed": 15
       },
       {
         "start_fy": 2016,
-        "n": 29,
-        "closed": 29
+        "n": 31,
+        "closed": 31
       },
       {
         "start_fy": 2017,
-        "n": 25,
-        "closed": 25
+        "n": 27,
+        "closed": 27
       },
       {
         "start_fy": 2018,
@@ -52,8 +57,8 @@
       },
       {
         "start_fy": 2020,
-        "n": 43,
-        "closed": 43
+        "n": 44,
+        "closed": 44
       },
       {
         "start_fy": 2021,
@@ -77,8 +82,8 @@
       },
       {
         "start_fy": 2025,
-        "n": 40,
-        "closed": 26
+        "n": 43,
+        "closed": 29
       },
       {
         "start_fy": 2026,
@@ -97,29 +102,29 @@
   "ci_method": "percentile bootstrap, 2000 resamples of closed availabilities, seed 7",
   "min_group": 8,
   "closed": {
-    "n_closed": 399,
-    "median_growth": 0.0832,
+    "n_closed": 409,
+    "median_growth": 0.0854,
     "median_growth_ci95": [
-      0.0692,
-      0.0991
+      0.0697,
+      0.1005
     ],
-    "share_grew": 0.7118,
+    "share_grew": 0.7115,
     "quantiles": {
-      "0.1": -0.0872,
-      "0.25": -0.0148,
-      "0.75": 0.2241,
-      "0.9": 0.4724
+      "0.1": -0.0876,
+      "0.25": -0.0152,
+      "0.75": 0.2261,
+      "0.9": 0.4715
     },
     "by_avail_type": [
       {
         "avail_type": "CMAV",
-        "n": 20,
-        "median_growth": 0.0249,
+        "n": 21,
+        "median_growth": 0.0256,
         "median_growth_ci95": [
-          -0.0593,
-          0.0717
+          -0.0586,
+          0.0747
         ],
-        "growth_dollars": 10280593
+        "growth_dollars": 11499213
       },
       {
         "avail_type": "DMP",
@@ -143,13 +148,13 @@
       },
       {
         "avail_type": "MTA",
-        "n": 100,
-        "median_growth": 0.1241,
+        "n": 105,
+        "median_growth": 0.136,
         "median_growth_ci95": [
-          0.0741,
-          0.1648
+          0.0857,
+          0.1724
         ],
-        "growth_dollars": 133445521
+        "growth_dollars": 141594828
       },
       {
         "avail_type": "PSA",
@@ -163,13 +168,13 @@
       },
       {
         "avail_type": "ROH",
-        "n": 106,
-        "median_growth": 0.1149,
+        "n": 110,
+        "median_growth": 0.0973,
         "median_growth_ci95": [
-          0.0661,
-          0.1723
+          0.0622,
+          0.1633
         ],
-        "growth_dollars": 303845611
+        "growth_dollars": 302253138
       },
       {
         "avail_type": "SIA",
@@ -186,7 +191,7 @@
         "n": 76,
         "median_growth": 0.0771,
         "median_growth_ci95": [
-          0.0395,
+          0.0364,
           0.1388
         ],
         "growth_dollars": 386140050
@@ -199,7 +204,7 @@
         "median_growth": 0.2472,
         "median_growth_ci95": [
           0.1557,
-          0.38
+          0.3682
         ],
         "growth_dollars": 62686190
       },
@@ -218,8 +223,8 @@
         "n": 20,
         "median_growth": 0.1093,
         "median_growth_ci95": [
-          0.0615,
-          0.1927
+          0.0666,
+          0.1984
         ],
         "growth_dollars": 205171185
       },
@@ -228,8 +233,8 @@
         "n": 30,
         "median_growth": 0.1032,
         "median_growth_ci95": [
-          -0.0209,
-          0.1887
+          -0.0239,
+          0.1999
         ],
         "growth_dollars": 260155781
       },
@@ -239,37 +244,37 @@
         "median_growth": 0.158,
         "median_growth_ci95": [
           0.0995,
-          0.2478
+          0.2401
         ],
         "growth_dollars": 21495148
       },
       {
         "firm": "CABRAS",
-        "n": 8,
-        "median_growth": 0.1812,
+        "n": 10,
+        "median_growth": 0.1918,
         "median_growth_ci95": [
-          0.058,
-          0.3323
+          0.0652,
+          0.3059
         ],
-        "growth_dollars": 18986653
+        "growth_dollars": 20996166
       },
       {
         "firm": "DETYENS",
-        "n": 57,
-        "median_growth": 0.0813,
+        "n": 60,
+        "median_growth": 0.0815,
         "median_growth_ci95": [
           0.0203,
           0.1814
         ],
-        "growth_dollars": 91853062
+        "growth_dollars": 93758680
       },
       {
         "firm": "EAST_COAST_REPAIR",
         "n": 15,
         "median_growth": 0.0926,
         "median_growth_ci95": [
-          -0.0186,
-          0.2137
+          0.0063,
+          0.1977
         ],
         "growth_dollars": 41295593
       },
@@ -278,7 +283,7 @@
         "n": 14,
         "median_growth": 0.0702,
         "median_growth_ci95": [
-          -0.0241,
+          -0.0272,
           0.2332
         ],
         "growth_dollars": 75706543
@@ -288,8 +293,8 @@
         "n": 15,
         "median_growth": 0.0404,
         "median_growth_ci95": [
-          -0.06,
-          0.1225
+          -0.0565,
+          0.1215
         ],
         "growth_dollars": 65125714
       },
@@ -308,20 +313,20 @@
         "n": 22,
         "median_growth": 0.1615,
         "median_growth_ci95": [
-          0.0021,
-          0.3369
+          0.0055,
+          0.3669
         ],
         "growth_dollars": 191237017
       },
       {
         "firm": "NAVANTIA",
-        "n": 24,
-        "median_growth": 0.0319,
+        "n": 25,
+        "median_growth": 0.0323,
         "median_growth_ci95": [
           -0.0034,
-          0.0433
+          0.062
         ],
-        "growth_dollars": 11263723
+        "growth_dollars": 12482342
       },
       {
         "firm": "SEATRIUM",
@@ -335,55 +340,55 @@
       },
       {
         "firm": "VIGOR",
-        "n": 58,
+        "n": 60,
         "median_growth": 0.0561,
         "median_growth_ci95": [
-          0.0153,
-          0.0805
+          0.0146,
+          0.0811
         ],
-        "growth_dollars": 225746859
+        "growth_dollars": 226811941
       },
       {
         "firm": "unmapped",
-        "n": 45,
-        "median_growth": 0.1466,
+        "n": 46,
+        "median_growth": 0.1499,
         "median_growth_ci95": [
-          0.0354,
-          0.1874
+          0.0371,
+          0.2001
         ],
-        "growth_dollars": 94898428
+        "growth_dollars": 97036663
       }
     ],
     "by_start_fy": [
       {
         "start_fy": 2015,
-        "n": 14,
-        "median_growth": 0.0665,
+        "n": 15,
+        "median_growth": 0.0709,
         "median_growth_ci95": [
-          -0.0039,
+          -0.0155,
           0.1724
         ],
-        "growth_dollars": 22176700
+        "growth_dollars": 22918163
       },
       {
         "start_fy": 2016,
-        "n": 29,
+        "n": 31,
         "median_growth": 0.1423,
         "median_growth_ci95": [
           0.0817,
           0.2117
         ],
-        "growth_dollars": 127412520
+        "growth_dollars": 128477601
       },
       {
         "start_fy": 2017,
-        "n": 25,
+        "n": 27,
         "median_growth": 0.0823,
         "median_growth_ci95": [
           0.0476,
-          0.1398
+          0.1353
         ],
-        "growth_dollars": 96758538
+        "growth_dollars": 96664156
       },
       {
         "start_fy": 2018,
@@ -401,26 +406,26 @@
         "median_growth": -0.0128,
         "median_growth_ci95": [
           -0.0546,
-          0.0549
+          0.0551
         ],
         "growth_dollars": 29134009
       },
       {
         "start_fy": 2020,
-        "n": 43,
-        "median_growth": 0.0721,
+        "n": 44,
+        "median_growth": 0.0788,
         "median_growth_ci95": [
-          -0.021,
-          0.181
+          -0.0195,
+          0.1877
         ],
-        "growth_dollars": 131543675
+        "growth_dollars": 132811725
       },
       {
         "start_fy": 2021,
         "n": 48,
         "median_growth": 0.0721,
         "median_growth_ci95": [
-          0.0258,
+          0.0256,
           0.1378
         ],
         "growth_dollars": 181146042
@@ -440,8 +445,8 @@
         "n": 47,
         "median_growth": 0.136,
         "median_growth_ci95": [
-          0.0759,
-          0.2076
+          0.0796,
+          0.2112
         ],
         "growth_dollars": 193450749
       },
@@ -457,13 +462,13 @@
       },
       {
         "start_fy": 2025,
-        "n": 26,
-        "median_growth": 0.0866,
+        "n": 29,
+        "median_growth": 0.0911,
         "median_growth_ci95": [
-          0.0498,
-          0.2135
+          0.0668,
+          0.2229
         ],
-        "growth_dollars": 71472489
+        "growth_dollars": 76829343
       }
     ]
   }

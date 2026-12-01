@@ -87,3 +87,29 @@ def test_name_next_to_hull_is_a_label_not_a_second_ship():
     assert [(x["hull"], x["confidence"] < hulls.ASSERT_THRESHOLD) for x in r] == [("AO-208", True)]
     # a name with no designator next to it is still looked up
     assert [x["hull"] for x in hulls.resolve("USNS EARL WARREN MTA FY25", g)] == ["AO-207"]
+
+
+def test_round1_fixes_from_blind_sample_2031():
+    g = hulls.Gazetteer()
+    for n, h in (("MOUNT WHITNEY", "LCC-20"), ("RAPPAHANNOCK", "AO-204"), ("SPEARHEAD", "EPF-1"),
+                 ("WALLY SCHIRRA", "AKE-8"), ("RICHARD E BYRD", "AKE-4"), ("PECOS", "AO-197")):
+        g.add(n, h, "wikipedia")
+    hs = lambda d: [(x["hull"], x["confidence"] >= hulls.ASSERT_THRESHOLD) for x in hulls.resolve(d, g)]
+    # multi-ship, multi-option contracts are class-level
+    assert all(not ok for _, ok in hs("SAN DIEGO LPD 4&LSD 41/49 NON-DOCKING MSMO"))
+    # a designator inside a document code is not a ship
+    assert hs("USS CAPE ST GEORGE (CG-71) SCMAV; SSP: TPPC-CG70-SWRMC18-S") == [("CG-71", True)]
+    # short ranges expand; long "ranges" (years, codes) do not
+    assert [h for h, _ in hs("SSN 810-811 FWD ASSEMBLY MATERIAL")] == ["SSN-810", "SSN-811"]
+    assert [h for h, _ in hs("DDG 105-2019 SUPPORT")] == ["DDG-105"]
+    # service craft
+    assert hs("YRBM(L)-46 BERTHING BARGE") == [("YRBML-46", True)]
+    assert hs("YTT-11 SLEP") == [("YTT-11", True)]
+    # names: MT, a full stop, a misspelling, no prefix; an initial still does not end a name
+    assert hs("USS MT WHITNEY  ROH - SETTLEMENT") == [("LCC-20", True)]
+    assert hs("PERFORM THE ROH/DD ON THE USNS WALLY SCHIRRA. LEGE") == [("AKE-8", True)]
+    assert hs("IGF::OT::IGF USNS RAPPAHANNICK MTA") == [("AO-204", True)]
+    assert hs("IGF::CT::IGF SPEARHEAD-ROH-SOR-POP") == [("EPF-1", True)]
+    assert hs("USNS RICHARD E. BYRD ROH FY24") == [("AKE-4", True)]
+    # a bare word that is not a known ship name is not matched
+    assert hs("GENERAL SRA SUPPORT SERVICES") == []

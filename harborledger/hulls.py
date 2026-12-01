@@ -23,6 +23,8 @@ CLASSES = [
     "AO", "AOE", "AKE", "AH", "ARS", "ATS", "AKR", "AK", "ACS", "AE", "AFSB", "LCU", "YP",
     "ARDM", "AFDM", "AFDL", "APL", "YRBM", "ATF", "AGSE", "AOT", "AVB", "AP", "ARC", "ESB",
     "MLP", "LX", "AFS", "AOR", "AGER", "TAO", "TAKE", "TAKR", "TAGOS", "TAGS", "TAH",
+    # Navy service craft and landing craft (added 2026-12-01 after blind sample 2031 missed them)
+    "YT", "YTB", "YTT", "YRBM", "YRBML", "YFND", "YWO", "LCAC",
 ]
 # Old designators normalised to current ones.
 CLASS_ALIASES = {"JHSV": "EPF", "MLP": "ESD", "AFSB": "ESB", "TAO": "AO", "TAKE": "AKE",
@@ -41,7 +43,7 @@ HULL_RE = re.compile(
 CLASS_REF_RE = re.compile(r"^\s*[-\s]?(?:CLASS|CL\b|FLIGHT|FLT)")
 # "USS ARLEIGH BURKE", "USNS RICHARD E. BYRD" - name runs until a stop token.
 NAME_RE = re.compile(L + r"(?P<pfx>USS|USNS)[\s_\-:]+(?P<name>[A-Z][A-Z.' \-]{1,40}?)"
-                     r"(?=\s*(?:\(|\d|,|;|/|$|\s-\s|\s(?:FY|SRA|DSRA|EDSRA|PIA|DPIA|ROH|MTA|SIA|"
+                     r"(?=\s*(?:\(|\d|,|;|/|$|(?<![\s.][A-Z])\.(?:\s|$)|\s-\s|\s(?:FY|SRA|DSRA|EDSRA|PIA|DPIA|ROH|MTA|SIA|"
                      r"ISRA|CMAV|PMAV|DMP|RCOH|SSP|SERM|EOH|VOYAGE|MID|EMERGENT|CNO|DRY|DD\b|"
                      r"PSA|PMA|SELRES|AVAIL|REPAIR|CONUS|OCONUS|CODE|POP|IN\b|AT\b|FOR\b|AND\b|"
                      r"PHASE|CLIN|MODERN|MAINT|OVERHAUL|ADVANCE|PLANNING|DOCKING|SHIPYARD|"
@@ -73,20 +75,49 @@ def norm_hull(cls, num):
 def norm_name(s):
     s = s.upper().replace(".", " ").replace("'", "")
     s = re.sub(r"[^A-Z ]", " ", s)
+    s = re.sub(r"\bMT\b", "MOUNT", s)          # "USS MT WHITNEY" -> MOUNT WHITNEY
     return re.sub(r"\s+", " ", s).strip()
 
 
+# "SSN 807-809": a short ascending range after the number names every hull in it.
+RANGE_RE = re.compile(r"\s?-\s?(\d{1,4})(?![A-Z0-9])")
+RANGE_MAX = 5
+
+
+def _prep(desc):
+    """Upper-case and normalise spellings that would hide a designator ("YRBM(L)-46" -> "YRBML-46")."""
+    return desc.upper().replace("YRBM(L)", "YRBML")
+
+
+def _in_code(text, m):
+    """True when the designator is glued by hyphens into a document code ("TPPC-CG70-SWRMC18")."""
+    before = text[max(0, m.start() - 2):m.start()]
+    after = text[m.end():m.end() + 2]
+    return bool(re.fullmatch(r"[A-Z0-9]-", before)) and bool(re.fullmatch(r"-[A-Z0-9]", after))
+
+
+def _numbers(text, m):
+    nums = [m.group("num")] + re.findall(r"\d{1,4}", m.group("more") or "")
+    r = RANGE_RE.match(text, m.end())
+    if r and not m.group("more"):
+        lo, hi = int(m.group("num")), int(r.group(1))
+        if lo < hi <= lo + RANGE_MAX:
+            nums = [str(n) for n in range(lo, hi + 1)]
+    return nums
+
+
 def extract_hulls(desc):
-    """Return [(hull, span_text)] for explicit hull designators, skipping class references."""
+    """Return [(hull, span_text)] for explicit hull designators, skipping class references and
+    designators inside document codes; short ranges are expanded."""
     if not desc:
         return []
-    text = desc.upper()
+    text = _prep(desc)
     out = []
     for m in HULL_RE.finditer(text):
-        if CLASS_REF_RE.match(text[m.end():]):
+        if CLASS_REF_RE.match(text[m.end():]) or _in_code(text, m):
             continue
         cls = m.group("cls")
-        nums = [m.group("num")] + re.findall(r"\d{1,4}", m.group("more") or "")
+        nums = _numbers(text, m)
         for n in nums:
             if int(n) == 0:
                 continue
@@ -121,12 +152,12 @@ def hull_spans(desc):
     """[(hull, start, end)] for explicit hull designators (same filtering as extract_hulls)."""
     if not desc:
         return []
-    text = desc.upper()
+    text = _prep(desc)
     out = []
     for m in HULL_RE.finditer(text):
-        if CLASS_REF_RE.match(text[m.end():]):
+        if CLASS_REF_RE.match(text[m.end():]) or _in_code(text, m):
             continue
-        for n in [m.group("num")] + re.findall(r"\d{1,4}", m.group("more") or ""):
+        for n in _numbers(text, m):
             if int(n):
                 out.append((norm_hull(m.group("cls"), n), m.start(), m.end()))
     return out
@@ -213,6 +244,14 @@ class Gazetteer:
                 cands.update(hulls_)
         if len(cands) == 1:
             return cands.pop(), "short_form"
+        # a misspelling of exactly one known name ("RAPPAHANNICK"); only for names written after
+        # USS/USNS, only when one candidate is very close and clearly ahead of the next
+        import difflib
+        scored = sorted(((difflib.SequenceMatcher(None, q, n).ratio(), n) for n in self.by_name), reverse=True)
+        if scored and scored[0][0] >= FUZZY_MIN and (len(scored) == 1 or scored[0][0] - scored[1][0] >= FUZZY_MARGIN):
+            hits = self.by_name[scored[0][1]]
+            if len(hits) == 1:
+                return next(iter(hits)), "fuzzy"
         return None, None
 
     def _exact(self, q):
@@ -228,10 +267,13 @@ class Gazetteer:
 # Lead ships whose hull number doubles as the name of the whole program ("DDG-51" = the
 # Arleigh Burke class). A bare mention with no ship name and no availability type is
 # treated as a program reference.
-CLASS_LEAD = {"DDG-51", "DDG-1000", "CG-47", "LCS-1", "LCS-2", "FFG-62", "LPD-17", "LSD-41",
+CLASS_LEAD = {"LPD-4", "DDG-51", "DDG-1000", "CG-47", "LCS-1", "LCS-2", "FFG-62", "LPD-17", "LSD-41",
               "LSD-49", "LHA-6", "LHD-1", "CVN-78", "SSN-774", "SSN-21", "SSBN-826", "AO-205",
               "AKE-1", "EPF-1", "ESB-3", "ESD-1"}
-ASSERT_THRESHOLD = 0.5   # edges below this are kept for audit but not counted as vessel links
+ASSERT_THRESHOLD = 0.5
+FUZZY_MIN, FUZZY_MARGIN = 0.9, 0.08
+# MSMO = multi-ship, multi-option: a contract for a group of ships of a class, not one ship
+MULTI_SHIP_RE = re.compile(r"(?<![A-Z])MSMO(?![A-Z])")   # edges below this are kept for audit but not counted as vessel links
 
 
 def _class(h):
@@ -267,7 +309,11 @@ def resolve(desc, gaz):
             cands = {hit} if hit else set()
         if cands and h0 not in cands and any(_class(c) == _class(h0) for c in cands):
             conflict.add(h0)
+    multi_ship = bool(MULTI_SHIP_RE.search(desc.upper())) and not names and not has_avail
     for h, span in hulls:
+        if multi_ship:
+            res.append({"hull": h, "method": "regex_hull_multiship", "evidence": span, "confidence": 0.4})
+            continue
         if h in conflict:
             res.append({"hull": h, "method": "regex_hull_name_conflict", "evidence": span,
                         "confidence": 0.4})
@@ -283,8 +329,22 @@ def resolve(desc, gaz):
             continue
         h, how = gaz.lookup_with_method(n) if gaz else (None, None)
         if h and h not in hull_set:
-            res.append({"hull": h, "method": "gazetteer" if how == "exact" else "gazetteer_short",
+            res.append({"hull": h, "method": {"exact": "gazetteer", "short_form": "gazetteer_short",
+                                              "fuzzy": "gazetteer_fuzzy"}[how],
                         "evidence": f"{pfx} {n}",
-                        "confidence": 0.85 if how == "exact" else 0.7})
+                        "confidence": {"exact": 0.85, "short_form": 0.7, "fuzzy": 0.6}[how]})
             hull_set.add(h)
+    # A ship name with no USS/USNS prefix, at the start of the description and followed by a
+    # repair-availability type ("SPEARHEAD ROH/DD 24", "IGF::CT::IGF SPEARHEAD-ROH-..."). Exact names only.
+    if not res and gaz:
+        m = BARE_RE.match(desc.upper().replace("_", " "))
+        if m:
+            n = norm_name(m.group("name"))
+            hits = gaz.by_name.get(n)
+            if hits and len(hits) == 1 and len(n) >= 5:
+                res.append({"hull": next(iter(hits)), "method": "gazetteer_bare", "evidence": n, "confidence": 0.6})
     return res
+
+
+BARE_RE = re.compile(r"^\s*(?:IGF::[A-Z]{2}::IGF[\s:\-]*)?(?P<name>[A-Z][A-Z' ]{3,30}?)[\s\-/]+"
+                     r"(?:ROH|SRA|DSRA|MTA|PMAV|CMAV|DMP|DPMA|SIA|PSA|EOH|MID[\s-]?TERM)(?![A-Z])")

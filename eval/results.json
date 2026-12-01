@@ -54,14 +54,14 @@
       [
         "FN",
         "N0002408C4416",
-        "CVN-68",
+        "CVN-74",
         "",
         "EXECUTION PLANNING FOR CVN 72 FY09 PIA.  BASE AWARD FOR THE PLANNING AND ACCOMPLISHMENT OF"
       ],
       [
         "FN",
         "N0002408C4416",
-        "CVN-74",
+        "CVN-68",
         "",
         "EXECUTION PLANNING FOR CVN 72 FY09 PIA.  BASE AWARD FOR THE PLANNING AND ACCOMPLISHMENT OF"
       ]
@@ -99,14 +99,14 @@
       [
         "FN",
         "N0016721F0120",
-        "SSN-808",
+        "SSN-809",
         "",
         "SSN 807-809 FWD ASSEMBLY MATERIAL"
       ],
       [
         "FN",
         "N0016721F0120",
-        "SSN-809",
+        "SSN-808",
         "",
         "SSN 807-809 FWD ASSEMBLY MATERIAL"
       ],
@@ -226,14 +226,14 @@
       [
         "FN",
         "N4033926CF501",
-        "WPC-1144",
+        "WPC-1147",
         "",
         "USCGC GLEN HARRIS AND USCGC CLARENCE SUTPHIN QL3 FY26"
       ],
       [
         "FN",
         "N4033926CF501",
-        "WPC-1147",
+        "WPC-1144",
         "",
         "USCGC GLEN HARRIS AND USCGC CLARENCE SUTPHIN QL3 FY26"
       ],
@@ -257,6 +257,133 @@
         "YTT-10",
         "",
         "MAINTENANCE, REPAIR AND PRESERVATION OF YTT-10."
+      ]
+    ],
+    "pass": true
+  },
+  "hull_sample_2031.csv": {
+    "sample_file": "eval/hull_sample_2031.csv",
+    "precision": 0.986,
+    "precision_ci95": [
+      0.951,
+      0.996
+    ],
+    "recall": 0.929,
+    "recall_ci95": [
+      0.877,
+      0.96
+    ],
+    "tp": 143,
+    "fp": 2,
+    "fn": 11,
+    "by_method": {
+      "regex_hull": {
+        "correct": 91,
+        "n": 93,
+        "precision": 0.978
+      },
+      "gazetteer": {
+        "correct": 50,
+        "n": 50,
+        "precision": 1.0
+      },
+      "gazetteer_short": {
+        "correct": 2,
+        "n": 2,
+        "precision": 1.0
+      }
+    },
+    "errors": [
+      [
+        "FP",
+        "N0002412C4403",
+        "LPD-4",
+        "regex_hull",
+        "SAN DIEGO LPD 4&LSD 41/49 NON-DOCKING MSMO"
+      ],
+      [
+        "FN",
+        "JG02",
+        "LCC-20",
+        "",
+        "USS MT WHITNEY  ROH - SETTLEMENT OF RFPS"
+      ],
+      [
+        "FN",
+        "N4523A22C1052",
+        "YTT-11",
+        "",
+        "YTT-11 SLEP"
+      ],
+      [
+        "FN",
+        "N3220517C4150",
+        "EPF-1",
+        "",
+        "IGF::CT::IGF SPEARHEAD-ROH-SOR-POP: 31 OCT 2017 - 08 JAN 2018; CNZR"
+      ],
+      [
+        "FP",
+        "N5523618F4014",
+        "CG-70",
+        "regex_hull",
+        "IGF::CT::IGF-440_USS CAPE ST GEORGE (CG-71) FISCAL YEAR 18 SCMAV; SSP: TPPC-CG70-SWRMC18-S"
+      ],
+      [
+        "FN",
+        "N0016722F0184",
+        "SSN-811",
+        "",
+        "SSN 810-811 FWD ASSEMBLY MATERIAL"
+      ],
+      [
+        "FN",
+        "N6817125F6144",
+        "DDG-51",
+        "",
+        "USS ARB FY26 CMAV ROTA-012-25"
+      ],
+      [
+        "FN",
+        "N5005418C0003",
+        "TSV-2",
+        "",
+        "USNS HUGO (TSV-2) DPMA"
+      ],
+      [
+        "FN",
+        "N3220516C4009",
+        "AO-204",
+        "",
+        "N104A CASTELLAT IGF::OT::IGF USNS RAPPAHANNICK MTA"
+      ],
+      [
+        "FN",
+        "N5005418F5121",
+        "YRBML-46",
+        "",
+        "YRBM(L)-46 BERTHING BARGE"
+      ],
+      [
+        "FN",
+        "N4215825FSW50",
+        "YWO-2",
+        "",
+        "YWO-2 OVERHAUL"
+      ],
+      [
+        "FN",
+        "N0002422F4301",
+        "SSN-571",
+        "",
+        "HS NAUTILUS PRESERVATION AVAILABILITY"
+      ],
+      [
+        "FN",
+        "N3220516C4307",
+        "AKE-8",
+        "",
+        "CONTRACT AWARD TO VIGOR MARINE, LLC. TO PERFORM THE ROH/DD ON THE USNS WALLY SCHIRRA. LEGE"
       ]
     ],
     "pass": true

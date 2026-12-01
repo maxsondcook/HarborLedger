@@ -227,7 +227,7 @@
   {
     "area": "Repair cost ledger",
     "metric": "Repair availabilities tied to one hull (closed)",
-    "value": 399,
+    "value": 409,
     "ci95": null,
     "n": null,
     "method": "count",
@@ -236,24 +236,24 @@
   {
     "area": "Repair cost ledger",
     "metric": "Median growth beyond base + options (closed availabilities)",
-    "value": 0.0832,
+    "value": 0.0854,
     "ci95": [
-      0.069,
-      0.099
+      0.07,
+      0.101
     ],
-    "n": 399,
+    "n": 409,
     "method": "bootstrap",
     "note": "Descriptive only. Growth is in obligations, not costs."
   },
   {
     "area": "Repair cost ledger",
     "metric": "Share of closed availabilities that grew at all",
-    "value": 0.7118,
+    "value": 0.7115,
     "ci95": [
-      0.665,
-      0.754
+      0.666,
+      0.753
     ],
-    "n": 399,
+    "n": 409,
     "method": "wilson",
     "note": ""
   }
