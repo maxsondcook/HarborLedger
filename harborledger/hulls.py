@@ -27,6 +27,7 @@ CLASSES = [
     "YT", "YTB", "YTT", "YRBM", "YRBML", "YFND", "YWO", "LCAC",
     # added after blind sample 2033: training support vessels, moored training ships, barges
     "TSV", "MTS", "YFNB",
+    "YD",   # floating cranes (added after blind sample 2035)
 ]
 # Old designators normalised to current ones.
 CLASS_ALIASES = {"JHSV": "EPF", "MLP": "ESD", "AFSB": "ESB", "TAO": "AO", "TAKE": "AKE",
@@ -278,6 +279,8 @@ class Gazetteer:
 CLASS_LEAD = {"FFG-7", "LPD-4", "DDG-51", "DDG-1000", "CG-47", "LCS-1", "LCS-2", "FFG-62", "LPD-17", "LSD-41",
               "LSD-49", "LHA-6", "LHD-1", "CVN-78", "SSN-774", "SSN-21", "SSBN-826", "AO-205",
               "AKE-1", "EPF-1", "ESB-3", "ESD-1"}
+# lead ships delivered by 2005, long before the FY2015-2026 contracts: a PSA cannot be theirs
+OLD_LEADS = {"DDG-51", "CG-47", "FFG-7", "LPD-4", "LSD-41", "LSD-49", "LHD-1", "SSN-21", "SSN-774"}
 ASSERT_THRESHOLD = 0.5
 FUZZY_MIN, FUZZY_MARGIN = 0.9, 0.08
 # MSMO = multi-ship, multi-option: a contract for a group of ships of a class, not one ship
@@ -329,7 +332,10 @@ def resolve(desc, gaz):
         # a lead hull written on its own is usually the class ("DDG 51 SHIPSETS", "DDG 51 PSA ... FOR DDG 113");
         # in a list within the same designator it is a ship ("LCS 1&3", "DDG1000/1")
         listed = bool(re.search(r"[,/&]|AND|\d\s?-\s?\d", span))
-        if h in CLASS_LEAD and not names and not has_avail and not listed:
+        # a post-shakedown availability (PSA) only follows delivery, so for a lead ship delivered long before
+        # this data ("DDG 51 PSA", 1991) it means a new ship of the class; newer leads (DDG-1000, LCS-2) keep it
+        psa_only = extract_avail(desc) == "PSA" and h in OLD_LEADS
+        if h in CLASS_LEAD and not names and (not has_avail or psa_only) and not listed:
             res.append({"hull": h, "method": "regex_hull_classlead", "evidence": span,
                         "confidence": 0.4})
             continue

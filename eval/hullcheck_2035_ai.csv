@@ -1,0 +1,201 @@
+item,label_hulls,label_note
+1,DDG-98,
+2,AH-20,USNS Comfort
+3,DDG-78,USS Porter
+4,MCM-10,
+5,AKE-7,USNS Carl Brashear
+6,APL-50,
+7,,"CG class modernization, no specific ship"
+8,,three MCM vessels not named
+9,LCS-5,
+10,,
+11,,DDG 51 class
+12,CVN-76,
+13,DDG-59,USS Russell
+14,LCAC-27;LCAC-38;LCAC-55;LCAC-60,
+15,LPD-21;LPD-25,
+16,,
+17,SSN-775,
+18,,
+19,,"SHIP 1 is a contract line, not a hull"
+20,CVN-70,
+21,APL-40,
+22,AO-201,USNS Patuxent
+23,AO-195,
+24,,CG repair generic
+25,,
+26,AO-200,
+27,LHD-2,
+28,,
+29,ESB-5,USS Miguel Keith
+30,DDG-67,
+31,CG-63,
+32,,
+33,CVN-74,
+34,LCS-16,
+35,DDG-81,
+36,DDG-109,
+37,AO-199,USNS Tippecanoe
+38,CVN-79,
+39,CVN-77,
+40,AO-188,
+41,AKE-9,USNS Matthew Perry
+42,LCS-8,
+43,LCS-36,
+44,,
+45,AO-205,USNS John Lewis
+46,DDG-71,
+47,PC-8,
+48,LPD-22;LPD-23;LPD-25,
+49,,
+50,LPD-22,LSD/LPD class code ignored
+51,LCS-31,
+52,CG-61,USS Monterey
+53,DDG-91,
+54,LSD-44,
+55,DDG-78,USS Porter
+56,CVN-75,
+57,DDG-104,
+58,LHD-7,USS Iwo Jima
+59,,"LPD class contract, no ship"
+60,DDG-78,USS Porter
+61,LHD-5,
+62,LCS-17,
+63,NAME:ROOSEVELT,unsure; could be DDG-80 or CVN-71 (SIA suggests DDG-80)
+64,LSD-46,
+65,CG-71,
+66,DDG-114,
+67,LHD-1,
+68,LCS-10,
+69,DDG-79,USS Oscar Austin
+70,,DDG 1000 class programme design
+71,,
+72,LCC-19,
+73,LHD-4,
+74,AKE-3,USNS Alan Shepard
+75,EPF-9,
+76,AKE-10,USNS Charles Drew
+77,,
+78,YD-259,
+79,LSD-52,
+80,AKE-3,
+81,AKE-11,USNS Washington Chambers
+82,,"LCAC programme, no specific craft"
+83,LHA-10,
+84,LCAC-84,
+85,,
+86,EPF-8,USNS Yuma
+87,AO-187,USNS Henry J. Kaiser
+88,CVN-72,
+89,MTS-711,
+90,,
+91,DDG-102,
+92,,LHA-6 class support
+93,AKE-4,USNS Richard E. Byrd
+94,,
+95,DDG-113;DDG-115,
+96,AH-19,USNS Mercy
+97,DDG-75,USS Donald Cook
+98,AKE-10,USNS Charles Drew
+99,LCS-14,
+100,EPF-14,USNS Cody
+101,,
+102,CG-65,
+103,ESB-4,USS Hershel Woody Williams abbreviated HWW
+104,LHD-4,
+105,,
+106,,DDG 51 class
+107,CVN-74,
+108,CVN-72,
+109,LPD-26,
+110,PC-4,
+111,,
+112,YRBM-15,
+113,,
+114,CVN-70,misspelled Carl Vinson
+115,AO-195,
+116,CVN-74,
+117,LCS-34,
+118,LSD-51,USS Oak Hill
+119,DDG-77,
+120,SSN-802;SSN-803,
+121,CG-66,
+122,,
+123,LHD-4,
+124,AO-193,USNS Walter S. Diehl
+125,CVN-65,
+126,AS-40,Frank Cable
+127,DDG-78,
+128,AKE-14,USNS Cesar Chavez
+129,,CG class contract
+130,SSN-711,
+131,,
+132,,
+133,,
+134,LHD-1,
+135,DDG-82,
+136,,
+137,SSN-698,
+138,LSD-46,
+139,,
+140,AO-198,USNS Big Horn
+141,,
+142,,
+143,LSD-45,USS Comstock
+144,CVN-68,
+145,,
+146,,"DDG 51 PSA, no hull named"
+147,LCS-17,
+148,PC-13,
+149,,
+150,AO-188,
+151,AGM-25,
+152,YRBML-41,
+153,,
+154,DDG-84,
+155,,
+156,LCS-18,
+157,,DDG 51 class construction
+158,DDG-122;DDG-124,
+159,,
+160,ARC-7,USNS Zeus
+161,,
+162,CVN-71,
+163,AO-194,
+164,,"LCS PMAV, no hull named"
+165,DDG-56,
+166,AO-204,USNS Rappahannock misspelled
+167,AO-205,
+168,AO-198,
+169,CG-53,
+170,,
+171,AO-203,USNS Laramie
+172,,
+173,LSD-44,
+174,,"LCS PMAV, no hull named"
+175,,
+176,,
+177,AFDL-6,
+178,LHA-6,
+179,AKE-4,
+180,ARS-51,USNS Grasp
+181,AO-202,USNS Yukon
+182,,
+183,AKE-7,USNS Carl Brashear
+184,AKE-12,USNS McLean
+185,EPF-5,USNS Trenton
+186,CG-55,
+187,,
+188,,"NSW RIBs identified by 11MRX serials, not hull numbers"
+189,,
+190,LHD-4,
+191,YD-254,
+192,ARDM-5,ARCO
+193,,
+194,,
+195,DDG-60,
+196,LCAC-83,
+197,,
+198,,
+199,AH-19,DD 16 is a dry dock
+200,,CVN class

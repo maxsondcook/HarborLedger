@@ -1,0 +1,67 @@
+{
+  "labeller": "AI labeller (blind: description only; rule output not shown)",
+  "adjudicated_items": [],
+  "precision_all_predictions": {
+    "precision": 0.993,
+    "precision_ci95": [
+      0.962,
+      0.999
+    ],
+    "tp": 145,
+    "fp": 1,
+    "pass": true
+  },
+  "recall_random_half": {
+    "recall": 0.889,
+    "recall_ci95": [
+      0.765,
+      0.952
+    ],
+    "tp": 40,
+    "fn": 5
+  },
+  "errors": [
+    [
+      "FN",
+      "N6817125F6038",
+      "NAME:ROOSEVELT",
+      "",
+      "FY25 ROOSEVELT SIA LABOR"
+    ],
+    [
+      "FN",
+      "N4523A20C1050",
+      "YD-259",
+      "",
+      "YD-259 FLOATING CRANE MAINTENANCE, REPAIR, AND PRESERVATION"
+    ],
+    [
+      "FN",
+      "N6817123C0016",
+      "ESB-4",
+      "",
+      "USS HWW MTA FOR MSC AND FDRMC WORK ITEMS"
+    ],
+    [
+      "FN",
+      "N3220522C4055",
+      "AS-40",
+      "",
+      "N104B2/PM4 R GARDNER FRANK CABLE ROHDD"
+    ],
+    [
+      "FP",
+      "N0002421C2310",
+      "DDG-51",
+      "regex_hull",
+      "DDG 51 PSA AT PEARL HARBOR AWARD"
+    ],
+    [
+      "FN",
+      "N5523615C0032",
+      "YD-254",
+      "",
+      "IGF::CT::IGF YD-254 (100 TON CRANE) DOCKING AVAILABILITY"
+    ]
+  ]
+}

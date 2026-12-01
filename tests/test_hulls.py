@@ -136,3 +136,20 @@ def test_lead_hull_alone_stays_a_class_reference():
     hs = lambda d: [(x["hull"], x["confidence"] >= hulls.ASSERT_THRESHOLD) for x in hulls.resolve(d, None)]
     assert hs("DDG 51 POST SHAKEDOWN AVAILABILITY EXECUTION FOR DDG 113 AND 115") == [
         ("DDG-51", False), ("DDG-113", True), ("DDG-115", True)]
+
+
+def test_round4_fixes_from_blind_sample_2035():
+    g = hulls.Gazetteer()
+    g.add("HWW", "ESB-4", "curated")
+    g.add("ARLEIGH BURKE", "DDG-51", "wikipedia")
+    hs = lambda d: [(x["hull"], x["confidence"] >= hulls.ASSERT_THRESHOLD) for x in hulls.resolve(d, g)]
+    assert hs("DDG 51 PSA AT PEARL HARBOR AWARD") == [("DDG-51", False)]            # new ship of the class
+    assert hs("USS ARLEIGH BURKE (DDG 51) FY22 SRA") == [("DDG-51", True)]          # the ship itself
+    assert hs("YD-259 FLOATING CRANE MAINTENANCE") == [("YD-259", True)]
+    assert hs("USS HWW MTA FOR MSC AND FDRMC WORK ITEMS") == [("ESB-4", True)]
+
+
+def test_psa_keeps_newer_lead_ships():
+    hs = lambda d: [(x["hull"], x["confidence"] >= hulls.ASSERT_THRESHOLD) for x in hulls.resolve(d, None)]
+    assert hs("DDG 1000 PSA-B AVAILABILITY") == [("DDG-1000", True)]
+    assert hs("LCS 2 PSA 2 KNOWN SCOPE") == [("LCS-2", True)]

@@ -1,7 +1,7 @@
 {
   "ledger_funnel": {
     "contracts": 1965,
-    "single_vessel": 986,
+    "single_vessel": 989,
     "repair_type": 537,
     "non_nuclear": 529,
     "not_planning": 524,
@@ -62,8 +62,8 @@
       },
       {
         "start_fy": 2021,
-        "n": 48,
-        "closed": 48
+        "n": 47,
+        "closed": 47
       },
       {
         "start_fy": 2022,
@@ -72,8 +72,8 @@
       },
       {
         "start_fy": 2023,
-        "n": 48,
-        "closed": 48
+        "n": 49,
+        "closed": 49
       },
       {
         "start_fy": 2024,
@@ -105,8 +105,8 @@
     "n_closed": 410,
     "median_growth": 0.0853,
     "median_growth_ci95": [
-      0.0697,
-      0.0993
+      0.0703,
+      0.0995
     ],
     "share_grew": 0.7122,
     "quantiles": {
@@ -148,23 +148,23 @@
       },
       {
         "avail_type": "MTA",
-        "n": 105,
-        "median_growth": 0.136,
+        "n": 106,
+        "median_growth": 0.1371,
         "median_growth_ci95": [
-          0.0857,
+          0.088,
           0.1724
         ],
-        "growth_dollars": 141594828
+        "growth_dollars": 142645525
       },
       {
         "avail_type": "PSA",
-        "n": 20,
-        "median_growth": 0.0562,
+        "n": 19,
+        "median_growth": 0.0415,
         "median_growth_ci95": [
-          -0.0833,
-          0.0883
+          -0.1051,
+          0.0854
         ],
-        "growth_dollars": 36843493
+        "growth_dollars": 30435497
       },
       {
         "avail_type": "ROH",
@@ -422,13 +422,13 @@
       },
       {
         "start_fy": 2021,
-        "n": 48,
-        "median_growth": 0.0721,
+        "n": 47,
+        "median_growth": 0.0717,
         "median_growth_ci95": [
           0.0256,
-          0.1378
+          0.1136
         ],
-        "growth_dollars": 181146042
+        "growth_dollars": 174738046
       },
       {
         "start_fy": 2022,
@@ -442,13 +442,13 @@
       },
       {
         "start_fy": 2023,
-        "n": 48,
-        "median_growth": 0.1244,
+        "n": 49,
+        "median_growth": 0.136,
         "median_growth_ci95": [
-          0.0705,
+          0.0759,
           0.2076
         ],
-        "growth_dollars": 193531579
+        "growth_dollars": 194582277
       },
       {
         "start_fy": 2024,

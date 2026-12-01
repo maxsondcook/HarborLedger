@@ -54,14 +54,14 @@
       [
         "FN",
         "N0002408C4416",
-        "CVN-74",
+        "CVN-68",
         "",
         "EXECUTION PLANNING FOR CVN 72 FY09 PIA.  BASE AWARD FOR THE PLANNING AND ACCOMPLISHMENT OF"
       ],
       [
         "FN",
         "N0002408C4416",
-        "CVN-68",
+        "CVN-74",
         "",
         "EXECUTION PLANNING FOR CVN 72 FY09 PIA.  BASE AWARD FOR THE PLANNING AND ACCOMPLISHMENT OF"
       ]
@@ -113,14 +113,14 @@
       [
         "FN",
         "N0002413C2400",
-        "LCAC-89",
+        "LCAC-88",
         "",
         "SERVICE LIFE EXTENSION PROGRAM AVAILABILITY FOR LCAC 88 AND 89"
       ],
       [
         "FN",
         "N0002413C2400",
-        "LCAC-88",
+        "LCAC-89",
         "",
         "SERVICE LIFE EXTENSION PROGRAM AVAILABILITY FOR LCAC 88 AND 89"
       ]
@@ -226,28 +226,28 @@
       [
         "FN",
         "N4033926CF501",
-        "WPC-1147",
-        "",
-        "USCGC GLEN HARRIS AND USCGC CLARENCE SUTPHIN QL3 FY26"
-      ],
-      [
-        "FN",
-        "N4033926CF501",
         "WPC-1144",
         "",
         "USCGC GLEN HARRIS AND USCGC CLARENCE SUTPHIN QL3 FY26"
       ],
       [
         "FN",
+        "N4033926CF501",
+        "WPC-1147",
+        "",
+        "USCGC GLEN HARRIS AND USCGC CLARENCE SUTPHIN QL3 FY26"
+      ],
+      [
+        "FN",
         "N0002417C2480",
-        "LCAC-110",
+        "LCAC-109",
         "",
         "LCAC 109 AND 110 LONG LEAD TIME MATERIAL"
       ],
       [
         "FN",
         "N0002417C2480",
-        "LCAC-109",
+        "LCAC-110",
         "",
         "LCAC 109 AND 110 LONG LEAD TIME MATERIAL"
       ],
@@ -504,6 +504,89 @@
         "MTS-711",
         "",
         "ACCOMPLISH MRC 003 INSPECTION AND REPAIRS FOR USS SAN FRANCISCO MTS-711"
+      ]
+    ],
+    "pass": true
+  },
+  "hull_sample_2035.csv": {
+    "sample_file": "eval/hull_sample_2035.csv",
+    "precision": 0.993,
+    "precision_ci95": [
+      0.962,
+      0.999
+    ],
+    "recall": 0.967,
+    "recall_ci95": [
+      0.924,
+      0.986
+    ],
+    "tp": 145,
+    "fp": 1,
+    "fn": 5,
+    "by_method": {
+      "regex_hull": {
+        "correct": 108,
+        "n": 109,
+        "precision": 0.991
+      },
+      "gazetteer": {
+        "correct": 34,
+        "n": 34,
+        "precision": 1.0
+      },
+      "gazetteer_fuzzy": {
+        "correct": 2,
+        "n": 2,
+        "precision": 1.0
+      },
+      "gazetteer_short": {
+        "correct": 1,
+        "n": 1,
+        "precision": 1.0
+      }
+    },
+    "errors": [
+      [
+        "FN",
+        "N6817125F6038",
+        "NAME:ROOSEVELT",
+        "",
+        "FY25 ROOSEVELT SIA LABOR"
+      ],
+      [
+        "FN",
+        "N4523A20C1050",
+        "YD-259",
+        "",
+        "YD-259 FLOATING CRANE MAINTENANCE, REPAIR, AND PRESERVATION"
+      ],
+      [
+        "FN",
+        "N6817123C0016",
+        "ESB-4",
+        "",
+        "USS HWW MTA FOR MSC AND FDRMC WORK ITEMS"
+      ],
+      [
+        "FN",
+        "N3220522C4055",
+        "AS-40",
+        "",
+        "N104B2/PM4 R GARDNER FRANK CABLE ROHDD"
+      ],
+      [
+        "FP",
+        "N0002421C2310",
+        "DDG-51",
+        "regex_hull",
+        "DDG 51 PSA AT PEARL HARBOR AWARD"
+      ],
+      [
+        "FN",
+        "N5523615C0032",
+        "YD-254",
+        "",
+        "IGF::CT::IGF YD-254 (100 TON CRANE) DOCKING AVAILABILITY"
       ]
     ],
     "pass": true
