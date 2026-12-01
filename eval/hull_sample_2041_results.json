@@ -1,0 +1,116 @@
+{
+  "labeller": "AI labeller (blind: description only; rule output not shown)",
+  "adjudicated_items": [],
+  "precision_all_predictions": {
+    "precision": 0.982,
+    "precision_ci95": [
+      0.937,
+      0.995
+    ],
+    "tp": 109,
+    "fp": 2,
+    "pass": true
+  },
+  "recall_random_half": {
+    "recall": 0.412,
+    "recall_ci95": [
+      0.216,
+      0.64
+    ],
+    "tp": 7,
+    "fn": 10
+  },
+  "errors": [
+    [
+      "FN",
+      "N3220515C3004",
+      "AKE-14",
+      "",
+      "CONTRACT AWARD TO BAE SAN FRANSICO TO PERFORM THE ROH//DD ON THE USNS CESAR CHAVEZ IGF::OT"
+    ],
+    [
+      "FN",
+      "N3225325C1005",
+      "SSN-782",
+      "",
+      "791 DELAWARE AND 782 MISSISSIPPI SSTG NO. 1 AND NO. 2 MATERIAL"
+    ],
+    [
+      "FN",
+      "N3225325C1005",
+      "SSN-791",
+      "",
+      "791 DELAWARE AND 782 MISSISSIPPI SSTG NO. 1 AND NO. 2 MATERIAL"
+    ],
+    [
+      "FN",
+      "N5005417F0007",
+      "DDG-55",
+      "",
+      "IGF::CT::IGF USS STOUT EM AVAIL"
+    ],
+    [
+      "FP",
+      "N5005422C0006",
+      "TSV-4",
+      "regex_hull",
+      "USNS NARRAGANSETT (TSV-4)DPMA"
+    ],
+    [
+      "FN",
+      "N5005422C0006",
+      "ATF-167",
+      "",
+      "USNS NARRAGANSETT (TSV-4)DPMA"
+    ],
+    [
+      "FN",
+      "N3220522C4053",
+      "AO-193",
+      "",
+      "N104A1 - S. JEWELL - PM1 - USNS DIEHL DE-ACTIVATION"
+    ],
+    [
+      "FN",
+      "N3220516C4308",
+      "AKE-11",
+      "",
+      "CONTRACT AWARD TO BAE SAN FRANSICO TO PERFORM THE ROH/DD ON THE USNS WASHINGTON CHAMBERS I"
+    ],
+    [
+      "FN",
+      "N5005414C1401",
+      "LPD-17",
+      "",
+      "IGF::CT::IGF RPRS/ALTS FOR LPD-17 FY-14 PMA"
+    ],
+    [
+      "FN",
+      "N5005425F2049",
+      "NAME:HUNTER",
+      "",
+      "CNO FOR USNS HUNTER"
+    ],
+    [
+      "FP",
+      "N0002404C4152",
+      "CVN-68",
+      "regex_hull",
+      "200412!042697!1700!BZ004 !NAVAL SEA SYSTEMS COMMAND       !N0002404C4152  !A!N! !N!       "
+    ],
+    [
+      "FN",
+      "N6817126FT083",
+      "DDG-51",
+      "",
+      "FY26 ARB SIA SSP ROTA-504-27"
+    ],
+    [
+      "FN",
+      "N4523A21F0570",
+      "DDG-100",
+      "",
+      "KIDD 2C1 SRA"
+    ]
+  ]
+}

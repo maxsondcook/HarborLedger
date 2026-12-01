@@ -99,14 +99,14 @@
       [
         "FN",
         "N0016721F0120",
-        "SSN-809",
+        "SSN-808",
         "",
         "SSN 807-809 FWD ASSEMBLY MATERIAL"
       ],
       [
         "FN",
         "N0016721F0120",
-        "SSN-808",
+        "SSN-809",
         "",
         "SSN 807-809 FWD ASSEMBLY MATERIAL"
       ],
@@ -226,28 +226,28 @@
       [
         "FN",
         "N4033926CF501",
-        "WPC-1147",
-        "",
-        "USCGC GLEN HARRIS AND USCGC CLARENCE SUTPHIN QL3 FY26"
-      ],
-      [
-        "FN",
-        "N4033926CF501",
         "WPC-1144",
         "",
         "USCGC GLEN HARRIS AND USCGC CLARENCE SUTPHIN QL3 FY26"
       ],
       [
         "FN",
+        "N4033926CF501",
+        "WPC-1147",
+        "",
+        "USCGC GLEN HARRIS AND USCGC CLARENCE SUTPHIN QL3 FY26"
+      ],
+      [
+        "FN",
         "N0002417C2480",
-        "LCAC-109",
+        "LCAC-110",
         "",
         "LCAC 109 AND 110 LONG LEAD TIME MATERIAL"
       ],
       [
         "FN",
         "N0002417C2480",
-        "LCAC-110",
+        "LCAC-109",
         "",
         "LCAC 109 AND 110 LONG LEAD TIME MATERIAL"
       ],
@@ -644,6 +644,34 @@
       [
         "FN",
         "N0002424C2301",
+        "AO-219",
+        "",
+        "T-AO 214 - 221 DD&C BLOCK BUY"
+      ],
+      [
+        "FN",
+        "N0002424C2301",
+        "AO-221",
+        "",
+        "T-AO 214 - 221 DD&C BLOCK BUY"
+      ],
+      [
+        "FN",
+        "N0002424C2301",
+        "AO-217",
+        "",
+        "T-AO 214 - 221 DD&C BLOCK BUY"
+      ],
+      [
+        "FN",
+        "N0002424C2301",
+        "AO-215",
+        "",
+        "T-AO 214 - 221 DD&C BLOCK BUY"
+      ],
+      [
+        "FN",
+        "N0002424C2301",
         "AO-220",
         "",
         "T-AO 214 - 221 DD&C BLOCK BUY"
@@ -659,34 +687,6 @@
         "FN",
         "N0002424C2301",
         "AO-218",
-        "",
-        "T-AO 214 - 221 DD&C BLOCK BUY"
-      ],
-      [
-        "FN",
-        "N0002424C2301",
-        "AO-219",
-        "",
-        "T-AO 214 - 221 DD&C BLOCK BUY"
-      ],
-      [
-        "FN",
-        "N0002424C2301",
-        "AO-221",
-        "",
-        "T-AO 214 - 221 DD&C BLOCK BUY"
-      ],
-      [
-        "FN",
-        "N0002424C2301",
-        "AO-215",
-        "",
-        "T-AO 214 - 221 DD&C BLOCK BUY"
-      ],
-      [
-        "FN",
-        "N0002424C2301",
-        "AO-217",
         "",
         "T-AO 214 - 221 DD&C BLOCK BUY"
       ],
@@ -774,6 +774,133 @@
         "CVN-78",
         "",
         "TAS::17 1611::TAS CVN 78 SHIP CONSTRUCTION"
+      ]
+    ],
+    "pass": true
+  },
+  "hull_sample_2041.csv": {
+    "sample_file": "eval/hull_sample_2041.csv",
+    "precision": 0.982,
+    "precision_ci95": [
+      0.937,
+      0.995
+    ],
+    "recall": 0.908,
+    "recall_ci95": [
+      0.843,
+      0.948
+    ],
+    "tp": 109,
+    "fp": 2,
+    "fn": 11,
+    "by_method": {
+      "regex_hull": {
+        "correct": 69,
+        "n": 71,
+        "precision": 0.972
+      },
+      "gazetteer": {
+        "correct": 38,
+        "n": 38,
+        "precision": 1.0
+      },
+      "gazetteer_short": {
+        "correct": 2,
+        "n": 2,
+        "precision": 1.0
+      }
+    },
+    "errors": [
+      [
+        "FN",
+        "N3220515C3004",
+        "AKE-14",
+        "",
+        "CONTRACT AWARD TO BAE SAN FRANSICO TO PERFORM THE ROH//DD ON THE USNS CESAR CHAVEZ IGF::OT"
+      ],
+      [
+        "FN",
+        "N3225325C1005",
+        "SSN-782",
+        "",
+        "791 DELAWARE AND 782 MISSISSIPPI SSTG NO. 1 AND NO. 2 MATERIAL"
+      ],
+      [
+        "FN",
+        "N3225325C1005",
+        "SSN-791",
+        "",
+        "791 DELAWARE AND 782 MISSISSIPPI SSTG NO. 1 AND NO. 2 MATERIAL"
+      ],
+      [
+        "FN",
+        "N5005417F0007",
+        "DDG-55",
+        "",
+        "IGF::CT::IGF USS STOUT EM AVAIL"
+      ],
+      [
+        "FP",
+        "N5005422C0006",
+        "TSV-4",
+        "regex_hull",
+        "USNS NARRAGANSETT (TSV-4)DPMA"
+      ],
+      [
+        "FN",
+        "N5005422C0006",
+        "ATF-167",
+        "",
+        "USNS NARRAGANSETT (TSV-4)DPMA"
+      ],
+      [
+        "FN",
+        "N3220522C4053",
+        "AO-193",
+        "",
+        "N104A1 - S. JEWELL - PM1 - USNS DIEHL DE-ACTIVATION"
+      ],
+      [
+        "FN",
+        "N3220516C4308",
+        "AKE-11",
+        "",
+        "CONTRACT AWARD TO BAE SAN FRANSICO TO PERFORM THE ROH/DD ON THE USNS WASHINGTON CHAMBERS I"
+      ],
+      [
+        "FN",
+        "N5005414C1401",
+        "LPD-17",
+        "",
+        "IGF::CT::IGF RPRS/ALTS FOR LPD-17 FY-14 PMA"
+      ],
+      [
+        "FN",
+        "N5005425F2049",
+        "NAME:HUNTER",
+        "",
+        "CNO FOR USNS HUNTER"
+      ],
+      [
+        "FP",
+        "N0002404C4152",
+        "CVN-68",
+        "regex_hull",
+        "200412!042697!1700!BZ004 !NAVAL SEA SYSTEMS COMMAND       !N0002404C4152  !A!N! !N!       "
+      ],
+      [
+        "FN",
+        "N6817126FT083",
+        "DDG-51",
+        "",
+        "FY26 ARB SIA SSP ROTA-504-27"
+      ],
+      [
+        "FN",
+        "N4523A21F0570",
+        "DDG-100",
+        "",
+        "KIDD 2C1 SRA"
       ]
     ],
     "pass": true

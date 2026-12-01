@@ -49,7 +49,7 @@ NAME_RE = re.compile(L + r"(?P<pfx>USS|USNS|EX)[\s_\-:]+(?P<name>[A-Z][A-Z.' \-]
                      r"(?=\s*(?:\(|\d|,|;|/|$|(?<![\s.][A-Z])\.(?:\s|$)|\s-|\s(?:FY|SRA|DSRA|EDSRA|PIA|DPIA|ROH|MTA|SIA|"
                      r"ISRA|CMAV|PMAV|DMP|RCOH|SSP|SERM|EOH|VOYAGE|MID|EMERGENT|CNO|DRY|DD\b|"
                      r"PSA|PMA|SELRES|AVAIL|REPAIR|CONUS|OCONUS|CODE|POP|IN\b|AT\b|FOR\b|AND\b|"
-                     r"PHASE|CLIN|MODERN|MAINT|OVERHAUL|SHIP\b|CAT\b|POST\b|SHAKEDOWN|PORT\b|STBD\b|STARBOARD\b|ARTICLE\b|ADVANCE|PLANNING|DOCKING|SHIPYARD|"
+                     r"PHASE|CLIN|MODERN|MAINT|OVERHAUL|SHIP\b|CAT\b|IGF\b|EM\b|DE-?ACTIVATION|POST\b|SHAKEDOWN|PORT\b|STBD\b|STARBOARD\b|ARTICLE\b|ADVANCE|PLANNING|DOCKING|SHIPYARD|"
                      r"REGULAR|DOCKED|SELECTED|FISCAL|SSRA|DCMAV|LAY\b|EMERGENCY|MARUP|CATEGORY|DEPOT|RFP|DO\b|USS\b|USNS\b|"
                      r"JANUARY|FEBRUARY|MARCH|APRIL|MAY\b|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|"
                      r"NOVEMBER|DECEMBER|JAN\b|FEB\b|MAR\b|APR\b|JUN\b|JUL\b|AUG\b|SEP\b|OCT\b|"
@@ -60,7 +60,7 @@ AVAIL_TYPES = [
     ("DPIA", r"DPIA"), ("PIA", r"PIA"), ("RCOH", r"RCOH"), ("EOH", r"EOH"),
     ("DMP", r"DMP"), ("ROH", r"ROH(?:/?DD)?"), ("MTA", r"MTA|MID[\s-]?TERM"),
     ("SIA", r"SIA"), ("PMAV", r"PMAV"), ("CMAV", r"CMAV"), ("PSA", r"PSA"),
-    ("VRA", r"VOYAGE REPAIR|VRA"), ("SSP", r"SSP"),
+    ("VRA", r"VOYAGE REPAIR|VRA"), ("SSP", r"SSP"), ("PMA", r"PMA"),
 ]
 AVAIL_RE = [(k, re.compile(L + "(?:" + p + ")" + R)) for k, p in AVAIL_TYPES]
 FY_RE = re.compile(L + r"FY\s?-?(?P<fy>\d{2}|20\d{2})" + R)
@@ -292,6 +292,12 @@ def _class(h):
     return h.rsplit("-", 1)[0]
 
 
+def is_legacy_record(desc):
+    """Old pipe-delimited FPDS records ("200412!042697!1700!..."): their hull-like tokens sit in the
+    programme field ("DESTROYER DDG-51", "CVN 68"), which names a programme, not the ship worked on."""
+    return (desc or "").count("!") >= 10
+
+
 def resolve(desc, gaz):
     """Return list of dicts: hull, method, confidence, evidence.
 
@@ -301,6 +307,8 @@ def resolve(desc, gaz):
     the same class ("USNS EARL WARREN (T-AO 208)" while the name list says AO-207), the text
     contradicts itself and the hull is kept only for audit (below the threshold), never linked.
     Names with no designator next to them are still looked up in the gazetteer."""
+    if is_legacy_record(desc):
+        return []
     hulls = extract_hulls(desc)
     names = extract_names_spans(desc)
     spans = hull_spans(desc)

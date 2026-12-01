@@ -173,3 +173,15 @@ def test_round6_fixes_from_blind_sample_2039():
     assert hs("IGF::CL::IGF USNS AMELIA EARHART   CAT A FUNDING") == [("AKE-6", True)]
     assert hs("USS MTW -ROH") == [("LCC-20", True)]
     assert hs("JOINT HIGH SPEED VESSEL 11 LONG LEAD TIME MATERIAL UCA") == [("EPF-11", True)]
+
+
+def test_round7_fixes_from_blind_sample_2041():
+    g = hulls.Gazetteer()
+    for n, h in (("CESAR CHAVEZ", "AKE-14"), ("STOUT", "DDG-55"), ("WALTER S DIEHL", "AO-193")):
+        g.add(n, h, "wikipedia")
+    hs = lambda d: [(x["hull"], x["confidence"] >= hulls.ASSERT_THRESHOLD) for x in hulls.resolve(d, g)]
+    assert hs("PERFORM THE ROH//DD ON THE USNS CESAR CHAVEZ IGF::OT") == [("AKE-14", True)]
+    assert hs("IGF::CT::IGF USS STOUT EM AVAIL") == [("DDG-55", True)]
+    assert hs("N104A1 - PM1 - USNS DIEHL DE-ACTIVATION") == [("AO-193", True)]
+    assert hs("IGF::CT::IGF RPRS/ALTS FOR LPD-17 FY-14 PMA") == [("LPD-17", True)]
+    assert hs("200412!042697!1700!BZ004 !NAVAL SEA SYSTEMS COMMAND !N0002404C4152 !A!N! !N! !CVN 68 !") == []
