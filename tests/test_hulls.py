@@ -113,3 +113,26 @@ def test_round1_fixes_from_blind_sample_2031():
     assert hs("USNS RICHARD E. BYRD ROH FY24") == [("AKE-4", True)]
     # a bare word that is not a known ship name is not matched
     assert hs("GENERAL SRA SUPPORT SERVICES") == []
+
+
+def test_round3_fixes_from_blind_sample_2033():
+    g = hulls.Gazetteer()
+    g.add("HARVEY MILK", "AO-206", "curated")
+    g.add("PREVAIL", "AGOS-8", "wikipedia")
+    g.add("MCKEE", "AS-41", "curated")
+    hs = lambda d: [(x["hull"], x["confidence"] >= hulls.ASSERT_THRESHOLD) for x in hulls.resolve(d, g)]
+    assert all(not ok for _, ok in hs("OVERHAUL OF TWO (2) FFG-7 CAT DIESEL ENGINES"))   # class reference
+    assert hs("DDG1000/1 CUT, FABRICATE&PREP SHIPMENT MAST") == [("DDG-1000", True), ("DDG-1001", True)]
+    assert [h for h, _ in hs("LPD 33, 34, AND 35 DD&CS")] == ["LPD-33", "LPD-34", "LPD-35"]
+    assert hs("PLANNED MAINTENANCE LCS 1&3") == [("LCS-1", True), ("LCS-3", True)]
+    assert all(not ok for _, ok in hs("GEDMS SHIPSETS FOR DDG 51"))                      # lead hull alone = class
+    assert hs("USNS PREVAIL (TSV-1) DOCKING PHASED MAINTENANCE") == [("TSV-1", True)]   # new designator wins
+    assert hs("USNS HARVEY MILK POST SHAKEDOWN AVAILABILITY") == [("AO-206", True)]
+    assert hs("EX-MCKEE - ARTICLE 520 RELEASE") == [("AS-41", True)]
+    assert hs("SERVICES ON YFNB-41") == [("YFNB-41", True)]
+
+
+def test_lead_hull_alone_stays_a_class_reference():
+    hs = lambda d: [(x["hull"], x["confidence"] >= hulls.ASSERT_THRESHOLD) for x in hulls.resolve(d, None)]
+    assert hs("DDG 51 POST SHAKEDOWN AVAILABILITY EXECUTION FOR DDG 113 AND 115") == [
+        ("DDG-51", False), ("DDG-113", True), ("DDG-115", True)]

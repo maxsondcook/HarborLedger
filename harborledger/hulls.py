@@ -25,6 +25,8 @@ CLASSES = [
     "MLP", "LX", "AFS", "AOR", "AGER", "TAO", "TAKE", "TAKR", "TAGOS", "TAGS", "TAH",
     # Navy service craft and landing craft (added 2026-12-01 after blind sample 2031 missed them)
     "YT", "YTB", "YTT", "YRBM", "YRBML", "YFND", "YWO", "LCAC",
+    # added after blind sample 2033: training support vessels, moored training ships, barges
+    "TSV", "MTS", "YFNB",
 ]
 # Old designators normalised to current ones.
 CLASS_ALIASES = {"JHSV": "EPF", "MLP": "ESD", "AFSB": "ESB", "TAO": "AO", "TAKE": "AKE",
@@ -37,16 +39,16 @@ R = r"(?![A-Z0-9])"    # right boundary
 # "T-AO 187", "DDG 105", "LPD-22", "CVN74", "SSN 802 AND 803", "DDG 1000/1001"
 HULL_RE = re.compile(
     L + r"(?P<t>T-)?(?P<cls>" + _CLS + r")\)?\s?[-_\s]?\s?(?P<num>\d{1,4})" + R
-    + r"(?P<more>(?:\s*(?:,|/|&|AND)\s*\d{1,4}" + R + r")*)"
+    + r"(?P<more>(?:\s*(?:,\s*AND|,|/|&|AND)\s*\d{1,4}" + R + r")*)"
 )
 # a following "CLASS" means a class reference ("DDG 51 CLASS"), not a specific ship
 CLASS_REF_RE = re.compile(r"^\s*[-\s]?(?:CLASS|CL\b|FLIGHT|FLT)")
 # "USS ARLEIGH BURKE", "USNS RICHARD E. BYRD" - name runs until a stop token.
-NAME_RE = re.compile(L + r"(?P<pfx>USS|USNS)[\s_\-:]+(?P<name>[A-Z][A-Z.' \-]{1,40}?)"
+NAME_RE = re.compile(L + r"(?P<pfx>USS|USNS|EX)[\s_\-:]+(?P<name>[A-Z][A-Z.' \-]{1,40}?)"
                      r"(?=\s*(?:\(|\d|,|;|/|$|(?<![\s.][A-Z])\.(?:\s|$)|\s-\s|\s(?:FY|SRA|DSRA|EDSRA|PIA|DPIA|ROH|MTA|SIA|"
                      r"ISRA|CMAV|PMAV|DMP|RCOH|SSP|SERM|EOH|VOYAGE|MID|EMERGENT|CNO|DRY|DD\b|"
                      r"PSA|PMA|SELRES|AVAIL|REPAIR|CONUS|OCONUS|CODE|POP|IN\b|AT\b|FOR\b|AND\b|"
-                     r"PHASE|CLIN|MODERN|MAINT|OVERHAUL|ADVANCE|PLANNING|DOCKING|SHIPYARD|"
+                     r"PHASE|CLIN|MODERN|MAINT|OVERHAUL|POST\b|SHAKEDOWN|PORT\b|STBD\b|STARBOARD\b|ARTICLE\b|ADVANCE|PLANNING|DOCKING|SHIPYARD|"
                      r"REGULAR|DOCKED|SELECTED|FISCAL|SSRA|DCMAV|LAY\b|EMERGENCY|MARUP|CATEGORY|DEPOT|RFP|DO\b|USS\b|USNS\b|"
                      r"JANUARY|FEBRUARY|MARCH|APRIL|MAY\b|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|"
                      r"NOVEMBER|DECEMBER|JAN\b|FEB\b|MAR\b|APR\b|JUN\b|JUL\b|AUG\b|SEP\b|OCT\b|"
@@ -97,7 +99,13 @@ def _in_code(text, m):
 
 
 def _numbers(text, m):
-    nums = [m.group("num")] + re.findall(r"\d{1,4}", m.group("more") or "")
+    first = m.group("num")
+    nums = [first]
+    for n in re.findall(r"\d{1,4}", m.group("more") or ""):
+        # shorthand "DDG1000/1" = DDG 1000 and 1001: a shorter number replaces the last digits
+        if len(n) < len(first) and int(first) >= 100:
+            n = first[:len(first) - len(n)] + n
+        nums.append(n)
     r = RANGE_RE.match(text, m.end())
     if r and not m.group("more"):
         lo, hi = int(m.group("num")), int(r.group(1))
@@ -267,7 +275,7 @@ class Gazetteer:
 # Lead ships whose hull number doubles as the name of the whole program ("DDG-51" = the
 # Arleigh Burke class). A bare mention with no ship name and no availability type is
 # treated as a program reference.
-CLASS_LEAD = {"LPD-4", "DDG-51", "DDG-1000", "CG-47", "LCS-1", "LCS-2", "FFG-62", "LPD-17", "LSD-41",
+CLASS_LEAD = {"FFG-7", "LPD-4", "DDG-51", "DDG-1000", "CG-47", "LCS-1", "LCS-2", "FFG-62", "LPD-17", "LSD-41",
               "LSD-49", "LHA-6", "LHD-1", "CVN-78", "SSN-774", "SSN-21", "SSBN-826", "AO-205",
               "AKE-1", "EPF-1", "ESB-3", "ESD-1"}
 ASSERT_THRESHOLD = 0.5
@@ -318,7 +326,10 @@ def resolve(desc, gaz):
             res.append({"hull": h, "method": "regex_hull_name_conflict", "evidence": span,
                         "confidence": 0.4})
             continue
-        if h in CLASS_LEAD and not names and not has_avail:
+        # a lead hull written on its own is usually the class ("DDG 51 SHIPSETS", "DDG 51 PSA ... FOR DDG 113");
+        # in a list within the same designator it is a ship ("LCS 1&3", "DDG1000/1")
+        listed = bool(re.search(r"[,/&]|AND|\d\s?-\s?\d", span))
+        if h in CLASS_LEAD and not names and not has_avail and not listed:
             res.append({"hull": h, "method": "regex_hull_classlead", "evidence": span,
                         "confidence": 0.4})
             continue

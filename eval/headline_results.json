@@ -130,7 +130,7 @@
   },
   {
     "area": "Independent checks",
-    "metric": "Hull extraction precision before the fixes, fresh 200-contract sample (AI-labelled)",
+    "metric": "Hull extraction precision, blind sample 2029 (found the first errors; AI-labelled)",
     "value": 0.975,
     "ci95": [
       0.938,
@@ -138,11 +138,11 @@
     ],
     "n": 161,
     "method": "wilson",
-    "note": "AI labels from the description only; rule output hidden. Target >= 0.95: not confirmed by the CI."
+    "note": "200 contracts never checked before; rule output hidden from the labeller. Target >= 0.95: not confirmed by the CI."
   },
   {
     "area": "Independent checks",
-    "metric": "Hull extraction recall before the fixes, random half of the fresh sample (AI-labelled)",
+    "metric": "Hull extraction recall, random half of blind sample 2029 (AI-labelled)",
     "value": 0.869,
     "ci95": [
       0.762,
@@ -154,7 +154,7 @@
   },
   {
     "area": "Independent checks",
-    "metric": "Hull extraction precision after the fixes, new 200-contract sample (AI-labelled)",
+    "metric": "Hull extraction precision, blind sample 2031 (re-test after round 1 fixes; AI-labelled)",
     "value": 0.986,
     "ci95": [
       0.951,
@@ -162,17 +162,41 @@
     ],
     "n": 145,
     "method": "wilson",
-    "note": "Re-test of the rules fixed after the 2029 sample, on contracts never checked before. Target >= 0.95: CI lower bound clears it."
+    "note": "200 contracts never checked before; rule output hidden from the labeller. Target >= 0.95: CI lower bound clears it."
   },
   {
     "area": "Independent checks",
-    "metric": "Hull extraction recall after the fixes, random half of the new sample (AI-labelled)",
+    "metric": "Hull extraction recall, random half of blind sample 2031 (AI-labelled)",
     "value": 0.815,
     "ci95": [
       0.692,
       0.896
     ],
     "n": 54,
+    "method": "wilson",
+    "note": ""
+  },
+  {
+    "area": "Independent checks",
+    "metric": "Hull extraction precision, blind sample 2033 (re-test after round 2 fixes; AI-labelled)",
+    "value": 0.98,
+    "ci95": [
+      0.944,
+      0.993
+    ],
+    "n": 152,
+    "method": "wilson",
+    "note": "200 contracts never checked before; rule output hidden from the labeller. Target >= 0.95: not confirmed by the CI."
+  },
+  {
+    "area": "Independent checks",
+    "metric": "Hull extraction recall, random half of blind sample 2033 (AI-labelled)",
+    "value": 0.849,
+    "ci95": [
+      0.729,
+      0.921
+    ],
+    "n": 53,
     "method": "wilson",
     "note": ""
   },
@@ -227,7 +251,7 @@
   {
     "area": "Repair cost ledger",
     "metric": "Repair availabilities tied to one hull (closed)",
-    "value": 409,
+    "value": 410,
     "ci95": null,
     "n": null,
     "method": "count",
@@ -236,24 +260,24 @@
   {
     "area": "Repair cost ledger",
     "metric": "Median growth beyond base + options (closed availabilities)",
-    "value": 0.0854,
+    "value": 0.0853,
     "ci95": [
       0.07,
-      0.101
+      0.099
     ],
-    "n": 409,
+    "n": 410,
     "method": "bootstrap",
     "note": "Descriptive only. Growth is in obligations, not costs."
   },
   {
     "area": "Repair cost ledger",
     "metric": "Share of closed availabilities that grew at all",
-    "value": 0.7115,
+    "value": 0.7122,
     "ci95": [
-      0.666,
-      0.753
+      0.667,
+      0.754
     ],
-    "n": 409,
+    "n": 410,
     "method": "wilson",
     "note": ""
   }

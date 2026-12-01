@@ -1,12 +1,12 @@
 {
   "ledger_funnel": {
     "contracts": 1965,
-    "single_vessel": 980,
-    "repair_type": 536,
-    "non_nuclear": 528,
-    "not_planning": 523,
-    "base_ge_5m": 448,
-    "closed": 409
+    "single_vessel": 986,
+    "repair_type": 537,
+    "non_nuclear": 529,
+    "not_planning": 524,
+    "base_ge_5m": 449,
+    "closed": 410
   },
   "censoring": {
     "by_start_fy": [
@@ -72,8 +72,8 @@
       },
       {
         "start_fy": 2023,
-        "n": 47,
-        "closed": 47
+        "n": 48,
+        "closed": 48
       },
       {
         "start_fy": 2024,
@@ -102,17 +102,17 @@
   "ci_method": "percentile bootstrap, 2000 resamples of closed availabilities, seed 7",
   "min_group": 8,
   "closed": {
-    "n_closed": 409,
-    "median_growth": 0.0854,
+    "n_closed": 410,
+    "median_growth": 0.0853,
     "median_growth_ci95": [
       0.0697,
-      0.1005
+      0.0993
     ],
-    "share_grew": 0.7115,
+    "share_grew": 0.7122,
     "quantiles": {
       "0.1": -0.0876,
-      "0.25": -0.0152,
-      "0.75": 0.2261,
+      "0.25": -0.015,
+      "0.75": 0.2259,
       "0.9": 0.4715
     },
     "by_avail_type": [
@@ -168,13 +168,13 @@
       },
       {
         "avail_type": "ROH",
-        "n": 110,
-        "median_growth": 0.0973,
+        "n": 111,
+        "median_growth": 0.0899,
         "median_growth_ci95": [
-          0.0622,
+          0.0584,
           0.1633
         ],
-        "growth_dollars": 302253138
+        "growth_dollars": 302333968
       },
       {
         "avail_type": "SIA",
@@ -191,7 +191,7 @@
         "n": 76,
         "median_growth": 0.0771,
         "median_growth_ci95": [
-          0.0364,
+          0.0399,
           0.1388
         ],
         "growth_dollars": 386140050
@@ -204,19 +204,19 @@
         "median_growth": 0.2472,
         "median_growth_ci95": [
           0.1557,
-          0.3682
+          0.38
         ],
         "growth_dollars": 62686190
       },
       {
         "firm": "BAE_JACKSONVILLE",
-        "n": 11,
-        "median_growth": 0.0546,
+        "n": 12,
+        "median_growth": 0.0505,
         "median_growth_ci95": [
-          -0.0204,
-          0.1005
+          -0.0088,
+          0.0971
         ],
-        "growth_dollars": 11820614
+        "growth_dollars": 11901444
       },
       {
         "firm": "BAE_NORFOLK",
@@ -244,7 +244,7 @@
         "median_growth": 0.158,
         "median_growth_ci95": [
           0.0995,
-          0.2401
+          0.2478
         ],
         "growth_dollars": 21495148
       },
@@ -293,8 +293,8 @@
         "n": 15,
         "median_growth": 0.0404,
         "median_growth_ci95": [
-          -0.0565,
-          0.1215
+          -0.06,
+          0.1599
         ],
         "growth_dollars": 65125714
       },
@@ -313,8 +313,8 @@
         "n": 22,
         "median_growth": 0.1615,
         "median_growth_ci95": [
-          0.0055,
-          0.3669
+          0.0021,
+          0.3376
         ],
         "growth_dollars": 191237017
       },
@@ -344,7 +344,7 @@
         "median_growth": 0.0561,
         "median_growth_ci95": [
           0.0146,
-          0.0811
+          0.0803
         ],
         "growth_dollars": 226811941
       },
@@ -354,7 +354,7 @@
         "median_growth": 0.1499,
         "median_growth_ci95": [
           0.0371,
-          0.2001
+          0.1975
         ],
         "growth_dollars": 97036663
       }
@@ -366,7 +366,7 @@
         "median_growth": 0.0709,
         "median_growth_ci95": [
           -0.0155,
-          0.1724
+          0.13
         ],
         "growth_dollars": 22918163
       },
@@ -406,7 +406,7 @@
         "median_growth": -0.0128,
         "median_growth_ci95": [
           -0.0546,
-          0.0551
+          0.0549
         ],
         "growth_dollars": 29134009
       },
@@ -415,8 +415,8 @@
         "n": 44,
         "median_growth": 0.0788,
         "median_growth_ci95": [
-          -0.0195,
-          0.1877
+          -0.0181,
+          0.1937
         ],
         "growth_dollars": 132811725
       },
@@ -442,13 +442,13 @@
       },
       {
         "start_fy": 2023,
-        "n": 47,
-        "median_growth": 0.136,
+        "n": 48,
+        "median_growth": 0.1244,
         "median_growth_ci95": [
-          0.0796,
-          0.2112
+          0.0705,
+          0.2076
         ],
-        "growth_dollars": 193450749
+        "growth_dollars": 193531579
       },
       {
         "start_fy": 2024,

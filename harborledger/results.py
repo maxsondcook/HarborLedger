@@ -126,25 +126,18 @@ def independent_rows():
         rows.append(_row("Independent checks", "Deliberately wrong pairs caught by the AI reviewer", m["decoy_catch_rate"],
                          wilson(m["decoys_caught"], m["decoys_judged"]), m["decoys_judged"], "wilson",
                          "Shows whether the reviewer can tell a wrong pair from a right one."))
-    p = os.path.join(EVAL, "hull_sample_2029_results.json")
-    if os.path.exists(p):
-        h = _load("hull_sample_2029_results.json")
+    import glob as _g
+    rounds = sorted(_g.glob(os.path.join(EVAL, "hull_sample_*_results.json")))
+    for i, path in enumerate(rounds):
+        seed = os.path.basename(path).split("_")[2]
+        h = json.load(open(path))
         pr, rc = h["precision_all_predictions"], h["recall_random_half"]
-        rows.append(_row("Independent checks", "Hull extraction precision before the fixes, fresh 200-contract sample (AI-labelled)",
+        stage = "found the first errors" if i == 0 else f"re-test after round {i} fixes"
+        rows.append(_row("Independent checks", f"Hull extraction precision, blind sample {seed} ({stage}; AI-labelled)",
                          pr["precision"], pr["precision_ci95"], pr["tp"] + pr["fp"], "wilson",
-                         "AI labels from the description only; rule output hidden. Target >= 0.95: "
+                         "200 contracts never checked before; rule output hidden from the labeller. Target >= 0.95: "
                          + ("CI lower bound clears it." if pr["precision_ci95"][0] >= 0.95 else "not confirmed by the CI.")))
-        rows.append(_row("Independent checks", "Hull extraction recall before the fixes, random half of the fresh sample (AI-labelled)",
-                         rc["recall"], rc["recall_ci95"], rc["tp"] + rc["fn"], "wilson", ""))
-    p = os.path.join(EVAL, "hull_sample_2031_results.json")
-    if os.path.exists(p):
-        h = _load("hull_sample_2031_results.json")
-        pr, rc = h["precision_all_predictions"], h["recall_random_half"]
-        rows.append(_row("Independent checks", "Hull extraction precision after the fixes, new 200-contract sample (AI-labelled)",
-                         pr["precision"], pr["precision_ci95"], pr["tp"] + pr["fp"], "wilson",
-                         "Re-test of the rules fixed after the 2029 sample, on contracts never checked before. Target >= 0.95: "
-                         + ("CI lower bound clears it." if pr["precision_ci95"][0] >= 0.95 else "not confirmed by the CI.")))
-        rows.append(_row("Independent checks", "Hull extraction recall after the fixes, random half of the new sample (AI-labelled)",
+        rows.append(_row("Independent checks", f"Hull extraction recall, random half of blind sample {seed} (AI-labelled)",
                          rc["recall"], rc["recall_ci95"], rc["tp"] + rc["fn"], "wilson", ""))
     return rows
 

@@ -1,5 +1,6 @@
 {
   "labeller": "AI labeller (blind: description only; rule output not shown)",
+  "adjudicated_items": [],
   "precision_all_predictions": {
     "precision": 0.986,
     "precision_ci95": [

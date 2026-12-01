@@ -1,0 +1,120 @@
+{
+  "labeller": "AI labeller (blind: description only; rule output not shown)",
+  "adjudicated_items": [
+    {
+      "item": "5",
+      "label_hulls": "AO-206",
+      "reason": "USNS Harvey Milk (T-AO-206) was renamed USNS Oscar V. Peterson in 2025; the AI labeller did not know the new name"
+    },
+    {
+      "item": "67",
+      "label_hulls": "AH-20",
+      "reason": "USNS Comfort is T-AH-20; the AI labeller left this item blank"
+    }
+  ],
+  "precision_all_predictions": {
+    "precision": 0.98,
+    "precision_ci95": [
+      0.944,
+      0.993
+    ],
+    "tp": 149,
+    "fp": 3,
+    "pass": true
+  },
+  "recall_random_half": {
+    "recall": 0.849,
+    "recall_ci95": [
+      0.729,
+      0.921
+    ],
+    "tp": 45,
+    "fn": 8
+  },
+  "errors": [
+    [
+      "FN",
+      "N4215821C0004",
+      "AS-41",
+      "",
+      "EX-MCKEE - ARTICLE 520 RELEASE"
+    ],
+    [
+      "FP",
+      "N0002419F4206",
+      "FFG-7",
+      "regex_hull",
+      "OVERHAUL OF TWO (2) FFG-7 CAT DIESEL ENGINES (TW-P-JVQ) AND HIGH PRESSURE AIR COMPRESSORS "
+    ],
+    [
+      "FN",
+      "0021",
+      "YFNB-41",
+      "",
+      "IGF::CT::IGF  MARINE BOATYARD SERVICES ON YFNB-41"
+    ],
+    [
+      "FP",
+      "N0002416C2311",
+      "DDG-1",
+      "regex_hull",
+      "DDG1000/1 CUT, FABRICATE&PREP SHIPMENT MAST"
+    ],
+    [
+      "FN",
+      "N0002416C2311",
+      "DDG-1000",
+      "",
+      "DDG1000/1 CUT, FABRICATE&PREP SHIPMENT MAST"
+    ],
+    [
+      "FN",
+      "N0002416C2311",
+      "DDG-1001",
+      "",
+      "DDG1000/1 CUT, FABRICATE&PREP SHIPMENT MAST"
+    ],
+    [
+      "FN",
+      "N0002423F4H13",
+      "DD-964",
+      "",
+      "EX PAUL F FOSTER PORT AND STBD SHAFT AND"
+    ],
+    [
+      "FP",
+      "N5005419C0002",
+      "AGOS-8",
+      "gazetteer",
+      "USNS PREVAIL (TSV-1) DOCKING PHASED MAINTENANCE AVAILABILITY"
+    ],
+    [
+      "FN",
+      "N5005419C0002",
+      "TSV-1",
+      "",
+      "USNS PREVAIL (TSV-1) DOCKING PHASED MAINTENANCE AVAILABILITY"
+    ],
+    [
+      "FN",
+      "N3220525C4153",
+      "AO-206",
+      "",
+      "USNS HARVEY MILK POST SHAKEDOWN AVAILABILITY FISCAL YEAR 2025"
+    ],
+    [
+      "FN",
+      "N0002424C2473",
+      "LPD-35",
+      "",
+      "LPD 33, 34, AND 35 DD&CS"
+    ],
+    [
+      "FN",
+      "N4215818CS001",
+      "MTS-711",
+      "",
+      "ACCOMPLISH MRC 003 INSPECTION AND REPAIRS FOR USS SAN FRANCISCO MTS-711"
+    ]
+  ]
+}

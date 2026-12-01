@@ -348,6 +348,17 @@ def score_hull_sample(labelled, key, seed=2029):
     """Joins AI labels to the key and scores precision on all predicted hulls and recall on the random half."""
     from .evaluate import hull_test
     lab = pd.read_csv(labelled, dtype=str).fillna("")[["item", "label_hulls", "label_note"]]
+    # Adjudication: AI labels found wrong on review are corrected in a separate file, each with its
+    # reason, so the original AI labels stay untouched and every correction is visible.
+    adj_path = os.path.join(EVAL, f"hullcheck_{seed}_adjudication.csv")
+    adjusted = []
+    if os.path.exists(adj_path):
+        adj = pd.read_csv(adj_path, dtype=str).fillna("")
+        for r in adj.itertuples():
+            mask = lab.item == r.item
+            lab.loc[mask, "label_hulls"] = r.label_hulls
+            lab.loc[mask, "label_note"] = "adjudicated: " + r.reason
+            adjusted.append({"item": r.item, "label_hulls": r.label_hulls, "reason": r.reason})
     k = pd.read_csv(key, dtype=str).fillna("")
     d = k.merge(lab, on="item")
     full = os.path.join(EVAL, f"hull_sample_{seed}.csv")
@@ -356,6 +367,7 @@ def score_hull_sample(labelled, key, seed=2029):
     d[d.stratum == "random"][["contract_id", "piid", "description", "predicted", "label_hulls", "label_note"]].to_csv(rnd, index=False)
     allr, rr = hull_test(full), hull_test(rnd)
     res = {"labeller": "AI labeller (blind: description only; rule output not shown)",
+           "adjudicated_items": adjusted,
            "precision_all_predictions": {k2: allr[k2] for k2 in ("precision", "precision_ci95", "tp", "fp", "pass")},
            "recall_random_half": {k2: rr[k2] for k2 in ("recall", "recall_ci95", "tp", "fn")},
            "errors": allr["errors"]}

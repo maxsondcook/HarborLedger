@@ -1,0 +1,3 @@
+item,label_hulls,reason
+5,AO-206,"USNS Harvey Milk (T-AO-206) was renamed USNS Oscar V. Peterson in 2025; the AI labeller did not know the new name"
+67,AH-20,"USNS Comfort is T-AH-20; the AI labeller left this item blank"

@@ -1,5 +1,6 @@
 {
   "labeller": "AI labeller (blind: description only; rule output not shown)",
+  "adjudicated_items": [],
   "precision_all_predictions": {
     "precision": 0.975,
     "precision_ci95": [
@@ -86,28 +87,28 @@
     [
       "FN",
       "N4033926CF501",
-      "WPC-1144",
-      "",
-      "USCGC GLEN HARRIS AND USCGC CLARENCE SUTPHIN QL3 FY26"
-    ],
-    [
-      "FN",
-      "N4033926CF501",
       "WPC-1147",
       "",
       "USCGC GLEN HARRIS AND USCGC CLARENCE SUTPHIN QL3 FY26"
     ],
     [
       "FN",
+      "N4033926CF501",
+      "WPC-1144",
+      "",
+      "USCGC GLEN HARRIS AND USCGC CLARENCE SUTPHIN QL3 FY26"
+    ],
+    [
+      "FN",
       "N0002417C2480",
-      "LCAC-109",
+      "LCAC-110",
       "",
       "LCAC 109 AND 110 LONG LEAD TIME MATERIAL"
     ],
     [
       "FN",
       "N0002417C2480",
-      "LCAC-110",
+      "LCAC-109",
       "",
       "LCAC 109 AND 110 LONG LEAD TIME MATERIAL"
     ],
