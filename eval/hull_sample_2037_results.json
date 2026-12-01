@@ -1,0 +1,95 @@
+{
+  "labeller": "AI labeller (blind: description only; rule output not shown)",
+  "adjudicated_items": [],
+  "precision_all_predictions": {
+    "precision": 0.993,
+    "precision_ci95": [
+      0.959,
+      0.999
+    ],
+    "tp": 134,
+    "fp": 1,
+    "pass": true
+  },
+  "recall_random_half": {
+    "recall": 0.775,
+    "recall_ci95": [
+      0.625,
+      0.877
+    ],
+    "tp": 31,
+    "fn": 9
+  },
+  "errors": [
+    [
+      "FN",
+      "N0010424FC000",
+      "LHA-6",
+      "",
+      "LHA6 PROP SHAFT"
+    ],
+    [
+      "FN",
+      "N0002424C2301",
+      "AO-216",
+      "",
+      "T-AO 214 - 221 DD&C BLOCK BUY"
+    ],
+    [
+      "FN",
+      "N0002424C2301",
+      "AO-220",
+      "",
+      "T-AO 214 - 221 DD&C BLOCK BUY"
+    ],
+    [
+      "FN",
+      "N0002424C2301",
+      "AO-218",
+      "",
+      "T-AO 214 - 221 DD&C BLOCK BUY"
+    ],
+    [
+      "FN",
+      "N0002424C2301",
+      "AO-221",
+      "",
+      "T-AO 214 - 221 DD&C BLOCK BUY"
+    ],
+    [
+      "FN",
+      "N0002424C2301",
+      "AO-215",
+      "",
+      "T-AO 214 - 221 DD&C BLOCK BUY"
+    ],
+    [
+      "FN",
+      "N0002424C2301",
+      "AO-217",
+      "",
+      "T-AO 214 - 221 DD&C BLOCK BUY"
+    ],
+    [
+      "FN",
+      "N0002424C2301",
+      "AO-219",
+      "",
+      "T-AO 214 - 221 DD&C BLOCK BUY"
+    ],
+    [
+      "FN",
+      "N3220515C1003",
+      "AO-201",
+      "",
+      "AWARD OF CATEGORY \"A\" WORK ITEMS, AGR, AND ODC CLINS FOR USNS PATUXENT SHIP REPAIR"
+    ],
+    [
+      "FP",
+      "N0002418C2401",
+      "LCU-1700",
+      "regex_hull",
+      "DETAIL DESIGN AND CONSTRUCTION OF LANDING CRAFT, UTILITY (LCU) 1700"
+    ]
+  ]
+}

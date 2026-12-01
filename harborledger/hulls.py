@@ -49,7 +49,7 @@ NAME_RE = re.compile(L + r"(?P<pfx>USS|USNS|EX)[\s_\-:]+(?P<name>[A-Z][A-Z.' \-]
                      r"(?=\s*(?:\(|\d|,|;|/|$|(?<![\s.][A-Z])\.(?:\s|$)|\s-\s|\s(?:FY|SRA|DSRA|EDSRA|PIA|DPIA|ROH|MTA|SIA|"
                      r"ISRA|CMAV|PMAV|DMP|RCOH|SSP|SERM|EOH|VOYAGE|MID|EMERGENT|CNO|DRY|DD\b|"
                      r"PSA|PMA|SELRES|AVAIL|REPAIR|CONUS|OCONUS|CODE|POP|IN\b|AT\b|FOR\b|AND\b|"
-                     r"PHASE|CLIN|MODERN|MAINT|OVERHAUL|POST\b|SHAKEDOWN|PORT\b|STBD\b|STARBOARD\b|ARTICLE\b|ADVANCE|PLANNING|DOCKING|SHIPYARD|"
+                     r"PHASE|CLIN|MODERN|MAINT|OVERHAUL|SHIP\b|POST\b|SHAKEDOWN|PORT\b|STBD\b|STARBOARD\b|ARTICLE\b|ADVANCE|PLANNING|DOCKING|SHIPYARD|"
                      r"REGULAR|DOCKED|SELECTED|FISCAL|SSRA|DCMAV|LAY\b|EMERGENCY|MARUP|CATEGORY|DEPOT|RFP|DO\b|USS\b|USNS\b|"
                      r"JANUARY|FEBRUARY|MARCH|APRIL|MAY\b|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|"
                      r"NOVEMBER|DECEMBER|JAN\b|FEB\b|MAR\b|APR\b|JUN\b|JUL\b|AUG\b|SEP\b|OCT\b|"
@@ -84,7 +84,7 @@ def norm_name(s):
 
 # "SSN 807-809": a short ascending range after the number names every hull in it.
 RANGE_RE = re.compile(r"\s?-\s?(\d{1,4})(?![A-Z0-9])")
-RANGE_MAX = 5
+RANGE_MAX = 10   # "T-AO 214 - 221" block buys (raised from 5 after blind sample 2037)
 
 
 def _prep(desc):
@@ -276,7 +276,7 @@ class Gazetteer:
 # Lead ships whose hull number doubles as the name of the whole program ("DDG-51" = the
 # Arleigh Burke class). A bare mention with no ship name and no availability type is
 # treated as a program reference.
-CLASS_LEAD = {"FFG-7", "LPD-4", "DDG-51", "DDG-1000", "CG-47", "LCS-1", "LCS-2", "FFG-62", "LPD-17", "LSD-41",
+CLASS_LEAD = {"LCU-1700", "FFG-7", "LPD-4", "DDG-51", "DDG-1000", "CG-47", "LCS-1", "LCS-2", "FFG-62", "LPD-17", "LSD-41",
               "LSD-49", "LHA-6", "LHD-1", "CVN-78", "SSN-774", "SSN-21", "SSBN-826", "AO-205",
               "AKE-1", "EPF-1", "ESB-3", "ESD-1"}
 # lead ships delivered by 2005, long before the FY2015-2026 contracts: a PSA cannot be theirs

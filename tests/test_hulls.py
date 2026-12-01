@@ -153,3 +153,12 @@ def test_psa_keeps_newer_lead_ships():
     hs = lambda d: [(x["hull"], x["confidence"] >= hulls.ASSERT_THRESHOLD) for x in hulls.resolve(d, None)]
     assert hs("DDG 1000 PSA-B AVAILABILITY") == [("DDG-1000", True)]
     assert hs("LCS 2 PSA 2 KNOWN SCOPE") == [("LCS-2", True)]
+
+
+def test_round5_fixes_from_blind_sample_2037():
+    g = hulls.Gazetteer()
+    g.add("PATUXENT", "AO-201", "wikipedia")
+    hs = lambda d: [(x["hull"], x["confidence"] >= hulls.ASSERT_THRESHOLD) for x in hulls.resolve(d, g)]
+    assert [h for h, _ in hs("T-AO 214 - 221 DD&C BLOCK BUY")] == [f"AO-{n}" for n in range(214, 222)]
+    assert hs("DETAIL DESIGN AND CONSTRUCTION OF LANDING CRAFT, UTILITY (LCU) 1700") in ([], [("LCU-1700", False)])
+    assert hs("WORK ITEMS FOR USNS PATUXENT SHIP REPAIR") == [("AO-201", True)]

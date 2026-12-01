@@ -225,6 +225,30 @@
     "note": ""
   },
   {
+    "area": "Independent checks",
+    "metric": "Hull extraction precision, blind sample 2037 (re-test after round 4 fixes; AI-labelled)",
+    "value": 0.993,
+    "ci95": [
+      0.959,
+      0.999
+    ],
+    "n": 135,
+    "method": "wilson",
+    "note": "200 contracts never checked before; rule output hidden from the labeller. Target >= 0.95: CI lower bound clears it."
+  },
+  {
+    "area": "Independent checks",
+    "metric": "Hull extraction recall, random half of blind sample 2037 (AI-labelled)",
+    "value": 0.775,
+    "ci95": [
+      0.625,
+      0.877
+    ],
+    "n": 40,
+    "method": "wilson",
+    "note": ""
+  },
+  {
     "area": "Encounters",
     "metric": "Straight-line alert precision, all traffic alerts (2024)",
     "value": 0.568,

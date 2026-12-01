@@ -590,5 +590,121 @@
       ]
     ],
     "pass": true
+  },
+  "hull_sample_2037.csv": {
+    "sample_file": "eval/hull_sample_2037.csv",
+    "precision": 0.993,
+    "precision_ci95": [
+      0.959,
+      0.999
+    ],
+    "recall": 0.937,
+    "recall_ci95": [
+      0.885,
+      0.967
+    ],
+    "tp": 134,
+    "fp": 1,
+    "fn": 9,
+    "by_method": {
+      "regex_hull": {
+        "correct": 93,
+        "n": 94,
+        "precision": 0.989
+      },
+      "gazetteer": {
+        "correct": 35,
+        "n": 35,
+        "precision": 1.0
+      },
+      "gazetteer_short": {
+        "correct": 4,
+        "n": 4,
+        "precision": 1.0
+      },
+      "gazetteer_bare": {
+        "correct": 1,
+        "n": 1,
+        "precision": 1.0
+      },
+      "gazetteer_fuzzy": {
+        "correct": 1,
+        "n": 1,
+        "precision": 1.0
+      }
+    },
+    "errors": [
+      [
+        "FN",
+        "N0010424FC000",
+        "LHA-6",
+        "",
+        "LHA6 PROP SHAFT"
+      ],
+      [
+        "FN",
+        "N0002424C2301",
+        "AO-215",
+        "",
+        "T-AO 214 - 221 DD&C BLOCK BUY"
+      ],
+      [
+        "FN",
+        "N0002424C2301",
+        "AO-218",
+        "",
+        "T-AO 214 - 221 DD&C BLOCK BUY"
+      ],
+      [
+        "FN",
+        "N0002424C2301",
+        "AO-219",
+        "",
+        "T-AO 214 - 221 DD&C BLOCK BUY"
+      ],
+      [
+        "FN",
+        "N0002424C2301",
+        "AO-217",
+        "",
+        "T-AO 214 - 221 DD&C BLOCK BUY"
+      ],
+      [
+        "FN",
+        "N0002424C2301",
+        "AO-220",
+        "",
+        "T-AO 214 - 221 DD&C BLOCK BUY"
+      ],
+      [
+        "FN",
+        "N0002424C2301",
+        "AO-216",
+        "",
+        "T-AO 214 - 221 DD&C BLOCK BUY"
+      ],
+      [
+        "FN",
+        "N0002424C2301",
+        "AO-221",
+        "",
+        "T-AO 214 - 221 DD&C BLOCK BUY"
+      ],
+      [
+        "FN",
+        "N3220515C1003",
+        "AO-201",
+        "",
+        "AWARD OF CATEGORY \"A\" WORK ITEMS, AGR, AND ODC CLINS FOR USNS PATUXENT SHIP REPAIR"
+      ],
+      [
+        "FP",
+        "N0002418C2401",
+        "LCU-1700",
+        "regex_hull",
+        "DETAIL DESIGN AND CONSTRUCTION OF LANDING CRAFT, UTILITY (LCU) 1700"
+      ]
+    ],
+    "pass": true
   }
 }
