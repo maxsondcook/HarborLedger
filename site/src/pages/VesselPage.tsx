@@ -3,14 +3,32 @@ import { Async, Confidence, useTitle } from "../components/ui";
 import { useData, type AisVessel, type NavyVessel } from "../data";
 import { GROUP_LABEL, money, pct } from "../format";
 
+/** A missing page: either a ship whose page is withheld on purpose, or a link to something that does not exist. */
+function NotPublished({ slug }: { slug: string }) {
+  const nuclear = /^hull-(CVN|SSN|SSBN|SSGN)-/.test(slug);
+  return (
+    <>
+      <h1>Page not published</h1>
+      <p className="lede">
+        {nuclear
+          ? "Pages for nuclear-powered ships (carriers and submarines) are not published. They are outside the repair cost ledger, and leaving them out is part of this site's responsible-use rules."
+          : "There is no published page for this ship. It may be outside the data, or its link may be out of date."}{" "}
+        See <Link to="/data">Responsible use on the Data engineering page</Link>, or browse <Link to="/vessels">all ships</Link>.
+      </p>
+    </>
+  );
+}
+
 export default function VesselPage() {
   const { slug } = useParams();
   const page = useData<AisVessel | NavyVessel>(slug ? `vessels/${slug}.json` : null);
-  useTitle(page.data ? (page.data.kind === "navy" ? `${page.data.name ?? "Hull"} (${page.data.hull})` : page.data.name || "Vessel") : "Vessel");
+  useTitle(page.error ? "Page not published" : page.data ? (page.data.kind === "navy" ? `${page.data.name ?? "Hull"} (${page.data.hull})` : page.data.name || "Vessel") : "Vessel");
   return (
     <>
       <p className="small"><Link to="/vessels">← Ships</Link></p>
-      <Async state={page}>{(v) => (v.kind === "ais" ? <Ais v={v} /> : <Navy v={v} />)}</Async>
+      {page.error ? <NotPublished slug={slug ?? ""} /> : (
+        <Async state={page}>{(v) => (v.kind === "ais" ? <Ais v={v} /> : <Navy v={v} />)}</Async>
+      )}
     </>
   );
 }

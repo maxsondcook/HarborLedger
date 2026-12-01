@@ -63,7 +63,7 @@ def hull_test(path):
             tp += len(got & gold)
             fp += len(got - gold)
             fn += len(gold - got)
-            for h in gold - got:
+            for h in sorted(gold - got):   # sorted so every rebuild writes identical files
                 errors.append(("FN", r["piid"], h, "", r["description"][:90]))
     prec = tp / (tp + fp) if tp + fp else float("nan")
     rec = tp / (tp + fn) if tp + fn else float("nan")

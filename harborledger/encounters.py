@@ -199,7 +199,7 @@ def day_encounters(path, region):
             "tcpa_pred_s": round(float(f.tcpa), 1), "min_sep_obs_m": None if min_sep is None else round(min_sep, 1),
             "t_min_sep": t_min, "geometry": geo, "service": int(ta in SERVICE_TYPES or tb in SERVICE_TYPES),
             "sog_a": round(float(f.sog1), 1), "sog_b": round(float(f.sog2), 1),
-            # features known at the first alert (for the collision-risk model; nothing from later minutes)
+            # features known at the first alert (published in the open dataset; nothing from later minutes)
             "cog_a": round(float(f.cog1), 1), "cog_b": round(float(f.cog2), 1),
             "rel_x_m": round(float(f.dx), 1), "rel_y_m": round(float(f.dy), 1),
             "rel_speed_kn": round(float(np.hypot(f.dvx, f.dvy) * 3600 / NM), 2),

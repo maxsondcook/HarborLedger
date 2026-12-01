@@ -54,14 +54,14 @@
       [
         "FN",
         "N0002408C4416",
-        "CVN-74",
+        "CVN-68",
         "",
         "EXECUTION PLANNING FOR CVN 72 FY09 PIA.  BASE AWARD FOR THE PLANNING AND ACCOMPLISHMENT OF"
       ],
       [
         "FN",
         "N0002408C4416",
-        "CVN-68",
+        "CVN-74",
         "",
         "EXECUTION PLANNING FOR CVN 72 FY09 PIA.  BASE AWARD FOR THE PLANNING AND ACCOMPLISHMENT OF"
       ]
@@ -240,14 +240,14 @@
       [
         "FN",
         "N0002417C2480",
-        "LCAC-110",
+        "LCAC-109",
         "",
         "LCAC 109 AND 110 LONG LEAD TIME MATERIAL"
       ],
       [
         "FN",
         "N0002417C2480",
-        "LCAC-109",
+        "LCAC-110",
         "",
         "LCAC 109 AND 110 LONG LEAD TIME MATERIAL"
       ],
@@ -452,14 +452,14 @@
       [
         "FN",
         "N0002416C2311",
-        "DDG-1001",
+        "DDG-1000",
         "",
         "DDG1000/1 CUT, FABRICATE&PREP SHIPMENT MAST"
       ],
       [
         "FN",
         "N0002416C2311",
-        "DDG-1000",
+        "DDG-1001",
         "",
         "DDG1000/1 CUT, FABRICATE&PREP SHIPMENT MAST"
       ],
@@ -644,35 +644,7 @@
       [
         "FN",
         "N0002424C2301",
-        "AO-219",
-        "",
-        "T-AO 214 - 221 DD&C BLOCK BUY"
-      ],
-      [
-        "FN",
-        "N0002424C2301",
-        "AO-221",
-        "",
-        "T-AO 214 - 221 DD&C BLOCK BUY"
-      ],
-      [
-        "FN",
-        "N0002424C2301",
-        "AO-217",
-        "",
-        "T-AO 214 - 221 DD&C BLOCK BUY"
-      ],
-      [
-        "FN",
-        "N0002424C2301",
         "AO-215",
-        "",
-        "T-AO 214 - 221 DD&C BLOCK BUY"
-      ],
-      [
-        "FN",
-        "N0002424C2301",
-        "AO-220",
         "",
         "T-AO 214 - 221 DD&C BLOCK BUY"
       ],
@@ -686,7 +658,35 @@
       [
         "FN",
         "N0002424C2301",
+        "AO-217",
+        "",
+        "T-AO 214 - 221 DD&C BLOCK BUY"
+      ],
+      [
+        "FN",
+        "N0002424C2301",
         "AO-218",
+        "",
+        "T-AO 214 - 221 DD&C BLOCK BUY"
+      ],
+      [
+        "FN",
+        "N0002424C2301",
+        "AO-219",
+        "",
+        "T-AO 214 - 221 DD&C BLOCK BUY"
+      ],
+      [
+        "FN",
+        "N0002424C2301",
+        "AO-220",
+        "",
+        "T-AO 214 - 221 DD&C BLOCK BUY"
+      ],
+      [
+        "FN",
+        "N0002424C2301",
+        "AO-221",
         "",
         "T-AO 214 - 221 DD&C BLOCK BUY"
       ],

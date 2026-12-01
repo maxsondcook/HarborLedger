@@ -31,9 +31,9 @@ Coast Guard records, port activity), with a public static website planned on top
   - One working copy (`~/Desktop/HarborLedger`) and one `main` branch. `archive/pre-public` is a
     local-only record of the pre-publication history and must never be pushed.
 - **Site story (decided 2026-11-19):** the data engineering is the headline for hiring managers.
-  Home = "One ship, many records": a scrolling picker of showcase vessels (`trace.py` picks Navy
-  ships bridged to AIS plus richly linked commercial vessels), each source record with the join rule,
-  confidence and evidence, then the resolved vessel's 2025 track, contracts and close calls, the
+  Home = "One ship, many records": a scrolling picker of showcase vessels (`trace.py` picks richly
+  linked commercial vessels only; Navy ships are excluded since 2026-11-30, see Responsible use), each
+  source record with the join rule, confidence and evidence, then the resolved vessel's 2025 track and close calls, the
   raw-to-entity funnel, and findings labelled by the joins they needed. `/data` (Data engineering)
   replaced Methods (`/methods` redirects). Vessel, yard and encounter pages are the explore layer.
 - **Focus narrowed (decided 2026-11-28):** the project is about the data engineering and is
