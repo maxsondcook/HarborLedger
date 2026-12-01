@@ -39,15 +39,29 @@ export default function DataEngineering() {
     <>
       <h1>Data engineering</h1>
       <p className="lede">
-        How five public sources that share no key become one graph of vessels: where each source comes from and on what
-        terms, the rule behind every join, how each rule was tested on samples held out until after it was fixed, what it
-        still misses, and the provenance every link carries. The two products further down are built on this graph.
+        How records from five public databases that share no ID number are matched into one record per ship: where each
+        database comes from and on what terms, the rule behind every match, how each rule was checked by hand on records
+        set aside until after the rule was fixed, what it still misses, and the source trail every match carries. Technical
+        terms are defined where they first appear.
       </p>
       <nav className="small" style={{ display: "flex", gap: 14, flexWrap: "wrap", margin: "4px 0 10px" }}>
-        {[["sources", "1 · Sources and terms"], ["pipeline", "2 · Pipeline"], ["identity", "3 · ID resolution"], ["tests", "4 · Held-out tests"],
-          ["misses", "5 · What it misses"], ["provenance", "6 · Provenance"], ["analysis", "Built on the graph"], ["limits", "Limitations"], ["privacy", "Privacy and licences"]]
+        {[["responsible", "Responsible use"], ["sources", "1 · Sources and terms"], ["pipeline", "2 · Pipeline"], ["identity", "3 · Matching records"], ["tests", "4 · Checks"],
+          ["misses", "5 · What it misses"], ["provenance", "6 · Source trail"], ["analysis", "Built on the data"], ["limits", "Limitations"], ["privacy", "Privacy and licences"]]
           .map(([a, t]) => <a key={a} href={`#/data`} onClick={(e) => { e.preventDefault(); document.getElementById(a)?.scrollIntoView({ behavior: "smooth" }); }}>{t}</a>)}
       </nav>
+
+      <Section id="responsible" title="Responsible use">
+        <p>Every source is public, but combining public sources can reveal more than each one alone. These rules are built into the pipeline, and tests enforce several of them:</p>
+        <ul>
+          <li><b>No Navy ship movements.</b> The site never shows where a Navy ship went or its close passes. Navy ships appear only as contract records and the ID evidence that matched them.</li>
+          <li><b>No warships matched to position reports.</b> The match rule needs an exact ID number published for the ship. Only {tr.data?.funnel.bridge.links ?? 7} civilian-crewed Navy supply ships (USNS) qualify; warships do not appear in public position data, and the rule never guesses from names.</li>
+          <li><b>No current or future schedules.</b> Only finished contracts and repair periods are published, so the site never shows which ship is in which yard now or next.</li>
+          <li><b>No nuclear-powered ships.</b> Carriers and submarines have no pages and are outside the repair ledger.</li>
+          <li><b>No personal information.</b> Names of individuals in contract text are removed before publishing (a test checks every published file); vessel owners are named only when they are organisations, and owner addresses are never stored.</li>
+          <li><b>Collected openly.</b> Every request identifies the project, is slowed down and cached; blocks and CAPTCHAs are never worked around, and security checks are never turned off.</li>
+          <li><b>Descriptive only.</b> The project measures what happened; it makes no predictions.</li>
+        </ul>
+      </Section>
 
       <Section id="sources" title="1 · Sources and terms">
         <p>Every source was checked before code was written: its terms of use, its robots.txt, and what may be republished. The table is generated from the project's <a href="https://github.com/maxsondcook/HarborLedger/blob/main/docs/data-sources.md">data-source register</a>, and a test fails if the code fetches from a host that isn't listed in it. No source's block was ever worked around, and every request identifies the project.</p>
@@ -82,15 +96,15 @@ export default function DataEngineering() {
 
       <Section id="pipeline" title="2 · Pipeline">
         <ol>
-          <li><b>Snapshot</b> USAspending awards and every contract modification (keyless API), MarineCadastre AIS (national daily files filtered to California waters), USCG PSIX vessel records (keyless SOAP service, cached), the USCG register of documented vessels, SB 535 tract polygons, Wikipedia ship lists and the infoboxes of each contract hull's Wikipedia article.</li>
-          <li><b>Build</b> a SQLite graph: typed nodes (contracts, modifications, legal entities, curated firms, vessels, identifiers, port areas) and one edge table in which every link carries <i>confidence, method, source record, validity window and licence</i>.</li>
-          <li><b>Derive</b> the cost-growth ledger and the encounter dataset. AIS movement hours per vessel and port area also become <span className="mono">ACTIVE_IN</span> edges in the graph.</li>
+          <li><b>Snapshot</b> USAspending awards and every contract modification (keyless API), MarineCadastre AIS (national daily files filtered to California waters), USCG PSIX vessel records (keyless SOAP service, cached), the USCG register of documented vessels, Wikipedia ship lists and the infoboxes of each contract hull's Wikipedia article.</li>
+          <li><b>Build</b> a SQLite database shaped as a graph: records (contracts, contract changes, companies, ships, ID numbers, port areas) connected by links, where every link stores <i>how sure it is (confidence), the rule that made it (method), the source record, the dates it applies to and the licence</i>.</li>
+          <li><b>Derive</b> the repair cost ledger and the close-pass dataset. Hours each tug spent in each port area also become links in the graph.</li>
           <li><b>Export</b> static JSON; this site (Vite + React + TypeScript) reads it with no server.</li>
         </ol>
       </Section>
 
-      <Section id="identity" title="3 · ID resolution">
-        <p>The same ship or company appears under different identifiers in every source, and no source shares a key with another. Records become one vessel only through links of confidence 0.5 or more. Weaker candidates are stored with their evidence for audit, but they never merge records.</p>
+      <Section id="identity" title="3 · Matching records (entity resolution)">
+        <p>The same ship or company appears under different ID numbers in every database, and no database shares an ID with another. Records become one ship only through matches scoring 0.5 or more. Weaker candidates are stored with their evidence for review, but they never combine records. AIS = ship-position reports; MMSI = a ship's radio ID; IMO = its permanent international number; PSIX = the Coast Guard inspection database.</p>
         <Async state={tr}>{(d) => <><FunnelView f={d.funnel} /><Rules f={d.funnel} /></>}</Async>
         <p>How each kind of link was tested:</p>
         <div className="tablewrap">
@@ -133,7 +147,8 @@ export default function DataEngineering() {
         <p className="muted small">The hull and register labels were made by one person reading the source text; a second labeller has not checked them.</p>
       </Section>
 
-      <Section id="tests" title="4 · Held-out tests (set before running)">
+      <Section id="tests" title="4 · Checks (targets set before running)">
+        <p className="small">Precision = of the matches made, the share that were right. Recall = of the true matches, the share that were found. Samples were drawn at random after each rule was fixed, so the rules were never tuned on them.</p>
         <div className="tablewrap">
           <table>
             <thead><tr><th>Test (set before running)</th><th>Target</th><th>Result</th><th /></tr></thead>
@@ -141,7 +156,6 @@ export default function DataEngineering() {
               <tr><td>Hull precision, fresh hand sample</td><td>≥ 95%</td><td>{h27 ? `${Math.round(h27.precision * 100)}% (${h27.tp}/${h27.tp + h27.fp})` : "—"}</td><td>{passBadge(h27?.pass)}</td></tr>
               <tr><td>Award dollars mapped to a curated firm</td><td>≥ 90%</td><td>{id.data ? pct(id.data.firm_coverage.dollar_share_mapped, 1).replace("+", "") : "—"}</td><td>{passBadge(id.data?.firm_coverage.pass)}</td></tr>
               <tr><td>AIS → Coast Guard match precision</td><td>≥ 97%</td><td>{px.data ? `${Math.round(px.data.precision * 100)}% (${px.data.correct}/${px.data.n})` : "—"}</td><td>{passBadge(px.data ? px.data.precision >= 0.97 : undefined)}</td></tr>
-              <tr><td>AIS assist-tug hours vs Port of LA inventory, gap explained</td><td>explained</td><td>partly: jitter and season ruled out; selection, year and definitions remain</td><td><span className="badge warn">partial</span></td></tr>
               <tr><td>Encounter label stable to time grid</td><td>—</td><td>{ev.data ? pct(ev.data.label_agreement, 1).replace("+", "") : "—"} agreement</td><td /></tr>
             </tbody>
           </table>
@@ -154,14 +168,14 @@ export default function DataEngineering() {
           <li><b>AIS ↔ Coast Guard recall:</b> {px.data ? `${num(px.data.same_as)} of ${num(px.data.vessels)} commercial AIS vessels matched; foreign ${pct(px.data.recall_foreign, 0).replace("+", "")}, U.S. only ${pct(px.data.recall_us, 0).replace("+", "")}` : "—"}. Many small U.S. boats broadcast no call sign or IMO, and the rules won't fall back to names. {px.data ? `${px.data.possible_same_as_held_back} weaker candidates are held back.` : ""}</li>
           <li><b>Hull numbers in contract text:</b> {h27 ? `recall ${pct(h27.recall, 0).replace("+", "")} on the held-out sample` : "—"}. Hull ranges ("SSN 807-809"), "LCS 2&4" and some carrier planning awards are missed.</li>
           {tr.data?.funnel.bridge.outcomes && (
-            <li><b>Navy hull ↔ AIS:</b> of {tr.data.funnel.bridge.articles} articles checked, {tr.data.funnel.bridge.outcomes.linked ?? 0} linked; {tr.data.funnel.bridge.outcomes.not_in_ais ?? 0} list IDs that aren't in the commercial AIS set (warships mostly broadcast as military type or not at all); {tr.data.funnel.bridge.outcomes.no_ids ?? 0} articles give no IMO or MMSI.</li>
+            <li><b>Navy hull ↔ position reports (limited by design):</b> of {tr.data.funnel.bridge.articles} ship articles checked, {tr.data.funnel.bridge.outcomes.linked ?? 0} matched, all civilian-crewed supply ships. {tr.data.funnel.bridge.outcomes.not_in_ais ?? 0} list IDs that are not in public position data, as expected for warships, and {tr.data.funnel.bridge.outcomes.no_ids ?? 0} give no ID numbers. The rule refuses to guess, so these stay unmatched.</li>
           )}
           <li><b>One labeller:</b> the hand-checked samples were labelled by one person; a second labeller has not checked them.</li>
         </ul>
       </Section>
 
-      <Section id="provenance" title="6 · Provenance on every link">
-        <p>Every edge in the graph stores the same seven fields, and every raw file is recorded in a manifest with its source URL, query, fetch time, SHA-256 and licence. Any number on this site can be traced back to the files it came from, and any source can be removed by its tag.</p>
+      <Section id="provenance" title="6 · Source trail on every match">
+        <p>Every link in the graph stores the same seven fields, and every raw file is recorded in a manifest with its source address, query, download time, a fingerprint of its contents (SHA-256 hash) and licence. Any number on this site can be traced back to the files it came from, and any source can be removed by its tag.</p>
         <pre className="small" style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 8, padding: 12, overflowX: "auto" }}>{`src         hull:AO-194
 rel         SAME_AS
 dst         mmsi:367221000
@@ -174,28 +188,28 @@ evidence    article='USNS John Ericsson' infobox imo=8511512 mmsi=367221000;
         <p className="muted small">Links also carry a validity window where the source gives one (for example ownership dates, or the days a vessel was seen).</p>
       </Section>
 
-      <h2 id="analysis" style={{ marginTop: 34 }}>Built on the graph</h2>
+      <h2 id="analysis" style={{ marginTop: 34 }}>Built on the matched data</h2>
       <p className="muted small">Both are descriptive: they measure what happened and do not forecast.</p>
 
-      <Section id="ledger" title="Cost-growth ledger">
+      <Section id="ledger" title="Repair cost ledger">
         <p>
-          An availability is a contract linked with confidence ≥ 0.5 to exactly one non-nuclear hull, with a repair
-          availability type, a base obligation of at least $5M and not a planning contract. Growth is
-          <span className="mono"> (total − base − options) / (base + options)</span>, where base is the original award
-          action and options are "exercise an option" actions. An availability counts as closed when its period of
-          performance ended at least 90 days before the data cut-off (DoD publishes contract data with a ~90-day lag);
-          open ones are censored and left out of the statistics.
+          A repair period (the Navy calls it an <i>availability</i>) is a contract matched with confidence ≥ 0.5 to exactly
+          one non-nuclear hull, with a repair type, an original award of at least $5M and not a planning-only contract.
+          Growth is <span className="mono">(total − original − options) / (original + options)</span>, where options are
+          work the Navy priced in advance. A repair period counts as finished when its end date is at least 90 days before
+          the data cut-off (contract data is published about 90 days late). Unfinished ones are left out of the statistics
+          and are not published. The purpose is maintenance planning: typical growth by repair type.
         </p>
         {ls.data && <p className="muted small">Funnel: {Object.entries(ls.data.ledger_funnel).map(([k, v]) => `${k.replace(/_/g, " ")} ${num(v)}`).join(" → ")}.</p>}
-        {ls.data && <p>Median growth of the {num(ls.data.closed.n_closed)} closed availabilities: {pct(ls.data.closed.median_growth).replace("+", "")} (95% bootstrap CI {pct(ls.data.closed.median_growth_ci95[0], 1).replace("+", "")} to {pct(ls.data.closed.median_growth_ci95[1], 1).replace("+", "")}, resampling availabilities).</p>}
+        {ls.data && <p>Typical (median) growth of the {num(ls.data.closed.n_closed)} finished repair periods: {pct(ls.data.closed.median_growth).replace("+", "")}, with a 95% confidence interval (likely range) of {pct(ls.data.closed.median_growth_ci95[0], 1).replace("+", "")} to {pct(ls.data.closed.median_growth_ci95[1], 1).replace("+", "")}, estimated by resampling the repair periods 2,000 times (a bootstrap).</p>}
       </Section>
 
-      <Section id="encounters" title="Close-quarters encounters">
-        {yi && <p className="muted small">AIS years processed: {yi.years.join(", ")}. Figures below are for {latest}; each year is validated separately.</p>}
+      <Section id="encounters" title="Close passes between ships">
+        {yi && <p className="muted small">Years of position reports processed: {yi.years.join(", ")}. Figures below are for {latest}; each year is checked separately. Military vessels are left out.</p>}
         <p>
-          Moving vessels (≥ {en.data?.definition.min_sog_kn ?? 1} kn) are resampled to a 1-minute grid (gaps up to 5 minutes bridged).
-          Each minute, pairs within {en.data?.definition.search_nm ?? 2} nm are found with a spatial grid, and CPA/TCPA are projected from
-          speed and course. An <b>alert</b> is a predicted pass under {en.data?.definition.cpa_nm ?? 0.25} nm within {en.data?.definition.tcpa_min ?? 10} minutes;
+          Moving ships (≥ {en.data?.definition.min_sog_kn ?? 1} knot) are placed on a 1-minute timeline (gaps up to 5 minutes filled in).
+          Each minute, pairs within {en.data?.definition.search_nm ?? 2} nautical miles are found, and the closest point of approach
+          (CPA) and the time until it (TCPA) are projected from speed and course. An <b>alert</b> is a predicted pass under {en.data?.definition.cpa_nm ?? 0.25} nm within {en.data?.definition.tcpa_min ?? 10} minutes;
           an <b>encounter</b> is an alert whose vessels then actually came that close. Consecutive alert minutes merge
           into one event; geometry follows COLREGS-style sectors (head-on, crossing, overtaking). Tug, pilot, SAR, port
           tender and law-enforcement vessels are flagged as service interactions.

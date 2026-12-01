@@ -39,13 +39,13 @@ export default function Encounters() {
   const sc = useData<Scenario[]>(year ? `encounter_scenarios_${year}.json` : null);
   return (
     <>
-      <h1>Close-quarters encounters</h1>
+      <h1>Close passes between ships</h1>
       <p className="lede">
-        Pairs of moving vessels (≥ 1 knot) that came close in California port areas, detected from AIS. Each minute,
-        every nearby pair's <b>closest point of approach</b> (CPA) and <b>time to it</b> (TCPA) is projected from
-        speed and course. A projected pass under a quarter mile within 10 minutes is an <i>alert</i>; an alert
-        becomes an <i>encounter</i> when the vessels actually come that close. Tug, pilot, dredging, diving and law-enforcement
-        work is close by design and is kept separate.
+        Pairs of moving ships (≥ 1 knot) that came close in California port areas, found in ship-position reports (AIS).
+        Each minute, every nearby pair's <b>closest point of approach</b> (CPA) and <b>time until it</b> (TCPA) are
+        projected from speed and course. A projected pass under a quarter mile within 10 minutes is a <i>warning</i>; it
+        becomes a <i>close pass</i> when the ships actually come that close. Tug, pilot, dredging, diving and law-enforcement
+        work is close by design and is kept separate. Military vessels are left out.
       </p>
       <div className="controls"><YearSelect year={year} years={years} onChange={setYear} /></div>
       <Async state={s}>{(sum) => <Body s={sum} daily={d.data} scenarios={sc.data} />}</Async>
@@ -57,7 +57,7 @@ export default function Encounters() {
 function Body({ s, daily, scenarios }: { s: Summary; daily?: Daily[]; scenarios?: Scenario[] }) {
   const [tier, setTier] = useState("0.10nm");
   const regions = Object.keys(s.by_region);
-  const precision = Object.entries(s.alert_precision_by_tcpa_min).map(([k, v]) => ({ key: `alert ${k} min ahead`, value: v }));
+  const precision = Object.entries(s.alert_precision_by_tcpa_min).map(([k, v]) => ({ key: `warning ${k} min ahead`, value: v }));
   const days = useMemo(() => [...new Set((daily ?? []).map((x) => x.day))].sort(), [daily]);
   const monthly = days.length > 62;   // a year of daily points is unreadable: switch to monthly totals
   const buckets = monthly ? [...new Set(days.map((d) => d.slice(0, 7)))] : days;
@@ -69,22 +69,22 @@ function Body({ s, daily, scenarios }: { s: Summary; daily?: Daily[]; scenarios?
   return (
     <>
       <div className="grid">
-        <Stat k="Traffic alerts" v={num(s.n_traffic_alerts)} sub={`${num(s.n_service_alerts)} more were tug/pilot/service work`} />
-        <Stat k="Became real encounters" v={`${Math.round(s.alert_precision_traffic * 100)}%`} sub={`${num(s.n_traffic_encounters)} passes under a quarter mile`} />
+        <Stat k="Warnings" v={num(s.n_traffic_alerts)} sub={`${num(s.n_service_alerts)} more were tug/pilot/service work`} />
+        <Stat k="Became real close passes" v={`${Math.round(s.alert_precision_traffic * 100)}%`} sub={`${num(s.n_traffic_encounters)} passes under a quarter mile`} />
         {regions.map((r) => (
-          <Stat key={r} k={`${REGION[r]}: per 1,000 moving-vessel hours`} v={num(s.by_region[r].encounters_per_1000_moving_vessel_hours)}
+          <Stat key={r} k={`${REGION[r]}: per 1,000 hours of ship movement`} v={num(s.by_region[r].encounters_per_1000_moving_vessel_hours)}
             sub={`${Math.round((s.by_region[r].pleasure_share_of_encounters ?? 0) * 100)}% involve a pleasure craft`} />
         ))}
       </div>
 
       <div className="figure">
-        <h3>How often a straight-line alert comes true</h3>
-        <p className="cap">Share of traffic alerts whose vessels actually passed within a quarter mile, by how far ahead the alert was raised. Constant speed-and-course projection is a common baseline in collision avoidance; its false-alarm rate grows quickly with look-ahead time.</p>
+        <h3>How often a simple warning comes true</h3>
+        <p className="cap">Share of warnings where the ships actually passed within a quarter mile, by how far ahead the warning was raised. Constant speed-and-course projection is a common baseline in collision avoidance; its false-alarm rate grows quickly with look-ahead time.</p>
         <HBar rows={precision} fmt={(v) => `${Math.round(v * 100)}%`} color={SERIES[1]} label="Alert precision by look-ahead" />
       </div>
 
-      <h2>Encounters involving a large vessel</h2>
-      <p className="lede">Cargo or tanker vessels of any size, or anything 50 m or longer. Pleasure craft, military vessels and <i>likely launch or service boats</i> are left out: small non-pleasure vessels that came alongside {s.definition.likely_launch ? "10 or more different large ships" : "many large ships"} in the period, typically crew launches and bunker boats whose AIS type does not say so{s.likely_launch_vessels ? ` (${s.likely_launch_vessels.length} vessels)` : ""}.</p>
+      <h2>Close passes involving a large ship</h2>
+      <p className="lede">Cargo or tanker vessels of any size, or anything 50 m or longer. Pleasure craft, military vessels and <i>likely launch or service boats</i> are left out: small non-pleasure vessels that came alongside {s.definition.likely_launch ? "10 or more different large ships" : "many large ships"} in the period, typically crew launches and bunker boats whose broadcast ship type does not say so{s.likely_launch_vessels ? ` (${s.likely_launch_vessels.length} vessels)` : ""}.</p>
       <div className="controls">
         <select value={tier} onChange={(e) => setTier(e.target.value)} aria-label="Separation tier">
           <option value="0.25nm">Closer than 0.25 nm (463 m)</option>

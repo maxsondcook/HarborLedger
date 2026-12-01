@@ -24,7 +24,7 @@ function YardView({ y }: { y: Yard }) {
         <Stat k="Awards ($5M+)" v={num(y.n_contracts)} />
         <Stat k="Total award value" v={money(y.dollars)} />
         <Stat k="Repair value (J-codes)" v={money(y.repair_dollars)} />
-        <Stat k="Median growth, closed availabilities" v={pct(y.median_growth_closed)} sub={`${y.availabilities.filter((a) => a.closed).length} closed`} />
+        <Stat k="Typical repair growth" v={pct(y.median_growth_closed)} sub={`median of ${y.availabilities.length} finished repair periods`} />
       </div>
 
       {(y.parents.length > 0 || y.children.length > 0) && (
@@ -64,10 +64,10 @@ function YardView({ y }: { y: Yard }) {
 
       {y.availabilities.length > 0 && (
         <>
-          <h2>Availabilities in the cost-growth ledger</h2>
+          <h2>Finished repair periods in the repair cost ledger</h2>
           <div className="tablewrap">
             <table>
-              <thead><tr><th>Contract</th><th>Hull</th><th>Type</th><th>Start</th><th className="num">Growth beyond options</th><th>Status</th></tr></thead>
+              <thead><tr><th>Contract</th><th>Hull</th><th>Type</th><th>Start</th><th className="num">Growth beyond options</th></tr></thead>
               <tbody>
                 {y.availabilities.map((a) => (
                   <tr key={a.piid}>
@@ -76,7 +76,6 @@ function YardView({ y }: { y: Yard }) {
                     <td>{a.avail_type}</td>
                     <td>{a.first_action}</td>
                     <td className="num">{pct(a.g_exopt)}</td>
-                    <td>{a.closed ? "closed" : <span className="badge warn">open</span>}</td>
                   </tr>
                 ))}
               </tbody>
@@ -85,7 +84,7 @@ function YardView({ y }: { y: Yard }) {
         </>
       )}
 
-      <h2>Largest awards</h2>
+      <h2>Largest finished awards</h2>
       <div className="tablewrap">
         <table>
           <thead><tr><th>Contract</th><th>Description</th><th>Start</th><th>State</th><th className="num">Value</th></tr></thead>
@@ -102,7 +101,7 @@ function YardView({ y }: { y: Yard }) {
           </tbody>
         </table>
       </div>
-      {y.n_contracts > 50 && <p className="muted small">Showing the 50 largest of {num(y.n_contracts)} awards.</p>}
+      <p className="muted small">Totals above include every award; this list shows only finished contracts not tied to nuclear-powered ships{y.contracts.length > 50 ? `, the 50 largest of ${num(y.contracts.length)}` : ""}.</p>
     </>
   );
 }

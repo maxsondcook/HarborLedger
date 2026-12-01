@@ -15,9 +15,9 @@ export default function Yards() {
     <>
       <h1>Shipyards and contractors</h1>
       <p className="lede">
-        Curated firms behind Navy shipbuilding and repair awards (NAICS 336611, $5M and up, FY2015–2026). Each
-        firm groups one or more legal entities (UEIs) and carries dated ownership, because the government's own
-        parent-company data is fragmented and sometimes wrong.
+        The companies behind Navy shipbuilding and repair awards ($5M and up, FY2015–2026). Each company groups the
+        one or more legal entities it contracts under, with dates of ownership, because the government's own
+        parent-company data is scattered and sometimes wrong.
       </p>
       <div className="controls">
         <input type="search" placeholder="Search firm" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -25,7 +25,7 @@ export default function Yards() {
           <option value="dollars">Sort by total award value</option>
           <option value="repair_dollars">Sort by repair value</option>
           <option value="n_contracts">Sort by number of awards</option>
-          <option value="n_avail">Sort by ledger availabilities</option>
+          <option value="n_avail">Sort by finished repair periods</option>
         </select>
       </div>
       <Async state={idx}>
@@ -44,7 +44,7 @@ function YardTable({ all, sort, q }: { all: YardIndex[]; sort: SortKey; q: strin
   return (
     <div className="tablewrap">
       <table>
-        <thead><tr><th>Firm</th><th>Kind</th><th className="num">Awards</th><th className="num">Total value</th><th className="num">Repair value</th><th className="num">Ledger availabilities</th><th className="num">Median growth (closed)</th></tr></thead>
+        <thead><tr><th>Firm</th><th>Kind</th><th className="num">Awards</th><th className="num">Total value</th><th className="num">Repair value</th><th className="num">Finished repair periods</th><th className="num">Typical growth</th></tr></thead>
         <tbody>
           {rows.map((y) => (
             <tr key={y.slug}>

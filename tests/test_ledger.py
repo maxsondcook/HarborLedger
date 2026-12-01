@@ -45,20 +45,6 @@ def test_psix_helpers():
     assert psix.norm_name("M/V  Sea-Change") == "SEA CHANGE"
 
 
-def test_seasonal_scales_partial_months():
-    import pandas as pd
-    from harborledger import activity
-    mon = pd.DataFrame([
-        (1, "2024-01", "san_pedro_bay", "assist", True, 10.0),
-        (1, "2024-01", "san_pedro_bay", "idle", True, 99.0),     # idle is excluded
-        (2, "2024-01", "san_pedro_bay", "transit", False, 20.0),
-        (1, "2024-02", "san_pedro_bay", "assist", True, 3.0),
-    ], columns=["mmsi", "month", "region", "mode", "near_dac", "hours"])
-    out = activity.seasonal(mon, {"2024-01": 30, "2024-02": 3}, [1, 2])
-    assert out["2024-01"]["mean_active_hours_per_tug_per_30d"] == 15.0   # (10 + 20) / 2
-    assert out["2024-02"]["mean_active_hours_per_tug_per_30d"] == 15.0   # (3*10 + 0) / 2
-
-
 def test_mvus_row_parsing_and_privacy(tmp_path):
     from harborledger import mvus
     row = ["494962", '"""COMPROMISE"""', "WDX1234", "1080967", "", "HULL1", "HIN1", "Towing Vessel", "US", "1",

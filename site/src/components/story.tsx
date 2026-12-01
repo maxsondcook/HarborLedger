@@ -6,7 +6,7 @@ import { Confidence } from "./ui";
 
 export const SOURCE_ORDER: SourceKey[] = ["usaspending", "wikipedia", "ais", "psix", "mvus"];
 export const SOURCE_SHORT: Record<SourceKey, string> = {
-  usaspending: "Navy contracts", wikipedia: "Wikipedia", ais: "AIS tracking", psix: "Coast Guard PSIX", mvus: "Coast Guard register",
+  usaspending: "Navy contracts", wikipedia: "Wikipedia", ais: "Ship positions (AIS)", psix: "Coast Guard inspections", mvus: "Federal vessel register",
 };
 
 export function SourceDot({ s, off = false, label = false }: { s: SourceKey; off?: boolean; label?: boolean }) {
@@ -45,7 +45,7 @@ export function ShipPicker({ rows, selected, onSelect }: { rows: TraceIndexRow[]
       <div className="picker-nav">
         <label className="small muted" htmlFor="ship-filter">Show</label>
         <select id="ship-filter" value={filter} onChange={(e) => setFilter(e.target.value)}>
-          <option value="all">All {rows.length} vessels</option>
+          <option value="all">All {rows.length} ships</option>
           {groups.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
         </select>
         <span style={{ flex: 1 }} />
@@ -97,19 +97,19 @@ export function TraceChain({ t }: { t: Trace }) {
           {r.join && i < t.records.length - 1 && (
             <div className="join">
               <div className="rule">
-                <Confidence value={r.join.confidence} /> <b>joined by:</b> {r.join.rule}
+                <Confidence value={r.join.confidence} /> <b>matched by:</b> {r.join.rule}
               </div>
               {r.join.evidence && <div className="ev">{r.join.evidence}</div>}
             </div>
           )}
           {i < t.records.length - 1 && !r.join && (
-            <div className="join"><div className="rule muted small">same record family (linked through the next record's rule)</div></div>
+            <div className="join"><div className="rule muted small">same ship (matched through the next record's rule)</div></div>
           )}
         </div>
       ))}
       {t.held_back.length > 0 && (
         <p className="muted small" style={{ marginTop: 10 }}>
-          {t.held_back.length} weaker candidate link{t.held_back.length > 1 ? "s" : ""} below 0.5 confidence {t.held_back.length > 1 ? "were" : "was"} kept for audit but not merged:{" "}
+          {t.held_back.length} weaker possible match{t.held_back.length > 1 ? "es" : ""} scoring below 0.5 {t.held_back.length > 1 ? "were" : "was"} kept for review but not accepted:{" "}
           {t.held_back.map((h) => `${h.dst} (${h.method}, ${h.confidence.toFixed(2)})`).join("; ")}.
         </p>
       )}
@@ -121,7 +121,7 @@ export function TraceChain({ t }: { t: Trace }) {
 export function TrackMap({ t }: { t: Trace }) {
   const coast = useData<Coast>("coast.json").data;
   const [hover, setHover] = useState<number | null>(null);
-  if (!t.track) return <p className="muted small">No {t.track_year} AIS positions for this vessel.</p>;
+  if (!t.track) return <p className="muted small">No {t.track_year} position reports for this ship.</p>;
   const pts = t.track.points;
   // frame on the 2nd-98th percentile so a few far-off positions don't shrink the usual working area
   const q = (a: number[], p: number) => a[Math.min(a.length - 1, Math.max(0, Math.round(p * (a.length - 1))))];
@@ -146,7 +146,7 @@ export function TrackMap({ t }: { t: Trace }) {
   return (
     <div className="mapbox">
       <svg className="chart map" viewBox={`0 0 ${W} ${H}`} role="img" style={{ overflow: "hidden" }}
-        aria-label={`${t.track_year} AIS track: ${num(t.track.hours)} vessel-hours over ${t.track.days} days`}
+        aria-label={`${t.track_year} track: ${num(t.track.hours)} hours over ${t.track.days} days`}
         onMouseLeave={() => setHover(null)}>
         <rect x={0} y={0} width={W} height={H} fill="transparent" />
         {coast?.lines.map((l, i) => { const d = path(l); return d ? <path key={i} className="coast" d={d} /> : null; })}
@@ -165,7 +165,7 @@ export function TrackMap({ t }: { t: Trace }) {
         <text className="label" x={8} y={H - 8}>Coastline: Natural Earth (public domain) · one dot per sampled hour</text>
       </svg>
       <div className="small muted" style={{ padding: "4px 4px 0" }}>
-        {num(t.track.hours)} vessel-hours seen on {t.track.days} days, {t.track.first} to {t.track.last}. Framed on its usual working area; {pts.filter(([x, y]) => !inView(x, y)).length || "no"} sampled positions fall outside the frame.
+        {num(t.track.hours)} hours seen on {t.track.days} days, {t.track.first} to {t.track.last}. Framed on its usual working area; {pts.filter(([x, y]) => !inView(x, y)).length || "no"} sampled positions fall outside the frame.
       </div>
     </div>
   );
@@ -181,23 +181,10 @@ export function EntityOutcome({ t }: { t: Trace }) {
       </div>
       <div style={{ display: "grid", gap: 12, alignContent: "start" }}>
         <div className="card">
-          <div className="k">Navy contracts naming it</div>
-          {t.contracts.n ? (
-            <>
-              <div className="v">{t.contracts.n} · {money(t.contracts.total)}</div>
-              <ul className="small" style={{ margin: "6px 0 0", paddingLeft: 16 }}>
-                {t.contracts.list.slice(0, 4).map((c) => (
-                  <li key={c.piid}><span className="mono">{c.piid}</span> · {c.recipient} · {money(c.amount)} <span className="muted">({c.start?.slice(0, 4)})</span></li>
-                ))}
-              </ul>
-            </>
-          ) : <div className="muted small">None: commercial vessels are linked through the Coast Guard records instead.</div>}
-        </div>
-        <div className="card">
-          <div className="k">Close-quarters alerts in {t.track_year}</div>
+          <div className="k">Close-pass warnings in {t.track_year}</div>
           <div className="v">{num(e.alerts)}</div>
           <div className="muted small">
-            {num(e.realized)} came within 0.25 nm{e.service_share !== undefined ? ` · ${Math.round(e.service_share * 100)}% involved a service vessel` : ""}
+            {num(e.realized)} came within a quarter mile{e.service_share !== undefined ? ` · ${Math.round(e.service_share * 100)}% involved a service vessel` : ""}
           </div>
           {e.closest.length > 0 && (
             <ul className="small" style={{ margin: "6px 0 0", paddingLeft: 16 }}>
@@ -208,7 +195,7 @@ export function EntityOutcome({ t }: { t: Trace }) {
           )}
         </div>
         <div className="small">
-          <Link to={`/vessels/${t.vessel_page}`}>Full vessel page →</Link> · <Link to="/encounters">All encounters →</Link>
+          <Link to={`/vessels/${t.vessel_page}`}>Full ship page →</Link> · <Link to="/encounters">All close passes →</Link>
         </div>
       </div>
     </div>
@@ -218,31 +205,31 @@ export function EntityOutcome({ t }: { t: Trace }) {
 export function FunnelView({ f }: { f: Funnel }) {
   const total = f.raw.reduce((a, r) => a + r.n, 0);
   return (
-    <div className="funnel" role="list" aria-label="From raw records to vessels">
+    <div className="funnel" role="list" aria-label="From raw records to ships">
       <div className="stage" role="listitem">
         <div className="k">1 · Raw records</div>
         <b>{num(total)}</b>
         <ul>{f.raw.map((r) => <li key={r.source}><SourceDot s={r.source} label /><span>{num(r.n)}</span></li>)}</ul>
       </div>
       <div className="stage" role="listitem">
-        <div className="k">2 · Identifiers extracted</div>
+        <div className="k">2 · ID numbers found</div>
         <b>{num(f.identifiers)}</b>
-        <div className="small muted">MMSI, IMO, call signs, official numbers, hull numbers read from free text, names</div>
+        <div className="small muted">radio IDs, international ship numbers, call signs, official numbers, hull numbers read from contract text, names</div>
       </div>
       <div className="stage" role="listitem">
         <div className="k">3 · Source records</div>
         <b>{num(f.records)}</b>
-        <div className="small muted">one node per vessel record in each source</div>
+        <div className="small muted">one per ship record in each database</div>
       </div>
       <div className="stage" role="listitem">
-        <div className="k">4 · Links tested</div>
+        <div className="k">4 · Possible matches tested</div>
         <b>{num(f.links)}</b>
-        <div className="small muted">{num(f.links_asserted)} asserted (≥ 0.5) · {num(f.links_held_back)} kept for audit only</div>
+        <div className="small muted">{num(f.links_asserted)} accepted (score ≥ 0.5) · {num(f.links_held_back)} kept for review only</div>
       </div>
       <div className="stage" role="listitem">
-        <div className="k">5 · Real-world vessels</div>
+        <div className="k">5 · Ships after matching</div>
         <b>{num(f.entities)}</b>
-        <div className="small muted">{num(f.entities_multi_source)} of them joined across two or more sources</div>
+        <div className="small muted">{num(f.entities_multi_source)} of them matched across two or more databases</div>
       </div>
     </div>
   );
@@ -254,19 +241,19 @@ type Pair = { a: SourceKey; b: SourceKey; key: string; methods: string[]; test?:
 /** Each pair of sources the graph joins, the identifier that does it, and the build methods that assert those edges. */
 const PAIRS: Pair[] = [
   { a: "usaspending", b: "wikipedia", key: "hull number", methods: ["regex_hull", "gazetteer", "gazetteer_short", "regex_hull_classlead"], test: /hull/i },
-  { a: "wikipedia", b: "ais", key: "IMO + MMSI", methods: ["wikipedia_imo_mmsi"] },
+  { a: "wikipedia", b: "ais", key: "international number + radio ID", methods: ["wikipedia_imo_mmsi"] },
   { a: "ais", b: "psix", key: "call sign or IMO", methods: ["callsign_gated", "name_plus_imo", "callsign_weak_name"], test: /AIS to Coast Guard/i },
   { a: "psix", b: "mvus", key: "official number", methods: ["official_number", "callsign_gated_mvus"] },
 ];
 const NATIVE_ID: Record<SourceKey, string> = {
-  usaspending: "Contract ID; the ship is only named in free text",
-  wikipedia: "Hull number and name; infobox IMO and MMSI",
-  ais: "MMSI; also broadcasts name, call sign, IMO",
-  psix: "Own vessel ID; call sign; IMO or official no.",
+  usaspending: "Contract number; the ship is named only in the description",
+  wikipedia: "Hull number and name; international number and radio ID",
+  ais: "Radio ID (MMSI); also name, call sign, international number",
+  psix: "Own vessel number; call sign; international or official number",
   mvus: "Official number; call sign",
 };
 /** Methods whose edge runs between a different pair than the row they are listed under. */
-const ROUTE_NOTE: Record<string, string> = { callsign_gated_mvus: "AIS → register directly, for ships PSIX did not return: " };
+const ROUTE_NOTE: Record<string, string> = { callsign_gated_mvus: "Ship positions → register directly, for ships the inspection database did not return: " };
 
 export function JoinMap({ f }: { f: Funnel }) {
   const rawBy = Object.fromEntries(f.raw.map((r) => [r.source, r.n])) as Record<SourceKey, number>;
@@ -274,18 +261,18 @@ export function JoinMap({ f }: { f: Funnel }) {
   const conf = (lo: number, hi: number) => (lo === hi ? lo.toFixed(2) : `${lo.toFixed(2)}–${hi.toFixed(2)}`);
   return (
     <>
-      <div className="joinmap" role="list" aria-label="How the five sources are joined">
+      <div className="joinmap" role="list" aria-label="How the five databases are matched">
         {SOURCE_ORDER.map((s, i) => {
           const p = PAIRS.find((x) => x.a === s);
           return (
             <div key={s} className="jm-step" role="listitem">
               <div className={`jm-node src-${s}`}>
                 <b><SourceDot s={s} label /></b>
-                <span className="small">{num(rawBy[s] ?? 0)} raw records</span>
+                <span className="small">{num(rawBy[s] ?? 0)} records</span>
                 <span className="small muted">{NATIVE_ID[s]}</span>
               </div>
               {p && i < SOURCE_ORDER.length - 1 && (
-                <div className="jm-edge" aria-label={`joined to ${SOURCE_SHORT[p.b]} on ${p.key}`}>
+                <div className="jm-edge" aria-label={`matched to ${SOURCE_SHORT[p.b]} on ${p.key}`}>
                   <span className="jm-key">{p.key}</span>
                   <span className="jm-arrow" aria-hidden="true" />
                 </div>
@@ -297,7 +284,7 @@ export function JoinMap({ f }: { f: Funnel }) {
       <div className="tablewrap" style={{ marginTop: 14 }}>
         <table>
           <thead>
-            <tr><th>Rule</th><th className="num">Links</th><th className="num">Confidence</th><th>Use</th></tr>
+            <tr><th>Matching rule</th><th className="num">Matches</th><th className="num">How sure (0–1)</th><th>Status</th></tr>
           </thead>
           <tbody>
             {PAIRS.map((p) => {
@@ -308,17 +295,17 @@ export function JoinMap({ f }: { f: Funnel }) {
                   <tr className="jm-group">
                     <td colSpan={4}>
                       <SourceDot s={p.a} label /> <span aria-hidden="true">↔</span> <SourceDot s={p.b} label />
-                      <span className="muted"> · key: {p.key}</span>
+                      <span className="muted"> · matched on: {p.key}</span>
                       {t && (
                         <span className="badge good" style={{ marginLeft: 8 }}>
-                          held-out test {t.correct}/{t.n}
-                          {t.ci95 ? ` (95% CI ${Math.round(t.ci95[0] * 100)}–${Math.round(t.ci95[1] * 100)}%)` : ""}
-                          {t.recall !== null && t.recall !== undefined ? `, recall ${Math.round(t.recall * 100)}%` : ""}
+                          hand-checked: {t.correct}/{t.n} correct
+                          {t.ci95 ? ` (likely range ${Math.round(t.ci95[0] * 100)}–${Math.round(t.ci95[1] * 100)}%)` : ""}
+                          {t.recall !== null && t.recall !== undefined ? `, found ${Math.round(t.recall * 100)}% of true matches` : ""}
                         </span>
                       )}
                       {bridge && (
                         <span className="badge" style={{ marginLeft: 8 }}>
-                          call sign, not used by the rule, agrees on {bridge.call_sign_agrees}/{bridge.links}
+                          call sign (not used by the rule) also agrees on {bridge.call_sign_agrees}/{bridge.links}
                         </span>
                       )}
                     </td>
@@ -330,7 +317,7 @@ export function JoinMap({ f }: { f: Funnel }) {
                         <td>{ROUTE_NOTE[m.method] ?? ""}{m.rule}</td>
                         <td className="num">{num(m.n)}</td>
                         <td className="num">{conf(m.min_conf, m.max_conf)}</td>
-                        <td>{audit ? <span className="badge warn">audit only</span> : <span className="badge">merged</span>}</td>
+                        <td>{audit ? <span className="badge warn">review only</span> : <span className="badge">accepted</span>}</td>
                       </tr>
                     );
                   })}

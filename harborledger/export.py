@@ -14,6 +14,12 @@ Files:
 
 Publication rules: only sources whose licence permits redistribution (see CLAUDE.md); owner
 names only for organizations (the USCG register already redacts individuals).
+Responsible use (decided 2026-11-30):
+  * personal names in contract text (e.g. "PM1 / B.PAGE") are replaced before writing (redact());
+  * only closed work is published: open repair periods and contracts ending after
+    ledger.CLOSED_BEFORE are left out, so no future yard schedules for Navy ships appear;
+  * nuclear hulls (CVN, SSN, SSBN, SSGN) get no pages and their contracts are not listed;
+  * Navy ships' tracks and close calls are never published (trace.py does not showcase them).
 """
 import json
 import os
@@ -22,6 +28,7 @@ import shutil
 import time
 
 from . import db
+from .ledger import CLOSED_BEFORE, NUCLEAR_CLASSES
 from .snapshot import ROOT, read_manifest
 
 OUT = os.path.join(ROOT, "site", "public", "data")
@@ -31,10 +38,32 @@ def slug(node_id):
     return re.sub(r"[^A-Za-z0-9_-]+", "-", node_id.replace(":", "-")).strip("-")
 
 
+# A person's initial and surname after a code and slash, as contracting staff sign descriptions:
+# "PM1 / B.PAGE", "PM8 / M. ROWLANDS". Organisation names never take this form.
+PERSON_RE = re.compile(r"\b([A-Z]{2,4}\d{0,2})\s*/\s*[A-Z]\.\s?[A-Z][A-Z'\-]{1,}")
+CLOSED_BY = CLOSED_BEFORE.isoformat()
+
+
+def redact(obj):
+    """Replace personal names in every string of a JSON-ready object."""
+    if isinstance(obj, str):
+        return PERSON_RE.sub(r"\1 / [name removed]", obj)
+    if isinstance(obj, list):
+        return [redact(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: redact(v) for k, v in obj.items()}
+    return obj
+
+
+def _closed(c):
+    """Published only once finished: an end date on or before the closed cut-off."""
+    return bool(c.get("end_date")) and str(c["end_date"])[:10] <= CLOSED_BY
+
+
 def _w(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
-        json.dump(obj, f, separators=(",", ":"), default=str)
+        json.dump(redact(obj), f, separators=(",", ":"), default=str)
 
 
 def _r(x, n=4):
@@ -81,6 +110,8 @@ def export(out=OUT):
 
     # ---------- vessels: Navy hulls ----------
     for v in q("SELECT * FROM vessel WHERE vessel_id LIKE 'hull:%'"):
+        if v["hull_class"] in NUCLEAR_CLASSES:
+            continue
         vid = v["vessel_id"]
         cons = q("""SELECT c.contract_id, c.piid, c.description, c.recipient_name, c.start_date, c.end_date,
                            c.award_amount, c.avail_type, c.fy_text, e.confidence, e.method, e.evidence,
@@ -89,8 +120,9 @@ def export(out=OUT):
                                    AND g.confidence >= 0.5) AS n_hulls
                     FROM edge e JOIN contract c ON 'contract:'||c.contract_id = e.src
                     WHERE e.rel='ABOUT_VESSEL' AND e.dst=? ORDER BY c.start_date""", vid)
+        cons = [c for c in cons if _closed(c)]
         avails = q("SELECT piid, avail_type, firm, first_action, pop_end, closed, base, options, total, "
-                   "g_exopt, n_mods, delay_flag FROM availability WHERE hull=? ORDER BY first_action",
+                   "g_exopt, n_mods, delay_flag FROM availability WHERE hull=? AND closed=1 ORDER BY first_action",
                    v["hull"]) if has("availability") else []
         page = {"id": vid, "slug": slug(vid), "kind": "navy", "name": v["name"], "hull": v["hull"],
                 "hull_class": v["hull_class"], "name_source": v["name_source"],
@@ -108,6 +140,10 @@ def export(out=OUT):
 
     # ---------- yards / firms ----------
     firms = q("SELECT org_id, kind, name, notes FROM organization WHERE org_id LIKE 'firm:%'")
+    ph_n = ",".join("?" * len(NUCLEAR_CLASSES))
+    nuclear_contracts = {r["cid"] for r in q(
+        f"SELECT substr(e.src, 10) AS cid FROM edge e JOIN vessel v ON v.vessel_id = e.dst "
+        f"WHERE e.rel='ABOUT_VESSEL' AND e.confidence >= 0.5 AND v.hull_class IN ({ph_n})", *sorted(NUCLEAR_CLASSES))}
     yidx = []
     for f in firms:
         fid = f["org_id"][5:]
@@ -123,22 +159,24 @@ def export(out=OUT):
                      f"end_date, award_amount, psc, pop_state, avail_type FROM contract "
                      f"WHERE recipient_uei IN ({ph}) ORDER BY award_amount DESC", *uei_list)
         av = q("SELECT piid, hull, avail_type, first_action, closed, g_exopt FROM availability WHERE firm=? "
-               "ORDER BY first_action", fid) if has("availability") else []
+               "AND closed=1 ORDER BY first_action", fid) if has("availability") else []
         closed = sorted(a["g_exopt"] for a in av if a["closed"] and a["g_exopt"] is not None)
         med = closed[len(closed) // 2] if closed else None
         dollars = sum(c["award_amount"] or 0 for c in cons)
         repair = sum(c["award_amount"] or 0 for c in cons if (c["psc"] or "").startswith("J"))
+        n_all = len(cons)   # totals use every award; only finished, non-nuclear contracts are listed
+        cons = [c for c in cons if _closed(c) and c["contract_id"] not in nuclear_contracts]
         page = {"id": f["org_id"], "slug": fid, "name": f["name"], "kind": f["kind"], "notes": f["notes"],
                 "legal_entities": [{"uei": u, "names": [n["name"] for n in q(
                     "SELECT name FROM org_name_variant WHERE org_id=?", "uei:" + u)]} for u in uei_list],
                 "parents": [dict(p, dst=p["dst"][5:]) for p in parents],
                 "children": [c["src"][5:] for c in children],
                 "contracts": [dict(c, award_amount=_r(c["award_amount"], 0)) for c in cons[:300]],
-                "n_contracts": len(cons), "dollars": _r(dollars, 0), "repair_dollars": _r(repair, 0),
+                "n_contracts": n_all, "n_listed": len(cons), "dollars": _r(dollars, 0), "repair_dollars": _r(repair, 0),
                 "availabilities": [dict(a, g_exopt=_r(a["g_exopt"])) for a in av],
                 "median_growth_closed": _r(med)}
         _w(os.path.join(out, "yards", fid + ".json"), page)
-        yidx.append({"slug": fid, "name": f["name"], "kind": f["kind"], "n_contracts": len(cons),
+        yidx.append({"slug": fid, "name": f["name"], "kind": f["kind"], "n_contracts": n_all,
                      "dollars": _r(dollars, 0), "repair_dollars": _r(repair, 0), "n_avail": len(av),
                      "median_growth_closed": _r(med)})
     _w(os.path.join(out, "yards.json"), sorted(yidx, key=lambda y: -(y["dollars"] or 0)))
@@ -147,7 +185,8 @@ def export(out=OUT):
     if has("availability"):
         led = q("SELECT contract_id, piid, hull, hull_class, avail_type, firm, recipient_name, pop_state, "
                 "office, first_action, last_action, start_fy, pop_end, closed, base, options, total, g_total, "
-                "g_exopt, g_exopt_noC, n_mods, n_growth_kw, n_delay_kw, n_penalty_kw, delay_flag FROM availability")
+                "g_exopt, g_exopt_noC, n_mods, n_growth_kw, n_delay_kw, n_penalty_kw, delay_flag FROM availability "
+                "WHERE closed=1")
         for r in led:
             for k in ("base", "options", "total"):
                 r[k] = _r(r[k], 0)

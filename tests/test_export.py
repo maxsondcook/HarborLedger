@@ -48,3 +48,30 @@ def test_vessel_pages_parse():
     folder = os.path.join(DATA, "vessels")
     for f in sorted(os.listdir(folder))[:50]:
         json.load(open(os.path.join(folder, f)))
+
+
+def test_redact_removes_personal_names():
+    from harborledger.export import redact
+    d = {"description": "USNS X SRA PM1 / B.PAGE KTR", "list": ["PM8 / M. ROWLANDS", "BAE SYSTEMS / SAN DIEGO"]}
+    out = redact(d)
+    assert "PAGE" not in out["description"] and "PM1 / [name removed]" in out["description"]
+    assert "ROWLANDS" not in out["list"][0]
+    assert out["list"][1] == "BAE SYSTEMS / SAN DIEGO"     # organisations are untouched
+
+
+def test_only_finished_contracts_are_published():
+    from harborledger.export import CLOSED_BY, _closed
+    assert _closed({"end_date": "2020-01-01"})
+    assert not _closed({"end_date": "2099-01-01"})
+    assert not _closed({"end_date": None})
+    assert _closed({"end_date": CLOSED_BY})
+
+
+@needs_data
+def test_published_site_data_has_no_personal_names():
+    for d, _, files in os.walk(DATA):
+        for f in files:
+            if f.endswith(".json"):
+                text = open(os.path.join(d, f), encoding="utf-8").read()
+                m = export.PERSON_RE.search(text)
+                assert m is None, (f, m.group(0) if m else None)

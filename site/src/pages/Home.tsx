@@ -20,43 +20,46 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <h1>Five public sources describe the same ships, and no two share a key. HarborLedger joins them into one graph.</h1>
+        <h1>Five public databases describe the same ships, but none of them shares an ID number. HarborLedger matches their records into one record per ship.</h1>
         <p className="lede">
-          Navy contracts name a hull in free text. Ship tracking (AIS) broadcasts an MMSI. Coast Guard inspections use their
-          own vessel ID, and the federal register uses an official number. This page shows how those records are joined,
-          what the joined data makes possible, and the one application I chose to build on it: a ledger of Navy
-          repair cost growth.
+          Navy contracts mention a ship only in their written description. Ship-position reports (AIS) carry a radio ID.
+          Coast Guard inspections use their own vessel number, and the federal vessel register uses an official number.
+          This page shows how those records are matched, and the two things built on the result: a ledger of how Navy
+          repair work grows after it is awarded, to support maintenance planning, and an open dataset of close passes
+          between ships.
         </p>
         {f && (
           <div className="kpis">
             <div><b>{num(f.raw.reduce((a, r) => a + r.n, 0))}</b><span>raw records</span></div>
-            <div><b>{num(f.links)}</b><span>links tested, each with provenance</span></div>
-            <div><b>{num(f.entities)}</b><span>real-world vessels resolved</span></div>
-            {px && <div><b>{px.correct}/{px.n}</b><span>held-out AIS ↔ Coast Guard matches correct</span></div>}
+            <div><b>{num(f.links)}</b><span>possible matches tested, each with its source</span></div>
+            <div><b>{num(f.entities)}</b><span>ships after matching</span></div>
+            {px && <div><b>{px.correct}/{px.n}</b><span>hand-checked matches correct</span></div>}
           </div>
         )}
         <p className="small">
-          <button className="linkbtn" onClick={() => jump("unite")}>1 · Uniting the data</button> ·{" "}
-          <button className="linkbtn" onClick={() => jump("options")}>2 · What it makes possible</button> ·{" "}
+          <button className="linkbtn" onClick={() => jump("unite")}>1 · Matching the records</button> ·{" "}
+          <button className="linkbtn" onClick={() => jump("options")}>2 · What it is used for</button> ·{" "}
           <button className="linkbtn" onClick={() => jump("built")}>3 · What I built</button>
         </p>
       </section>
 
       {/* ---------------- 1. Uniting the data ---------------- */}
-      <div className="step-k" id="unite">Step 1 · Uniting the data</div>
-      <h2>Which identifier joins each pair of sources</h2>
+      <div className="step-k" id="unite">Step 1 · Matching the records</div>
+      <h2>Which ID number links each pair of databases</h2>
       <p className="muted small" style={{ maxWidth: 820 }}>
-        Each source has its own identifier. The graph is joined one pair of sources at a time, on an identifier both of them
-        record: hull number, IMO, MMSI, call sign or official number. No join uses a name alone. Every rule below writes
-        edges with a confidence and its evidence. Rules below 0.5 are kept for audit but are not merged.
+        Each database has its own ID. Records are matched one pair of databases at a time, using an ID number both of them
+        store: hull number, international ship number (IMO), radio ID (MMSI), call sign or official number. A ship's name is
+        never enough on its own. Every match records how sure it is (a score from 0 to 1) and the evidence behind it. Matches
+        scoring below 0.5 are kept for review but never combine two records.
       </p>
       <Async state={tr}>{(d) => <JoinMap f={d.funnel} />}</Async>
 
-      <h2>Follow one ship through the joins</h2>
+      <h2>Follow one ship through the matches</h2>
       <p className="muted small" style={{ maxWidth: 820 }}>
-        No single vessel is in all five sources. Navy ships join four (contracts, Wikipedia, AIS, Coast Guard inspections) and
-        commercial ships three (AIS and both Coast Guard systems). Each card is one source's own record, under that source's own
-        name and identifiers. Between the cards is the rule that joined them and the evidence it used.
+        These are commercial ships, which appear in three databases (ship-position reports and both Coast Guard systems). Each
+        card is one database's own record, with its own name and ID numbers. Between the cards is the rule that matched them
+        and the evidence it used. Navy ships are not shown here: their movements are left out on purpose (see Responsible use
+        on the <Link to="/data">Data engineering</Link> page).
       </p>
       <SourceLegend />
       <Async state={tr}>
@@ -69,19 +72,19 @@ export default function Home() {
               {t.name ?? t.hull}{t.hull && t.name ? ` (${t.hull})` : ""}: {t.records.length} records from {t.sources.length} sources
             </h3>
             <TraceChain t={t} />
-            <h3 style={{ margin: "18px 0 0" }}>…resolved into one vessel</h3>
+            <h3 style={{ margin: "18px 0 0" }}>…matched into one ship</h3>
             <EntityOutcome t={t} />
           </>
         )}
       </Async>
 
-      <h2>From raw records to vessels</h2>
+      <h2>From raw records to ships</h2>
       <Async state={tr}>
         {(d) => (
           <>
             <FunnelView f={d.funnel} />
             <p className="small">
-              <Link to="/data">Sources, terms, held-out tests, misses and provenance on the Data engineering page →</Link>
+              <Link to="/data">Where each database comes from, how the matching was checked, and what it misses →</Link>
             </p>
           </>
         )}
@@ -93,10 +96,10 @@ export default function Home() {
       {/* ---------------- 3. What I built ---------------- */}
       <Built />
 
-      <h2>Explore the graph</h2>
+      <h2>Explore the data</h2>
       <div className="cards-2">
-        <div className="card"><b><Link to="/vessels">Vessels</Link></b><p className="muted small">Every resolved vessel, with its identifiers, links, confidence and evidence.</p></div>
-        <div className="card"><b><Link to="/yards">Shipyards and contractors</Link></b><p className="muted small">Who wins Navy repair work, under which legal entities, and who owns whom over time.</p></div>
+        <div className="card"><b><Link to="/vessels">Ships</Link></b><p className="muted small">Every matched ship, with its ID numbers, its matches, how sure each one is, and the evidence.</p></div>
+        <div className="card"><b><Link to="/yards">Shipyards and contractors</Link></b><p className="muted small">Who does Navy repair work, under which company names, and who owned each yard when.</p></div>
       </div>
       <h2>Write-ups</h2>
       <ul className="findings small">
@@ -150,21 +153,22 @@ function Options() {
   const pc = (x: number) => `${Math.round(x * 100)}%`;
   return (
     <>
-      <div className="step-k" id="options">Step 2 · What the unified data is used for</div>
-      <h2>Two products built on the pipeline</h2>
+      <div className="step-k" id="options">Step 2 · What the matched data is used for</div>
+      <h2>Two things built on the matched records</h2>
       <p className="muted small" style={{ maxWidth: 820 }}>
-        Both are descriptive: they measure what happened, they don't forecast it. The chips show which sources each one uses.
+        Both describe what happened; neither makes predictions. The labels show which databases each one uses.
       </p>
       <div className="answers">
         <Use chosen via={["usaspending", "wikipedia"]} to="/ledger"
-          title={med !== null ? `How much do Navy repair jobs grow past their award? (median ${pct(med).replace("+", "")})` : "How much do Navy repair jobs grow past their award?"}>
-          Needs the ship named in each contract's free text resolved to a hull, and every later modification tied back to its job.
+          title={med !== null ? `How much does Navy repair work typically grow after award? (median ${pct(med).replace("+", "")})` : "How much does Navy repair work typically grow after award?"}>
+          Needs the ship named in each contract's description matched to its hull number, and every later contract change tied back to its repair period.
         </Use>
         <Use via={["ais", "vessel types"]} to="/encounters"
-          title={enc ? `Close-quarters encounters from 513.9M AIS reports (${pc(enc.alert_precision_traffic)} of straight-line alerts come true)` : "Close-quarters encounters from 513.9M AIS reports"}>
-          Two years of California AIS processed into every pair of vessels that came close, with the features known at the first alert.
-          {spb !== undefined && spb !== null && <> In San Pedro Bay, {pc(spb)} of large-ship close calls involve service boats.</>}{" "}
-          Published as an open dataset with checksums and a DOI.
+          title={enc ? `Close passes between ships, from 513.9 million position reports (${pc(enc.alert_precision_traffic)} of simple warnings came true)` : "Close passes between ships, from 513.9 million position reports"}>
+          Two years of California ship-position reports turned into every case where two commercial ships were heading for a close
+          pass, with what was known at that moment and whether they actually came close. Military vessels are left out.
+          {spb !== undefined && spb !== null && <> In San Pedro Bay, {pc(spb)} of large-ship close passes involve service boats doing their job.</>}{" "}
+          Published as an open dataset with a permanent citation link (DOI).
         </Use>
       </div>
     </>
@@ -181,12 +185,12 @@ type LedgerSummary = {
 
 const LEDGER_STEPS: [string, string][] = [
   ["contracts", "Navy repair and construction contracts, FY2015–2026"],
-  ["single_vessel", "Tied to exactly one ship by the hull join"],
-  ["repair_type", "Repair availabilities (not new construction)"],
+  ["single_vessel", "Matched to exactly one ship"],
+  ["repair_type", "Repair periods (not new construction)"],
   ["non_nuclear", "Non-nuclear"],
   ["not_planning", "Not planning-only contracts"],
-  ["base_ge_5m", "Base award of at least $5M"],
-  ["closed", "Closed, so final growth is known"],
+  ["base_ge_5m", "Original award of at least $5M"],
+  ["closed", "Finished, so final growth is known"],
 ];
 
 function Built() {
@@ -199,9 +203,9 @@ function Built() {
       <div className="step-k" id="built">Step 3 · What I built</div>
       <h2>The Navy repair cost ledger</h2>
       <div className="why">
-        <div className="card"><b>It needs the hardest join</b><span className="small muted">Contracts never carry a hull field. Every number here depends on reading the ship out of free text, which was tested on a held-out sample.</span></div>
-        <div className="card"><b>It is about public money</b><span className="small muted">Ship repair that runs over its award delays ships returning to the fleet. The ledger measures that growth job by job.</span></div>
-        <div className="card"><b>Every number is traceable</b><span className="small muted">Each job links to its hull, its yard's dated ownership and every modification, so any figure can be followed back to the source records.</span></div>
+        <div className="card"><b>It needs the hardest match</b><span className="small muted">Contracts have no hull-number field. Every number here depends on reading the ship out of the written description, which was checked by hand on records not used to write the rules.</span></div>
+        <div className="card"><b>It supports maintenance planning</b><span className="small muted">Repair work often grows after award as inspections find more to fix. Knowing how much it typically grows, by type of repair, helps set realistic budgets and schedules.</span></div>
+        <div className="card"><b>Every number is traceable</b><span className="small muted">Each repair period links to its hull, its yard and every later contract change, so any figure can be followed back to the original records.</span></div>
       </div>
 
       <Async state={ls}>
@@ -210,7 +214,7 @@ function Built() {
           const c = m.closed;
           return (
             <>
-              <h3 style={{ margin: "16px 0 4px" }}>From contracts to a clean ledger</h3>
+              <h3 style={{ margin: "16px 0 4px" }}>From contracts to finished repair periods</h3>
               <div className="lf" role="list">
                 {LEDGER_STEPS.filter(([k]) => m.ledger_funnel[k] !== undefined).map(([k, label]) => (
                   <div key={k} className="lf-row" role="listitem">
@@ -223,15 +227,15 @@ function Built() {
 
               <h3 style={{ margin: "18px 0 8px" }}>What it shows</h3>
               <div className="grid">
-                <Stat k="Median cost growth" v={pct(c.median_growth).replace("+", "")}
-                  sub={`95% CI ${pct(c.median_growth_ci95[0], 1).replace("+", "")} to ${pct(c.median_growth_ci95[1], 1).replace("+", "")} · ${num(c.n_closed)} closed jobs`} />
-                <Stat k="Jobs that grew at all" v={`${Math.round(c.share_grew * 100)}%`} sub="beyond base award and priced options" />
-                {over25 !== null && <Stat k="Jobs growing more than 25%" v={`${Math.round(over25 * 100)}%`} sub="of closed availabilities" />}
-                <Stat k="Still open" v={num(m.censoring.open_availabilities.n)} sub="excluded: their growth so far is a lower bound" />
+                <Stat k="Typical growth after award" v={pct(c.median_growth).replace("+", "")}
+                  sub={`likely range ${pct(c.median_growth_ci95[0], 1).replace("+", "")} to ${pct(c.median_growth_ci95[1], 1).replace("+", "")} · ${num(c.n_closed)} finished repair periods`} />
+                <Stat k="Repair periods that grew at all" v={`${Math.round(c.share_grew * 100)}%`} sub="beyond the original award and pre-priced options" />
+                {over25 !== null && <Stat k="Grew more than 25%" v={`${Math.round(over25 * 100)}%`} sub="of finished repair periods" />}
+                <Stat k="Not yet finished" v={num(m.censoring.open_availabilities.n)} sub="left out until they finish" />
               </div>
               <p className="note small">
-                <b>Limits:</b> growth is measured in obligations (money committed), not costs. Recent closed jobs lean short,
-                because long FY2024–26 jobs are still open. Yard differences mix performance with the ships and work each yard gets.
+                <b>Limits:</b> growth is measured in money committed on the contract, not final cost. Recent finished repair
+                periods lean short, because long ones that started in 2024–26 are still under way.
               </p>
               <Link className="cta" to="/ledger">Open the repair cost ledger →</Link>
             </>

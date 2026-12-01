@@ -35,9 +35,8 @@ entities, and some of the stated parents are wrong (Austal USA's "parent" is lis
 Computershare). Before you can answer even a simple question, you have to resolve identity across
 every source, in a way someone else can audit. Questions like:
 
-- How much do repair jobs grow?
+- How much does repair work typically grow after award, by type of repair (for maintenance planning)?
 - How often do ships come close, and with whom?
-- Where did the ship that got that repair contract actually sail?
 
 ## What I built
 
@@ -65,7 +64,8 @@ every source, in a way someone else can audit. Questions like:
    - **Navy hull → AIS:** contracts and AIS share no ID, so each hull's Wikipedia infobox IMO and
      MMSI must equal the AIS record's.
      - 7 links, 0 conflicts. The call sign, which the rule doesn't use, agrees on all 7.
-     - The other 147 hulls are reported as a miss: their IDs aren't in commercial AIS.
+     - Limited by design: the other 147 hulls' IDs are not in public AIS (as expected for warships),
+       and the rule never guesses from names. Navy ships' movements are never published.
    - **Legal entities → curated firms:** dated ownership, covering 98.7% of award dollars.
 4. **Two descriptive products on top of the graph:**
    - **Navy repair cost-growth ledger** (436 availabilities, 397 closed). Every job is tied to its
@@ -73,23 +73,21 @@ every source, in a way someone else can audit. Questions like:
    - **Close-quarters encounter dataset (CPA/TCPA)** from 513.9M AIS reports, about 2 seconds per AIS
      day. Separates predicted alerts from real close passes and is published with checksums and a DOI.
 5. **A public site built around the data engineering:**
-   - **Home ("One ship, many records"):** a scrolling picker of 25 vessels. Each shows its source
-     records with the join rule, confidence and evidence, then the resolved vessel: its 2025 track,
-     its contracts and its close calls.
+   - **Home ("One ship, many records"):** a scrolling picker of 19 commercial vessels. Each shows its
+     source records with the join rule, confidence and evidence, then the resolved vessel: its 2025
+     track and close passes. Navy ships are deliberately not showcased.
    - **A funnel** from raw records to vessels.
    - **Findings** labelled with the joins they needed.
-   - **A Data engineering page** covering sources and terms, join rules, held-out tests, misses and
-     provenance.
+   - **A Data engineering page** covering responsible use, sources and terms, join rules, held-out
+     tests, misses and provenance.
 
 ## Results
 
 - **Identity at scale.** 514.8M raw records resolve into 5,242 vessels. Every merge goes through a
   tested rule on a stable ID, and the precision is published (180/180, 26/26, 7/7 call-sign agreement).
-- **Repair contracts meet ship tracks.** Linking Navy hulls to AIS puts a supply ship's repairs next
-  to where it sailed. For example, USNS Henry J. Kaiser had 12 contracts worth $183M and 189
-  close-quarters alerts in 2025.
-- **Repair cost growth.** Navy surface-ship repair jobs grow a median **8.3%** (95% CI 6.9–9.9%)
-  beyond their base award and pre-priced options; 71% grow at all, and one in ten grows **47%** or more.
+- **Repair cost growth, for maintenance planning.** Finished non-nuclear Navy repair periods grow a
+  median **8.3%** (95% CI 6.9–9.9%) beyond their original award and pre-priced options; 71% grow at all,
+  and one in ten grows **47%** or more. Growth differs by type of repair, which is what a planner needs.
 - **Encounters.** Straight-line alerts come true **57%** of the time (80% when raised under 2 minutes
   ahead, 44% at 5–10 minutes). The alerts, features and outcomes are released as an open dataset.
 - **Service boats.** **59% of apparent large-ship close calls in San Pedro Bay in 2024 (54% in 2025) involve service
@@ -100,20 +98,14 @@ every source, in a way someone else can audit. Questions like:
 - **Hull extraction, development sample: 92.3%, below the 95% target.** Both errors were "DDG 51"
   used as a programme name rather than a ship. I fixed that, then scored the fix on a *new* sample
   drawn afterwards.
-- **Forecasting didn't beat simple baselines.** An early-warning model for repair cost growth was not
-  significantly better than carrying forward the growth already on the books, and a schedule-slip label
-  turned out to encode how each office words its paperwork. I removed the forecasting work and kept
-  the project descriptive (it remains in the git history).
+- **Forecasting models didn't beat simple baselines**, so I removed them and kept the project descriptive.
 - **Encounter validation.** Interpolating across gaps in thinned AIS can manufacture near-zero
   distances. Scenarios are ranked by the more conservative of two estimates, and about one alert in
   ten has an uncertain label. This is stated on the site.
 - **The first encounter rules counted dredges with their tenders, and crew launches, as close
   calls.** Reviewing the closest cases led to three new rules.
 - **Recall is reported next to precision.** Only 50% of U.S. AIS vessels match a Coast Guard record,
-  because many small boats broadcast no call sign or IMO and the rules won't fall back to names. Only
-  7 of 254 Navy hulls could be linked to AIS.
-- **Data-source terms.** OEHHA's terms page sits behind a CAPTCHA, so it is recorded as an open
-  question rather than assumed away.
+  because many small boats broadcast no call sign or IMO and the rules won't fall back to names.
 
 ## Skills demonstrated
 
@@ -122,20 +114,21 @@ every source, in a way someone else can audit. Questions like:
   on held-out samples.
 - **Data engineering:** a data-source register enforced by tests, snapshot manifests with hashes and
   licences, resumable throttled downloads, caching, a one-command rebuild, integrity checks that fail
-  the build, and 60 unit tests.
+  the build, and 62 unit tests.
 - **Text extraction from messy government records**, evaluated on held-out samples.
 - **Geospatial and time-series processing at scale:** 514M AIS reports, resampling, a spatial grid for
   pair search and closest-point-of-approach maths.
 - **Measurement discipline:** held-out samples drawn after rules were fixed, censoring, bootstrap
   confidence intervals and pre-registered success tests.
+- **Responsible publishing:** no Navy ship movements, no current or future yard schedules, no
+  nuclear-powered ships, personal names removed from contract text (tested), owners named only when
+  they are organisations.
 - **Front end:** React and TypeScript. An interactive record-by-record trace with a track map,
   accessible SVG charts on a colour-blind-checked palette in light and dark mode, a responsive layout
   and static deployment.
 
 ## What I would do next
 
-- Extend the Navy-to-AIS bridge to military-type AIS broadcasts, which would link more of the 147
-  unmatched hulls.
 - Get feedback from autonomy and port practitioners on the encounter dataset, and add higher-rate
   AIS to remove its interpolation label noise.
 - Make the match evaluation independent: a second labeller, and identity checked on fields the rules

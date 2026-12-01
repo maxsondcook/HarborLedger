@@ -44,6 +44,13 @@ Coast Guard records, port activity), with a public static website planned on top
   Activity and Weather & fishing pages (`/activity` and `/ocean` redirect home). `activity.py` stays
   only because `build` reads its AIS hours for `ACTIVE_IN` edges. Removed code is at tag
   `encounters-v1` and in history. Home: (1) uniting the data, (2) the two products, (3) the ledger.
+- **Responsible use (decided 2026-11-30, after SMART reviewer feedback):** never publish Navy ship
+  movements or close passes (`trace.py` showcases commercial vessels only); publish only finished work
+  (`export._closed`: no open repair periods, no contracts ending after `ledger.CLOSED_BEFORE`); no pages
+  or contract lists for nuclear hulls (`ledger.NUCLEAR_CLASSES`); personal names in contract text are
+  removed at export (`export.redact`, tested over every published file). The ledger is framed as
+  maintenance planning, and site text is plain English (technical terms defined on `/data` only). The
+  disadvantaged-community code and its source were removed.
 - **Navy hull <-> AIS bridge** (`bridge.py`): linked only when the hull's Wikipedia infobox IMO and/or
   MMSI equal the AIS record's (0.98 both, 0.95 one, conflicts never linked); names never used.
 - **Hosting target:** static site (GitHub Pages) built from exported JSON; no server.

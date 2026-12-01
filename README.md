@@ -54,18 +54,17 @@ number, is in **[docs/RESULTS.md](docs/RESULTS.md)**.
 |---|---|---|
 | AIS → Coast Guard matching: precision on 180 records labelled by hand | 100% | 97.9 – 100% |
 | AIS → Coast Guard matching: share of 4,922 vessels auto-merged | 83.6% | 82.6 – 84.7% |
-| Navy repair cost ledger: median growth beyond base award + priced options (397 closed jobs) | 8.3% | 6.9 – 9.9% |
+| Navy repair cost ledger: median growth beyond original award + priced options (397 finished repair periods) | 8.3% | 6.9 – 9.9% |
 | Encounter dataset: straight-line alerts that came true (2025, 865,576 traffic alerts) | 57.1% | 56.3 – 58.1% (resampled by day) |
 
 What doesn't hold up yet is reported too:
 - The 180/180 Coast Guard precision was checked on the same fields the rule uses, so it tests the implementation more than true identity.
 - The hull-extraction sample (n = 30) is too small to confirm its 95% precision target.
-- Only 7 of 254 Navy hulls link to AIS: most warships' IDs are not in the public AIS feed.
+- Only 7 of 254 Navy hulls link to AIS, all civilian-crewed supply ships. This is by design: warships are not in public AIS and the rule never guesses from names.
 - Limitations are listed in the [build log](docs/BUILD_LOG.md#known-gaps).
 
-The project is descriptive. Earlier forecasting work (a repair-cost early-warning model, a collision-risk
-model, weather and fishing models) was removed on 2026-11-28 to keep the focus on the pipeline; it remains
-in the git history.
+The project is descriptive only; earlier forecasting models were removed. Navy ship movements, current
+or future yard schedules, nuclear-powered ships and personal names are not published.
 
 ## Quickstart
 
@@ -73,7 +72,7 @@ Requires Python 3.13 and Node 22.
 
 ```bash
 python3 -m pip install -r requirements-dev.txt
-python3 -I -m pytest tests -q          # 60 tests; needs no raw data
+python3 -I -m pytest tests -q          # 62 tests; needs no raw data
 npm --prefix site ci && npm --prefix site run dev   # site at http://localhost:5173/HarborLedger/
 ```
 

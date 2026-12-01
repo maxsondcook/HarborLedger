@@ -9,7 +9,7 @@ export default function VesselPage() {
   useTitle(page.data ? (page.data.kind === "navy" ? `${page.data.name ?? "Hull"} (${page.data.hull})` : page.data.name || "Vessel") : "Vessel");
   return (
     <>
-      <p className="small"><Link to="/vessels">← Vessels</Link></p>
+      <p className="small"><Link to="/vessels">← Ships</Link></p>
       <Async state={page}>{(v) => (v.kind === "ais" ? <Ais v={v} /> : <Navy v={v} />)}</Async>
     </>
   );
@@ -100,13 +100,13 @@ function Navy({ v }: { v: NavyVessel }) {
   return (
     <>
       <h1>{v.name ? `${prefix(v.hull_class)} ${v.name}` : "Unnamed hull"} <span className="mono muted">({v.hull})</span></h1>
-      <p className="lede">Navy hull identified from contract descriptions. Name source: {v.name_source ?? "none"}.</p>
+      <p className="lede">Navy hull identified from contract descriptions. Name source: {v.name_source ?? "none"}. Only finished contracts are listed; this ship's movements are not published.</p>
       {v.availabilities.length > 0 && (
         <>
-          <h2>Repair availabilities in the cost-growth ledger</h2>
+          <h2>Finished repair periods in the repair cost ledger</h2>
           <div className="tablewrap">
             <table>
-              <thead><tr><th>Contract</th><th>Type</th><th>Yard</th><th>Start</th><th className="num">Base + options</th><th className="num">Total</th><th className="num">Growth beyond options</th><th>Status</th></tr></thead>
+              <thead><tr><th>Contract</th><th>Type</th><th>Yard</th><th>Start</th><th className="num">Original + options</th><th className="num">Final total</th><th className="num">Growth beyond options</th></tr></thead>
               <tbody>
                 {v.availabilities.map((a) => (
                   <tr key={a.piid}>
@@ -117,7 +117,6 @@ function Navy({ v }: { v: NavyVessel }) {
                     <td className="num">{money(a.base + a.options)}</td>
                     <td className="num">{money(a.total)}</td>
                     <td className="num">{pct(a.g_exopt)}</td>
-                    <td>{a.closed ? "closed" : <span className="badge warn">open (lower bound)</span>}</td>
                   </tr>
                 ))}
               </tbody>
@@ -125,10 +124,10 @@ function Navy({ v }: { v: NavyVessel }) {
           </div>
         </>
       )}
-      <h2>Contracts naming this hull ({asserted.length})</h2>
+      <h2>Finished contracts naming this hull ({asserted.length})</h2>
       <div className="tablewrap">
         <table>
-          <thead><tr><th>Contract</th><th>Description</th><th>Contractor</th><th>Start</th><th className="num">Award value</th><th>Link</th></tr></thead>
+          <thead><tr><th>Contract</th><th>Description</th><th>Contractor</th><th>Start</th><th className="num">Award value</th><th>Match</th></tr></thead>
           <tbody>
             {v.contracts.map((c) => (
               <tr key={c.contract_id} style={c.confidence < 0.5 ? { opacity: 0.55 } : undefined}>
@@ -143,7 +142,7 @@ function Navy({ v }: { v: NavyVessel }) {
           </tbody>
         </table>
       </div>
-      <p className="muted small">Faded rows are below the 0.5 threshold (for example, “DDG 51” used as the class name) and are not counted.</p>
+      <p className="muted small">Faded rows scored below 0.5 (for example, “DDG 51” used as the name of the ship class) and are not counted.</p>
     </>
   );
 }

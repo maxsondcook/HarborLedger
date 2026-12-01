@@ -24,9 +24,9 @@ function App() {
             <NavLink to="/data" className={link}>Data engineering</NavLink>
             <NavLink to="/ledger" className={link}>Repair cost ledger</NavLink>
             <span className="muted small" aria-hidden="true">|</span>
-            <NavLink to="/vessels" className={link}>Vessels</NavLink>
+            <NavLink to="/vessels" className={link}>Ships</NavLink>
             <NavLink to="/yards" className={link}>Shipyards</NavLink>
-            <NavLink to="/encounters" className={link}>Encounters</NavLink>
+            <NavLink to="/encounters" className={link}>Close passes</NavLink>
           </nav>
         </div>
       </header>
@@ -48,8 +48,8 @@ function App() {
         </Routes>
         <footer className="foot">
           Built from public data: USAspending, NOAA/BOEM MarineCadastre AIS, USCG PSIX and Merchant Vessels of
-          the U.S., Wikipedia ship lists and articles (CC BY-SA), and the Natural Earth coastline (public domain). Every link shows its confidence
-          and method. Not affiliated with any agency.
+          the U.S., Wikipedia ship lists and articles (CC BY-SA), and the Natural Earth coastline (public domain). Every match shows how sure it is
+          and the rule that made it. Navy ship movements, current schedules and personal names are not published. Not affiliated with any agency.
         </footer>
       </main>
     </>

@@ -16,11 +16,11 @@ export default function Vessels() {
 
   return (
     <>
-      <h1>Vessels</h1>
+      <h1>Ships</h1>
       <p className="lede">
         {kind === "ais"
-          ? "Commercial vessels seen in California AIS data, with their best link to a Coast Guard record. Links below 0.5 confidence are shown as unlinked."
-          : "Navy hulls named in repair and construction contract descriptions. Contract value for awards naming several hulls is split equally between them."}
+          ? "Commercial ships seen in California ship-position reports (AIS), with their best match to a Coast Guard record. Matches scoring below 0.5 are shown as unmatched."
+          : "Non-nuclear Navy hulls named in repair and construction contract descriptions, with finished contracts only. Contract value for awards naming several hulls is split equally between them."}
       </p>
       <div className="controls">
         <select value={kind} onChange={(e) => { setKind(e.target.value as Kind); setGroup(""); }} aria-label="Vessel type">

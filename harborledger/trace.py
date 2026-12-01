@@ -242,7 +242,7 @@ def export(con, out, write):
     groups = components(con)
     psix_raw = _psix_raw()
     node_group = {n: r for r, ns in groups.items() for n in ns}
-    # candidate entities: Navy hulls bridged to AIS, plus richly linked commercial vessels
+    # candidate entities: richly linked commercial vessels (bridged Navy groups are excluded below)
     bridged = {node_group[s] for (s,) in con.execute(
         "SELECT src FROM edge WHERE rel='SAME_AS' AND src LIKE 'hull:%' AND confidence >= ?", (ASSERT,))}
     year = 2025
@@ -262,11 +262,8 @@ def export(con, out, write):
         e = sum(int(enc_by.get(m, 0)) for m in mm)
         return len(kinds), h, e, mm
 
+    # Navy ships are never showcased: their tracks and close calls are not published (responsible use).
     picks = []
-    for r in bridged:
-        k, h, e, mm = score(r)
-        if h:
-            picks.append((r, "navy", k, h, e))
     by_group = {}
     for r, ns in groups.items():
         if r in bridged or not any(n.startswith("uscg:") for n in ns) or not any(n.startswith("psix:") for n in ns):
