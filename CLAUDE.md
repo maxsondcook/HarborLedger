@@ -58,7 +58,11 @@ Coast Guard records, port activity), with a public static website planned on top
   records by number collision; `build.official_number_join_allowed` limits that join to U.S. flag.
   Hull fixes (2026-12-01, found by blind sample 2029, re-tested on new sample 2031): "DD" is not a hull
   class (dry docks), and a name next to a hull designator labels it rather than being looked up; a
-  same-class disagreement is a conflict kept below the threshold. Sample 2029 is now a development sample.
+  same-class disagreement is a conflict kept below the threshold. Then fix rounds 2-7, each re-tested on a
+  new blind sample (2033-2041): MSMO/PSA/LCU class references, document codes and legacy "!" records
+  ignored, ranges/lists, craft classes, name stops, fuzzy/bare/alias names (curated
+  hull_gazetteer_extra.csv). AI-label corrections go in eval/hullcheck_<seed>_adjudication.csv with reasons.
+  The pool of unchecked contracts with a predicted hull is now nearly exhausted (33 left).
 - **Navy hull <-> AIS bridge** (`bridge.py`): linked only when the hull's Wikipedia infobox IMO and/or
   MMSI equal the AIS record's (0.98 both, 0.95 one, conflicts never linked); names never used.
 - **Hosting target:** static site (GitHub Pages) built from exported JSON; no server.

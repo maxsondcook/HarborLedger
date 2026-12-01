@@ -199,11 +199,22 @@ def export(out=OUT):
                      ("results.json", "identity_tests.json"),
                      ("field_check_results.json", "field_check.json"),
                      ("match_review_results.json", "match_review.json"),
-                     ("hull_sample_2029_results.json", "hull_check.json"),
-                     ("hull_sample_2031_results.json", "hull_retest.json")):
+                     ("hull_sample_2029_results.json", "hull_check.json")):
         p = os.path.join(ROOT, "eval", src)
         if os.path.exists(p):
             shutil.copy(p, os.path.join(out, dst))
+
+    # ---------- hull-extraction diagnostic rounds (blind samples, AI-labelled) ----------
+    import glob as _gl
+    rounds = []
+    for i, pth in enumerate(sorted(_gl.glob(os.path.join(ROOT, "eval", "hull_sample_*_results.json")))):
+        h = json.load(open(pth))
+        rounds.append({"sample": os.path.basename(pth).split("_")[2], "rules_after_round": i,
+                       "precision": h["precision_all_predictions"], "recall": h["recall_random_half"],
+                       "adjudicated": len(h.get("adjudicated_items", []))})
+    hr = [r for r in json.load(open(os.path.join(ROOT, "eval", "headline_results.json")))
+          if "pooled" in r["metric"]] if os.path.exists(os.path.join(ROOT, "eval", "headline_results.json")) else []
+    _w(os.path.join(out, "hull_rounds.json"), {"rounds": rounds, "pooled": hr})
 
     # ---------- per-year AIS products (encounters) ----------
     import glob as _glob

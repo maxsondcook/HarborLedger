@@ -20,13 +20,17 @@ type MatchReview = { matches: number; decoys: number; matches_judged: number; ma
   decoys_caught: number; decoys_judged: number; decoy_catch_rate: number };
 type HullCheck = { precision_all_predictions: { precision: number; precision_ci95: [number, number]; tp: number; fp: number };
   recall_random_half: { recall: number; recall_ci95: [number, number]; tp: number; fn: number } };
+type HullRounds = { rounds: { sample: string; rules_after_round: number; adjudicated: number;
+  precision: { precision: number; precision_ci95: [number, number]; tp: number; fp: number };
+  recall: { recall: number; tp: number; fn: number } }[];
+  pooled: { metric: string; value: number; ci95: [number, number]; n: number }[] };
 type EncVal = { n_sampled: number; n_comparable: number; median_abs_diff_m: number; p90_abs_diff_m: number; median_signed_diff_m: number; label_agreement: number; label_disagreements?: number; disagreements_within_100m_of_threshold?: number };
 type Enc = { definition: Record<string, string | number>; alert_precision_traffic: number; alert_precision_by_tcpa_min: Record<string, number> };
 
 const Section = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
   <section id={id}><h2>{title}</h2>{children}</section>
 );
-const ci = (c?: [number, number]) => (c ? `${Math.round(c[0] * 100)}–${Math.round(c[1] * 100)}%` : "—");
+const ci = (c?: [number, number]) => (c ? `${(c[0] * 100).toFixed(1)}–${(c[1] * 100).toFixed(1)}%` : "—");
 const passBadge = (ok?: boolean) => ok === undefined ? null : <span className={`badge ${ok ? "good" : "bad"}`}>{ok ? "pass" : "miss"}</span>;
 
 export default function DataEngineering() {
@@ -44,7 +48,7 @@ export default function DataEngineering() {
   const fc = useData<FieldCheck>("field_check.json").data;
   const mr = useData<MatchReview>("match_review.json").data;
   const hc = useData<HullCheck>("hull_check.json").data;
-  const hr = useData<HullCheck>("hull_retest.json").data;
+  const rounds = useData<HullRounds>("hull_rounds.json").data;
 
   return (
     <>
@@ -212,19 +216,41 @@ export default function DataEngineering() {
             </li>
           )}
           <li>
-            <b>The fixes.</b> "DD" is no longer read as a hull class, and a ship name written right next to a hull number now labels that
-            hull instead of being looked up again. If the name and number disagree within the same class (a self-contradicting
-            description), neither is linked. Across the whole graph this removed 13 wrong links and dropped 4 correct ones in
-            self-contradicting descriptions (3 of them nuclear ships, which are not published).
+            <b>Then a fix-and-re-test cycle.</b> After each round of fixes the graph was rebuilt, every changed link was reviewed, all
+            earlier samples were re-scored as a regression check, and a new blind sample of contracts never checked before measured the
+            fixed rules. Fixes included: "DD" dry docks are not destroyers; a name next to a hull number labels it rather than adding a
+            second ship; self-contradicting name and number pairs are never linked; class and multi-ship references (MSMO, "DDG 51 PSA",
+            "LCU 1700") stay class-level; hull numbers inside document codes and old programme fields are ignored; ranges and lists
+            expand; service and landing craft classes were added; and names survive abbreviations, misspellings and missing prefixes.
+            The cycle ended when too few unchecked contracts with a found hull were left for another fair sample.
           </li>
-          {hr && (
+          {rounds && (
             <li>
-              <b>Re-test on 200 contracts never checked before (AI-labelled, blind).</b> Precision{" "}
-              {hr.precision_all_predictions.tp}/{hr.precision_all_predictions.tp + hr.precision_all_predictions.fp}{" "}
-              ({pct(hr.precision_all_predictions.precision, 1).replace("+", "")}, likely range {ci(hr.precision_all_predictions.precision_ci95)}):
-              the range now clears the 95% target. The 2 remaining errors (a class-level contract read as a ship, and a hull number inside a
-              document code) are reported, not fixed. Recall on the random half {pct(hr.recall_random_half.recall, 0).replace("+", "")}: service
-              craft, abbreviations, misspelled names and number ranges are missed.
+              <div className="tablewrap" style={{ marginTop: 6 }}>
+                <table>
+                  <thead><tr><th>Blind sample</th><th>Rules tested</th><th className="num">Correct links</th><th className="num">Likely range</th><th className="num">Recall (random half)</th></tr></thead>
+                  <tbody>
+                    {rounds.rounds.map((r) => (
+                      <tr key={r.sample}>
+                        <td>{r.sample}{r.adjudicated ? ` (${r.adjudicated} labels adjudicated)` : ""}</td>
+                        <td>{r.rules_after_round === 0 ? "original" : `after fix round ${r.rules_after_round}`}</td>
+                        <td className="num">{r.precision.tp}/{r.precision.tp + r.precision.fp}</td>
+                        <td className="num">{ci(r.precision.precision_ci95)}</td>
+                        <td className="num">{r.recall.tp}/{r.recall.tp + r.recall.fn}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {rounds.pooled.length > 0 && (
+                <p>
+                  Pooled over the last four samples: {pct(rounds.pooled[0].value, 1).replace("+", "")} of {num(rounds.pooled[0].n)} hull links correct
+                  (likely range {ci(rounds.pooled[0].ci95)}), clearing the 95% target. Recall {pct(rounds.pooled[1]?.value ?? 0, 0).replace("+", "")}; later
+                  samples draw from contracts left over after earlier rounds, which are harder, so recall there reads low. Remaining misses are ambiguous
+                  or bare mentions (a hull number with no class, a name with no prefix or repair type). Labels are AI labels; corrections are listed
+                  with reasons in the adjudication files.
+                </p>
+              )}
             </li>
           )}
         </ul>

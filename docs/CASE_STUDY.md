@@ -51,10 +51,10 @@ every source, in a way someone else can audit. Questions like:
    - 5,194 PSIX lookups;
    - 256 Wikipedia pages.
 2. **A confidence-scored graph (SQLite).**
-   - 27,631 identifiers extracted from those records, across 10,041 source records.
-   - 5,868 links tested. Each records its confidence, method, source file, validity window and licence.
+   - 27,679 identifiers extracted from those records, across 10,086 source records.
+   - 5,934 links tested. Each records its confidence, method, source file, validity window and licence.
    - Links below 0.5 are kept for audit but never merge records.
-   - The result is **5,233 real-world vessels**, of which 4,124 were joined across two or more sources.
+   - The result is **5,278 real-world vessels**, of which 4,124 were joined across two or more sources.
 3. **Entity resolution on stable IDs, never on names alone, with precision measured on held-out samples:**
    - **Contract text → Navy hull:** regex plus a name gazetteer. 26/26 correct on a hand sample
      drawn after the rules were fixed.
@@ -68,7 +68,7 @@ every source, in a way someone else can audit. Questions like:
        and the rule never guesses from names. Navy ships' movements are never published.
    - **Legal entities → curated firms:** dated ownership, covering 98.7% of award dollars.
 4. **Two descriptive products on top of the graph:**
-   - **Navy repair cost-growth ledger** (438 availabilities, 399 closed). Every job is tied to its
+   - **Navy repair cost-growth ledger** (452 availabilities, 413 closed). Every job is tied to its
      hull, its yard's dated ownership and every modification. Open jobs are treated as censored.
    - **Close-quarters encounter dataset (CPA/TCPA)** from 513.9M AIS reports, about 2 seconds per AIS
      day. Separates predicted alerts from real close passes and is published with checksums and a DOI.
@@ -83,14 +83,14 @@ every source, in a way someone else can audit. Questions like:
 
 ## Results
 
-- **Identity at scale.** 514.8M raw records resolve into 5,233 vessels. Every merge goes through a
+- **Identity at scale.** 514.8M raw records resolve into 5,278 vessels. Every merge goes through a
   tested rule on a stable ID, and the precision is published (180/180, 26/26, 7/7 call-sign agreement).
 - **Checked independently.** All 4,117 AIS-to-Coast-Guard matches were compared on fields no rule uses
   (flag coded in the radio ID, ship type, length): 98.7% have no unexplained disagreement. A fresh
-  200-contract hull sample, labelled blind by AI, found errors; after fixing them, 200 new contracts gave
-  143/145 correct (98.6%, likely range 95.1–99.6%).
+  hull extraction went through seven fix-and-re-test rounds on blind samples of contracts never checked
+  before; the last four pooled give 506/510 correct (99.2%, likely range 98.0–99.7%).
 - **Repair cost growth, for maintenance planning.** Finished non-nuclear Navy repair periods grow a
-  median **8.3%** (95% CI 6.9–9.9%) beyond their original award and pre-priced options; 71% grow at all,
+  median **8.5%** (95% CI 6.9–9.9%) beyond their original award and pre-priced options; 71% grow at all,
   and one in ten grows **47%** or more. Growth differs by type of repair, which is what a planner needs.
 - **Encounters.** Straight-line alerts come true **57%** of the time (80% when raised under 2 minutes
   ahead, 44% at 5–10 minutes). The alerts, features and outcomes are released as an open dataset.
@@ -109,7 +109,10 @@ every source, in a way someone else can audit. Questions like:
   as destroyers and reused ship names pulling in a wrong hull. "DD" is no longer a hull class, and a name
   written next to a hull number now labels it instead of being looked up again; if the two disagree within
   a class, neither is linked. 13 wrong links went; 4 correct links in self-contradicting descriptions were
-  dropped. The re-test on 200 new contracts passed (143/145); its 2 errors are reported, not fixed.
+  dropped. Six more rounds followed, each fixing what the last blind sample found and re-tested on a new
+  one: class and multi-ship references, codes and legacy programme fields, ranges and lists, service craft,
+  and names with abbreviations, typos or no prefix. Every round was regression-checked on all earlier
+  samples. The cycle stopped when too few unchecked contracts were left for a fair sample.
 - **Hull extraction, development sample: 92.3%, below the 95% target.** Both errors were "DDG 51"
   used as a programme name rather than a ship. I fixed that, then scored the fix on a *new* sample
   drawn afterwards.
@@ -129,7 +132,7 @@ every source, in a way someone else can audit. Questions like:
   on held-out samples.
 - **Data engineering:** a data-source register enforced by tests, snapshot manifests with hashes and
   licences, resumable throttled downloads, caching, a one-command rebuild, integrity checks that fail
-  the build, and 66 unit tests.
+  the build, and 76 unit tests.
 - **Text extraction from messy government records**, evaluated on held-out samples.
 - **Geospatial and time-series processing at scale:** 514M AIS reports, resampling, a spatial grid for
   pair search and closest-point-of-approach maths.
@@ -147,8 +150,8 @@ every source, in a way someone else can audit. Questions like:
 - Get feedback from autonomy and port practitioners on the encounter dataset, and add higher-rate
   AIS to remove its interpolation label noise.
 - A second human labeller for the hull and match samples.
-- Handle the remaining hull misses (service craft, abbreviations such as "USS ARB", number ranges written
-  as "810-811") and re-test on a new sample.
+- Resolve the remaining ambiguous mentions (a hull number with no class, such as "791 DELAWARE"; a name
+  with no prefix or repair type) only with a second source, such as contract line items.
 
 ---
 
@@ -156,7 +159,7 @@ every source, in a way someone else can audit. Questions like:
 
 - Built **HarborLedger**, a public data pipeline and website that resolves five maritime sources with
   no shared key into one graph. Sources: Navy contracts, Wikipedia, AIS, and Coast Guard inspections
-  and register. It takes 514.8M raw records down to 5,233 vessels, with confidence, method and
+  and register. It takes 514.8M raw records down to 5,278 vessels, with confidence, method and
   provenance on every link. Stack: Python, SQLite, React/TypeScript, GitHub Pages.
 - Designed **entity-resolution rules on stable IDs** (MMSI, IMO, call sign, official number, hull
   number) and measured them on held-out samples. 180/180 AIS-to-Coast-Guard matches correct; 26/26
@@ -167,5 +170,5 @@ every source, in a way someone else can audit. Questions like:
   traces back to its source files.
 - Processed **513.9M AIS reports** (two years of California traffic) into a close-quarters encounter
   dataset, published with SHA-256 checksums and a DOI.
-- Built a **Navy repair cost-growth ledger** on top of the graph (438 jobs; median growth 8.3%, 95% CI
+- Built a **Navy repair cost-growth ledger** on top of the graph (452 jobs; median growth 8.5%, 95% CI
   6.9–9.9%), with every figure traceable to its contract modifications.

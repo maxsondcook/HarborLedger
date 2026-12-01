@@ -139,6 +139,24 @@ def independent_rows():
                          + ("CI lower bound clears it." if pr["precision_ci95"][0] >= 0.95 else "not confirmed by the CI.")))
         rows.append(_row("Independent checks", f"Hull extraction recall, random half of blind sample {seed} (AI-labelled)",
                          rc["recall"], rc["recall_ci95"], rc["tp"] + rc["fn"], "wilson", ""))
+    # Pooled over the last four fresh samples: each scored with the rules as they stood when it was drawn,
+    # on contracts never checked before. Recall is skewed low in later rounds (see note).
+    last = rounds[-4:]
+    if len(last) == 4:
+        tp = fp = rtp = rfn = 0
+        for path in last:
+            h = json.load(open(path))
+            tp += h["precision_all_predictions"]["tp"]; fp += h["precision_all_predictions"]["fp"]
+            rtp += h["recall_random_half"]["tp"]; rfn += h["recall_random_half"]["fn"]
+        seeds = ", ".join(os.path.basename(x).split("_")[2] for x in last)
+        rows.append(_row("Independent checks", f"Hull extraction precision, pooled over the last four blind samples ({seeds})",
+                         round(tp / (tp + fp), 3), wilson(tp, tp + fp), tp + fp, "wilson",
+                         "Each sample scored with the rules as they stood when it was drawn, on contracts never checked "
+                         "before; AI labels with visible adjudications. Target >= 0.95: "
+                         + ("CI lower bound clears it." if wilson(tp, tp + fp)[0] >= 0.95 else "not confirmed by the CI.")))
+        rows.append(_row("Independent checks", "Hull extraction recall, pooled random halves of the same samples",
+                         round(rtp / (rtp + rfn), 3), wilson(rtp, rtp + rfn), rtp + rfn, "wilson",
+                         "Later samples draw from a pool depleted of contracts with predicted hulls, so this is likely low."))
     return rows
 
 
