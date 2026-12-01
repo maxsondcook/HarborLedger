@@ -98,13 +98,10 @@ export default function Home() {
         <div className="card"><b><Link to="/vessels">Vessels</Link></b><p className="muted small">Every resolved vessel, with its identifiers, links, confidence and evidence.</p></div>
         <div className="card"><b><Link to="/yards">Shipyards and contractors</Link></b><p className="muted small">Who wins Navy repair work, under which legal entities, and who owns whom over time.</p></div>
       </div>
-      <h2>Write-ups from the other questions</h2>
+      <h2>Write-ups</h2>
       <ul className="findings small">
-        <li><a href={REPO + "docs/findings/collision-alerts-real-traffic-baseline.md"}>Straight-line collision alerts are right about half the time; context makes them better</a></li>
         <li><a href={REPO + "docs/findings/service-boats-inflate-near-miss-counts.md"}>Most "close calls" with large ships are service boats doing their job</a></li>
-        <li><a href={REPO + "docs/findings/harbor-tugs-busier-than-inventory.md"}>Busy harbor tugs move more than the port's emissions inventory assumes</a></li>
-        <li><a href={REPO + "docs/findings/weather-adds-little-to-coastal-trips.md"}>Weather adds about an hour to a big ship's coastal trip; schedules add far more</a></li>
-        <li><a href="https://doi.org/10.5281/zenodo.24047861">Open close-quarters encounter benchmark (Zenodo, DOI 10.5281/zenodo.24047861)</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.24047861">Open close-quarters encounter dataset (Zenodo, DOI 10.5281/zenodo.24047861)</a></li>
       </ul>
     </>
   );
@@ -113,10 +110,7 @@ export default function Home() {
 /* ---------------- 2. What the unified data makes possible ---------------- */
 
 type LedgerRow = { closed: number; g_exopt: number | null };
-type Enc = { alert_precision_traffic: number; by_region: Record<string, { launch_share_of_large_encounters?: number | null }> };
-type Act = { spb_assist_tugs: { n: number; active_hours_annualized_mean: number }; benchmarks: { POLA_2023_inventory_assist_tug_avg_hours: number } };
-type Col = { models: { model: string; auc: number }[] };
-type Wx = { leg_model_forecast?: { gain_from_conditions_hours: number } | null };
+type Enc = { alert_precision_traffic: number; n_traffic_alerts?: number; by_region: Record<string, { launch_share_of_large_encounters?: number | null }> };
 
 type Chip = SourceKey | string;
 const SRC = new Set(["usaspending", "wikipedia", "ais", "psix", "mvus"]);
@@ -131,10 +125,10 @@ const Joins = ({ via }: { via: Chip[] }) => (
   </div>
 );
 
-function Option({ via, title, children, to, chosen = false }: { via: Chip[]; title: string; children: ReactNode; to: string; chosen?: boolean }) {
+function Use({ via, title, children, to, chosen = false }: { via: Chip[]; title: string; children: ReactNode; to: string; chosen?: boolean }) {
   return (
     <div className={`card ${chosen ? "chosen" : "explored"}`}>
-      {chosen ? <span className="badge accent" style={{ marginBottom: 8 }}>Chosen · built in step 3</span> : <span className="badge" style={{ marginBottom: 8 }}>Explored</span>}
+      <span className={`badge ${chosen ? "accent" : ""}`} style={{ marginBottom: 8 }}>{chosen ? "Featured · step 3" : "Dataset"}</span>
       <Joins via={via} />
       <b>{title}</b>
       <p className="small">
@@ -151,50 +145,27 @@ function Options() {
   const led = useData<LedgerRow[]>("ledger.json").data;
   const latest = useData<YearsInfo>("years.json").data?.latest ?? null;
   const enc = useData<Enc>(latest ? `encounters_${latest}.json` : null).data;
-  const act = useData<Act>(latest ? `activity_${latest}.json` : null).data;
-  const col = useData<Col>("collision.json").data;
-  const wx = useData<Wx>("weather.json").data;
   const med = medianOf((led ?? []).filter((r) => r.closed && r.g_exopt !== null).map((r) => r.g_exopt as number));
   const spb = enc?.by_region?.san_pedro_bay?.launch_share_of_large_encounters;
-  const full = col?.models.find((m) => m.model === "full model"), kin = col?.models.find((m) => m.model.startsWith("kinematic"));
   const pc = (x: number) => `${Math.round(x * 100)}%`;
   return (
     <>
-      <div className="step-k" id="options">Step 2 · What the unified data makes possible</div>
-      <h2>Questions none of the sources can answer alone</h2>
+      <div className="step-k" id="options">Step 2 · What the unified data is used for</div>
+      <h2>Two products built on the pipeline</h2>
       <p className="muted small" style={{ maxWidth: 820 }}>
-        Each question below needs at least one join from step 1. The chips show which sources it combines. I tried each one far
-        enough to get a first number, then chose one to build properly.
+        Both are descriptive: they measure what happened, they don't forecast it. The chips show which sources each one uses.
       </p>
       <div className="answers">
-        <Option chosen via={["usaspending", "wikipedia"]} to="/ledger"
+        <Use chosen via={["usaspending", "wikipedia"]} to="/ledger"
           title={med !== null ? `How much do Navy repair jobs grow past their award? (median ${pct(med).replace("+", "")})` : "How much do Navy repair jobs grow past their award?"}>
           Needs the ship named in each contract's free text resolved to a hull, and every later modification tied back to its job.
-        </Option>
-        {enc && full && kin && (
-          <Option via={["ais", "NOAA buoys", "vessel types"]} to="/encounters"
-            title={`Which collision alerts come true? (${pc(enc.alert_precision_traffic)}; context lifts AUC ${kin.auc.toFixed(2)} → ${full.auc.toFixed(2)})`}>
-            Pairs of AIS tracks joined minute by minute, then to sea state and vessel type, tested on the following year. Published as an open benchmark.
-          </Option>
-        )}
-        {act && (
-          <Option via={["ais", "psix", "mvus", "CalEPA tracts"]} to="/activity"
-            title={`How busy are harbor tugs? (~${num(act.spb_assist_tugs.active_hours_annualized_mean)} active hours vs ${num(act.benchmarks.POLA_2023_inventory_assist_tug_avg_hours)} in the port's inventory)`}>
-            Needs tugs identified through Coast Guard records and their tracks split into work modes.
-          </Option>
-        )}
-        {spb !== undefined && spb !== null && (
-          <Option via={["ais", "vessel behaviour"]} to="/encounters"
-            title={`Who is in large-ship close calls? (${pc(spb)} in San Pedro Bay involve service boats)`}>
-            Their AIS type rarely says so. They show up when each small vessel is joined to how many different large ships it meets.
-          </Option>
-        )}
-        {wx?.leg_model_forecast && (
-          <Option via={["ais", "NOAA buoys", "NOAA forecasts"]} to="/ocean"
-            title={`Does a wave forecast predict coastal trip time? (error cut by ${wx.leg_model_forecast.gain_from_conditions_hours.toFixed(2)} h)`}>
-            Coastal legs cut from AIS, joined to the forecast available at departure along the route.
-          </Option>
-        )}
+        </Use>
+        <Use via={["ais", "vessel types"]} to="/encounters"
+          title={enc ? `Close-quarters encounters from 513.9M AIS reports (${pc(enc.alert_precision_traffic)} of straight-line alerts come true)` : "Close-quarters encounters from 513.9M AIS reports"}>
+          Two years of California AIS processed into every pair of vessels that came close, with the features known at the first alert.
+          {spb !== undefined && spb !== null && <> In San Pedro Bay, {pc(spb)} of large-ship close calls involve service boats.</>}{" "}
+          Published as an open dataset with checksums and a DOI.
+        </Use>
       </div>
     </>
   );
@@ -202,12 +173,11 @@ function Options() {
 
 /* ---------------- 3. What I built ---------------- */
 
-type ModelWin = {
-  window_days: number; label: string; n_test: number; pass_preregistered: boolean;
-  models: Record<string, { mae: number }>; gbm_minus_persistence_mae_gain_ci95: [number, number];
+type LedgerSummary = {
+  ledger_funnel: Record<string, number>;
+  censoring: { open_availabilities: { n: number } };
+  closed: { n_closed: number; median_growth: number; median_growth_ci95: [number, number]; share_grew: number; quantiles: Record<string, number> };
 };
-type DelayRes = { window_days: number; auc_gbm: number; auc_office_rate_only: number; rate_test: number };
-type GrowthModel = { ledger_funnel: Record<string, number>; windows: ModelWin[]; delay: DelayRes[] };
 
 const LEDGER_STEPS: [string, string][] = [
   ["contracts", "Navy repair and construction contracts, FY2015–2026"],
@@ -220,10 +190,9 @@ const LEDGER_STEPS: [string, string][] = [
 ];
 
 function Built() {
-  const gm = useData<GrowthModel>("growth_model.json");
+  const ls = useData<LedgerSummary>("ledger_summary.json");
   const led = useData<LedgerRow[]>("ledger.json").data;
   const closed = (led ?? []).filter((r) => r.closed && r.g_exopt !== null).map((r) => r.g_exopt as number);
-  const med = medianOf(closed);
   const over25 = closed.length ? closed.filter((g) => g > 0.25).length / closed.length : null;
   return (
     <>
@@ -232,14 +201,13 @@ function Built() {
       <div className="why">
         <div className="card"><b>It needs the hardest join</b><span className="small muted">Contracts never carry a hull field. Every number here depends on reading the ship out of free text, which was tested on a held-out sample.</span></div>
         <div className="card"><b>It is about public money</b><span className="small muted">Ship repair that runs over its award delays ships returning to the fleet. The ledger measures that growth job by job.</span></div>
-        <div className="card"><b>It can be tested honestly</b><span className="small muted">Modifications arrive over time, so an early-warning model can be trained on earlier years and scored on later ones against targets set beforehand.</span></div>
+        <div className="card"><b>Every number is traceable</b><span className="small muted">Each job links to its hull, its yard's dated ownership and every modification, so any figure can be followed back to the source records.</span></div>
       </div>
 
-      <Async state={gm}>
+      <Async state={ls}>
         {(m) => {
           const top = m.ledger_funnel.contracts || 1;
-          const w180 = m.windows.find((w) => w.window_days === 180 && w.label === "g_exopt");
-          const d180 = m.delay.find((d) => d.window_days === 180);
+          const c = m.closed;
           return (
             <>
               <h3 style={{ margin: "16px 0 4px" }}>From contracts to a clean ledger</h3>
@@ -253,26 +221,18 @@ function Built() {
                 ))}
               </div>
 
-              <h3 style={{ margin: "18px 0 8px" }}>Results</h3>
+              <h3 style={{ margin: "18px 0 8px" }}>What it shows</h3>
               <div className="grid">
-                {med !== null && <Stat k="Median cost growth" v={pct(med).replace("+", "")} sub={`beyond base award and priced options · ${num(closed.length)} closed jobs`} />}
+                <Stat k="Median cost growth" v={pct(c.median_growth).replace("+", "")}
+                  sub={`95% CI ${pct(c.median_growth_ci95[0], 1).replace("+", "")} to ${pct(c.median_growth_ci95[1], 1).replace("+", "")} · ${num(c.n_closed)} closed jobs`} />
+                <Stat k="Jobs that grew at all" v={`${Math.round(c.share_grew * 100)}%`} sub="beyond base award and priced options" />
                 {over25 !== null && <Stat k="Jobs growing more than 25%" v={`${Math.round(over25 * 100)}%`} sub="of closed availabilities" />}
-                {d180 && <Stat k="Late-delay warning at day 180" v={`AUC ${d180.auc_gbm.toFixed(2)}`} sub={`vs ${d180.auc_office_rate_only.toFixed(2)} from the contracting office's history alone`} />}
-                {w180 && (
-                  <Stat k="Final growth forecast at day 180" v={`MAE ${w180.models.gbm.mae.toFixed(3)}`}
-                    sub={`vs ${w180.models.global_median.mae.toFixed(3)} for the median; passes its preset target`} />
-                )}
+                <Stat k="Still open" v={num(m.censoring.open_availabilities.n)} sub="excluded: their growth so far is a lower bound" />
               </div>
-              {w180 && (
-                <p className="note small">
-                  <b>Where it fell short:</b> by day 180 the growth already in the modifications predicts final growth almost as
-                  well as the model does (MAE {w180.models.persistence.mae.toFixed(3)} vs {w180.models.gbm.mae.toFixed(3)}; the
-                  gain's 95% CI is {w180.gbm_minus_persistence_mae_gain_ci95[0].toFixed(3)} to {w180.gbm_minus_persistence_mae_gain_ci95[1].toFixed(3)}).
-                  The delay flag adds less than its AUC suggests: the label is a delay or penalty keyword in a later modification,
-                  so it partly records how each contracting office words its paperwork, and the office's own history scores close
-                  behind. Trained on jobs starting FY2021 or earlier, tested on FY2022 and later.
-                </p>
-              )}
+              <p className="note small">
+                <b>Limits:</b> growth is measured in obligations (money committed), not costs. Recent closed jobs lean short,
+                because long FY2024–26 jobs are still open. Yard differences mix performance with the ships and work each yard gets.
+              </p>
               <Link className="cta" to="/ledger">Open the repair cost ledger →</Link>
             </>
           );

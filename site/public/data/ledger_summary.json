@@ -1,0 +1,470 @@
+{
+  "ledger_funnel": {
+    "contracts": 1965,
+    "single_vessel": 954,
+    "repair_type": 522,
+    "non_nuclear": 514,
+    "not_planning": 509,
+    "base_ge_5m": 436,
+    "closed": 397
+  },
+  "censoring": {
+    "by_start_fy": [
+      {
+        "start_fy": 2012,
+        "n": 1,
+        "closed": 1
+      },
+      {
+        "start_fy": 2013,
+        "n": 1,
+        "closed": 1
+      },
+      {
+        "start_fy": 2014,
+        "n": 7,
+        "closed": 7
+      },
+      {
+        "start_fy": 2015,
+        "n": 13,
+        "closed": 13
+      },
+      {
+        "start_fy": 2016,
+        "n": 28,
+        "closed": 28
+      },
+      {
+        "start_fy": 2017,
+        "n": 26,
+        "closed": 26
+      },
+      {
+        "start_fy": 2018,
+        "n": 29,
+        "closed": 29
+      },
+      {
+        "start_fy": 2019,
+        "n": 41,
+        "closed": 41
+      },
+      {
+        "start_fy": 2020,
+        "n": 43,
+        "closed": 43
+      },
+      {
+        "start_fy": 2021,
+        "n": 48,
+        "closed": 48
+      },
+      {
+        "start_fy": 2022,
+        "n": 39,
+        "closed": 39
+      },
+      {
+        "start_fy": 2023,
+        "n": 47,
+        "closed": 47
+      },
+      {
+        "start_fy": 2024,
+        "n": 42,
+        "closed": 41
+      },
+      {
+        "start_fy": 2025,
+        "n": 40,
+        "closed": 26
+      },
+      {
+        "start_fy": 2026,
+        "n": 31,
+        "closed": 7
+      }
+    ],
+    "open_availabilities": {
+      "n": 39,
+      "mean_growth_so_far": 0.292
+    },
+    "closed_definition": "PoP end <= 2026-08-08 (data cut-off 2026-11-06 minus 90-day DoD lag)",
+    "latest_action_in_data": "2026-10-27",
+    "note": "Recent closed availabilities are biased toward short, quick ones; long FY24-26 availabilities are still open, so recent-year medians under-represent long jobs."
+  },
+  "ci_method": "percentile bootstrap, 2000 resamples of closed availabilities, seed 7",
+  "min_group": 8,
+  "closed": {
+    "n_closed": 397,
+    "median_growth": 0.0832,
+    "median_growth_ci95": [
+      0.0692,
+      0.0991
+    ],
+    "share_grew": 0.7103,
+    "quantiles": {
+      "0.1": -0.0877,
+      "0.25": -0.0154,
+      "0.75": 0.2229,
+      "0.9": 0.4716
+    },
+    "by_avail_type": [
+      {
+        "avail_type": "CMAV",
+        "n": 20,
+        "median_growth": 0.0249,
+        "median_growth_ci95": [
+          -0.0593,
+          0.0717
+        ],
+        "growth_dollars": 10280593
+      },
+      {
+        "avail_type": "DMP",
+        "n": 9,
+        "median_growth": 0.1541,
+        "median_growth_ci95": [
+          -0.0204,
+          0.1984
+        ],
+        "growth_dollars": 94833207
+      },
+      {
+        "avail_type": "DSRA",
+        "n": 39,
+        "median_growth": 0.105,
+        "median_growth_ci95": [
+          0.0615,
+          0.1599
+        ],
+        "growth_dollars": 442287785
+      },
+      {
+        "avail_type": "MTA",
+        "n": 100,
+        "median_growth": 0.1241,
+        "median_growth_ci95": [
+          0.0741,
+          0.1648
+        ],
+        "growth_dollars": 133445521
+      },
+      {
+        "avail_type": "PSA",
+        "n": 20,
+        "median_growth": 0.0562,
+        "median_growth_ci95": [
+          -0.0833,
+          0.0911
+        ],
+        "growth_dollars": 36843493
+      },
+      {
+        "avail_type": "ROH",
+        "n": 105,
+        "median_growth": 0.1128,
+        "median_growth_ci95": [
+          0.0661,
+          0.1651
+        ],
+        "growth_dollars": 296754068
+      },
+      {
+        "avail_type": "SIA",
+        "n": 8,
+        "median_growth": 0.0279,
+        "median_growth_ci95": [
+          -0.0537,
+          0.0379
+        ],
+        "growth_dollars": -2689683
+      },
+      {
+        "avail_type": "SRA",
+        "n": 75,
+        "median_growth": 0.0823,
+        "median_growth_ci95": [
+          0.0404,
+          0.1423
+        ],
+        "growth_dollars": 386362913
+      }
+    ],
+    "by_firm": [
+      {
+        "firm": "ALABAMA_SHIPYARD",
+        "n": 14,
+        "median_growth": 0.2472,
+        "median_growth_ci95": [
+          0.1557,
+          0.38
+        ],
+        "growth_dollars": 62686190
+      },
+      {
+        "firm": "BAE_JACKSONVILLE",
+        "n": 11,
+        "median_growth": 0.0546,
+        "median_growth_ci95": [
+          -0.0204,
+          0.1005
+        ],
+        "growth_dollars": 11820614
+      },
+      {
+        "firm": "BAE_NORFOLK",
+        "n": 20,
+        "median_growth": 0.1093,
+        "median_growth_ci95": [
+          0.0666,
+          0.1927
+        ],
+        "growth_dollars": 205171185
+      },
+      {
+        "firm": "BAE_SAN_DIEGO",
+        "n": 30,
+        "median_growth": 0.1032,
+        "median_growth_ci95": [
+          -0.0239,
+          0.1999
+        ],
+        "growth_dollars": 260155781
+      },
+      {
+        "firm": "BOSTON_SHIP_REPAIR",
+        "n": 10,
+        "median_growth": 0.158,
+        "median_growth_ci95": [
+          0.0992,
+          0.2478
+        ],
+        "growth_dollars": 21495148
+      },
+      {
+        "firm": "CABRAS",
+        "n": 8,
+        "median_growth": 0.1812,
+        "median_growth_ci95": [
+          0.058,
+          0.3323
+        ],
+        "growth_dollars": 18986653
+      },
+      {
+        "firm": "DETYENS",
+        "n": 58,
+        "median_growth": 0.0735,
+        "median_growth_ci95": [
+          -0.001,
+          0.1664
+        ],
+        "growth_dollars": 91029379
+      },
+      {
+        "firm": "EAST_COAST_REPAIR",
+        "n": 15,
+        "median_growth": 0.0926,
+        "median_growth_ci95": [
+          0.0057,
+          0.1977
+        ],
+        "growth_dollars": 41295593
+      },
+      {
+        "firm": "GD_NASSCO",
+        "n": 14,
+        "median_growth": 0.0702,
+        "median_growth_ci95": [
+          -0.0241,
+          0.2332
+        ],
+        "growth_dollars": 75706543
+      },
+      {
+        "firm": "GD_NASSCO_NORFOLK",
+        "n": 15,
+        "median_growth": 0.0404,
+        "median_growth_ci95": [
+          -0.0565,
+          0.1599
+        ],
+        "growth_dollars": 65125714
+      },
+      {
+        "firm": "MARE_ISLAND_DD",
+        "n": 8,
+        "median_growth": -0.0124,
+        "median_growth_ci95": [
+          -0.1422,
+          0.1946
+        ],
+        "growth_dollars": 5295054
+      },
+      {
+        "firm": "MHI_LLC",
+        "n": 22,
+        "median_growth": 0.1615,
+        "median_growth_ci95": [
+          0.0021,
+          0.3369
+        ],
+        "growth_dollars": 191237017
+      },
+      {
+        "firm": "NAVANTIA",
+        "n": 23,
+        "median_growth": 0.0323,
+        "median_growth_ci95": [
+          -0.0034,
+          0.0437
+        ],
+        "growth_dollars": 11486586
+      },
+      {
+        "firm": "SEATRIUM",
+        "n": 21,
+        "median_growth": 0.193,
+        "median_growth_ci95": [
+          0.117,
+          0.2517
+        ],
+        "growth_dollars": 40758091
+      },
+      {
+        "firm": "VIGOR",
+        "n": 57,
+        "median_growth": 0.0461,
+        "median_growth_ci95": [
+          0.0146,
+          0.0796
+        ],
+        "growth_dollars": 220020719
+      },
+      {
+        "firm": "unmapped",
+        "n": 44,
+        "median_growth": 0.1499,
+        "median_growth_ci95": [
+          0.0336,
+          0.1938
+        ],
+        "growth_dollars": 94356708
+      }
+    ],
+    "by_start_fy": [
+      {
+        "start_fy": 2015,
+        "n": 13,
+        "median_growth": 0.0709,
+        "median_growth_ci95": [
+          -0.0155,
+          0.1724
+        ],
+        "growth_dollars": 21634980
+      },
+      {
+        "start_fy": 2016,
+        "n": 28,
+        "median_growth": 0.1274,
+        "median_growth_ci95": [
+          0.0814,
+          0.207
+        ],
+        "growth_dollars": 121686380
+      },
+      {
+        "start_fy": 2017,
+        "n": 26,
+        "median_growth": 0.0803,
+        "median_growth_ci95": [
+          0.0476,
+          0.1375
+        ],
+        "growth_dollars": 95934855
+      },
+      {
+        "start_fy": 2018,
+        "n": 29,
+        "median_growth": 0.0395,
+        "median_growth_ci95": [
+          -0.0306,
+          0.1471
+        ],
+        "growth_dollars": 54553531
+      },
+      {
+        "start_fy": 2019,
+        "n": 41,
+        "median_growth": -0.012,
+        "median_growth_ci95": [
+          -0.0608,
+          0.0551
+        ],
+        "growth_dollars": 29356873
+      },
+      {
+        "start_fy": 2020,
+        "n": 43,
+        "median_growth": 0.0721,
+        "median_growth_ci95": [
+          -0.021,
+          0.181
+        ],
+        "growth_dollars": 131543675
+      },
+      {
+        "start_fy": 2021,
+        "n": 48,
+        "median_growth": 0.0721,
+        "median_growth_ci95": [
+          0.0256,
+          0.1378
+        ],
+        "growth_dollars": 181146042
+      },
+      {
+        "start_fy": 2022,
+        "n": 39,
+        "median_growth": 0.0877,
+        "median_growth_ci95": [
+          0.0318,
+          0.215
+        ],
+        "growth_dollars": 265106455
+      },
+      {
+        "start_fy": 2023,
+        "n": 47,
+        "median_growth": 0.136,
+        "median_growth_ci95": [
+          0.0759,
+          0.2112
+        ],
+        "growth_dollars": 193450749
+      },
+      {
+        "start_fy": 2024,
+        "n": 41,
+        "median_growth": 0.1357,
+        "median_growth_ci95": [
+          0.0692,
+          0.168
+        ],
+        "growth_dollars": 269836622
+      },
+      {
+        "start_fy": 2025,
+        "n": 26,
+        "median_growth": 0.0866,
+        "median_growth_ci95": [
+          0.0473,
+          0.2182
+        ],
+        "growth_dollars": 71472489
+      }
+    ]
+  }
+}

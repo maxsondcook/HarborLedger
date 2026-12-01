@@ -4,6 +4,11 @@ The original README, kept as a week-by-week record of how the project was built.
 overview is the [README](../README.md); headline numbers with confidence intervals are in
 [RESULTS.md](RESULTS.md).
 
+> **2026-11-28: focus narrowed.** The collision-risk, weather, fishing and tug-hours analyses and the
+> repair-cost early-warning model were removed so the project centres on the pipeline and graph, with
+> two descriptive products (the repair cost ledger and the encounter dataset). Sections below describe
+> them as they were built; the code is in the git history (and at tag `encounters-v1`).
+
 **Live site:** https://maxsondcook.github.io/HarborLedger/
 
 **What it shows:** five public sources (Navy contracts, Wikipedia, AIS ship tracking, Coast Guard

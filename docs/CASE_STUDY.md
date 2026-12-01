@@ -13,10 +13,10 @@ one graph of vessels:
 
 No two of these sources share a key. Every link records its confidence, the rule that made it, its
 source and its licence. The site leads with that engineering: pick a vessel and follow each source's
-own record through every join. The analyses (repair cost growth, tug hours, close calls, weather,
-fishing) are built on the graph.
+own record through every join. Two descriptive products are built on the graph: a Navy repair cost
+ledger and an open close-quarters encounter dataset.
 
-**Stack:** Python (pandas, NumPy, scikit-learn, SciPy, SQLite), React + TypeScript + Vite, custom SVG
+**Stack:** Python (pandas, NumPy, SciPy, SQLite), React + TypeScript + Vite, custom SVG
 charts, GitHub Actions and GitHub Pages. Every input is public.
 
 ## The problem
@@ -36,7 +36,7 @@ Computershare). Before you can answer even a simple question, you have to resolv
 every source, in a way someone else can audit. Questions like:
 
 - How much do repair jobs grow?
-- How often do ships come dangerously close?
+- How often do ships come close, and with whom?
 - Where did the ship that got that repair contract actually sail?
 
 ## What I built
@@ -67,14 +67,11 @@ every source, in a way someone else can audit. Questions like:
      - 7 links, 0 conflicts. The call sign, which the rule doesn't use, agrees on all 7.
      - The other 147 hulls are reported as a miss: their IDs aren't in commercial AIS.
    - **Legal entities → curated firms:** dated ownership, covering 98.7% of award dollars.
-4. **Analyses on top of the graph:**
-   - **Navy repair cost-growth ledger** (436 availabilities), with an early-warning model. Tested
-     on later years, with leakage controls and unfinished jobs handled as censored.
-   - **Tug activity hours from AIS**, compared with the Port of LA's emissions inventory.
-   - **Close-quarters encounters (CPA/TCPA).** About 2 seconds per AIS day. Separates predicted
-     alerts from real close passes. Feeds a **collision-risk model**.
-   - **Weather and fishing**, using NOAA buoys and archived forecasts. The forecasts are read with
-     a custom GRIB2/JPEG2000 decoder.
+4. **Two descriptive products on top of the graph:**
+   - **Navy repair cost-growth ledger** (436 availabilities, 397 closed). Every job is tied to its
+     hull, its yard's dated ownership and every modification. Open jobs are treated as censored.
+   - **Close-quarters encounter dataset (CPA/TCPA)** from 513.9M AIS reports, about 2 seconds per AIS
+     day. Separates predicted alerts from real close passes and is published with checksums and a DOI.
 5. **A public site built around the data engineering:**
    - **Home ("One ship, many records"):** a scrolling picker of 25 vessels. Each shows its source
      records with the join rule, confidence and evidence, then the resolved vessel: its 2025 track,
@@ -91,32 +88,22 @@ every source, in a way someone else can audit. Questions like:
 - **Repair contracts meet ship tracks.** Linking Navy hulls to AIS puts a supply ship's repairs next
   to where it sailed. For example, USNS Henry J. Kaiser had 12 contracts worth $183M and 189
   close-quarters alerts in 2025.
-- **Collision alerts.** Straight-line alerts come true **57%** of the time (80% when raised under 2
-  minutes ahead, 44% at 5–10 minutes). A model using only information available when the alert fires
-  ranks alerts much better: AUC **0.73 against 0.61**, trained on 2024 and tested on 752,017 alerts
-  from 2025. At the same 90% catch rate it raises about 17% fewer false alarms. It holds on vessel
-  pairs never seen in training and is well calibrated. The alerts are released as an open benchmark.
-- **Service boats.** **59% of apparent large-ship close calls in San Pedro Bay involve service
+- **Repair cost growth.** Navy surface-ship repair jobs grow a median **8.3%** (95% CI 6.9–9.9%)
+  beyond their base award and pre-priced options; 71% grow at all, and one in ten grows **47%** or more.
+- **Encounters.** Straight-line alerts come true **57%** of the time (80% when raised under 2 minutes
+  ahead, 44% at 5–10 minutes). The alerts, features and outcomes are released as an open dataset.
+- **Service boats.** **59% of apparent large-ship close calls in San Pedro Bay in 2024 (54% in 2025) involve service
   boats:** 156 small launches and bunker boats whose AIS type doesn't say what they are.
-- **Repair cost growth.** Navy surface-ship repair jobs grow a median **8.3%** beyond their base award
-  and pre-priced options, and one in ten grows **47%** or more. By day 180, "growth so far" alone cuts
-  forecast error by 49%.
-- **Tug hours.** Busy harbor tugs log about **1,600–1,850** active hours a year on AIS, against 1,387
-  in the Port of LA inventory. GPS jitter and seasonality were tested and ruled out.
-- **Weather and trip time.** On 2,373 coastal legs, an archived NOAA wave forecast cuts trip-time
-  error by 0.22 hours (95% CI 0.08–0.38), against about 7 hours of scheduling-driven variation.
-- **Fishing and ocean conditions.** Temperature fronts, chlorophyll and upwelling add a small,
-  significant gain in predicting where fishing vessels work (AUC 0.922 → 0.944).
 
 ## What failed, and what I did about it
 
 - **Hull extraction, development sample: 92.3%, below the 95% target.** Both errors were "DDG 51"
   used as a programme name rather than a ship. I fixed that, then scored the fix on a *new* sample
   drawn afterwards.
-- **Early-warning model at 90 days: +14.7% against a pre-set 15% bar.** I reported it as a miss and
-  didn't retune on the test years.
-- **Schedule-slip label.** A model scored AUC 0.72, but the contracting office alone scores the same.
-  The label mostly encodes how each office words its modifications, and the site says so.
+- **Forecasting didn't beat simple baselines.** An early-warning model for repair cost growth was not
+  significantly better than carrying forward the growth already on the books, and a schedule-slip label
+  turned out to encode how each office words its paperwork. I removed the forecasting work and kept
+  the project descriptive (it remains in the git history).
 - **Encounter validation.** Interpolating across gaps in thinned AIS can manufacture near-zero
   distances. Scenarios are ranked by the more conservative of two estimates, and about one alert in
   ten has an uncertain label. This is stated on the site.
@@ -125,8 +112,8 @@ every source, in a way someone else can audit. Questions like:
 - **Recall is reported next to precision.** Only 50% of U.S. AIS vessels match a Coast Guard record,
   because many small boats broadcast no call sign or IMO and the rules won't fall back to names. Only
   7 of 254 Navy hulls could be linked to AIS.
-- **Data-source terms.** Two questions are recorded as open rather than assumed away: ERDDAP's
-  robots.txt, and OEHHA's terms page, which is behind a CAPTCHA.
+- **Data-source terms.** OEHHA's terms page sits behind a CAPTCHA, so it is recorded as an open
+  question rather than assumed away.
 
 ## Skills demonstrated
 
@@ -134,11 +121,12 @@ every source, in a way someone else can audit. Questions like:
   on stable IDs, every link carries confidence and provenance, and precision and recall are measured
   on held-out samples.
 - **Data engineering:** a data-source register enforced by tests, snapshot manifests with hashes and
-  licences, resumable throttled downloads, caching, a rebuild-from-scratch pipeline and 29 unit tests.
+  licences, resumable throttled downloads, caching, a one-command rebuild, integrity checks that fail
+  the build, and 60 unit tests.
 - **Text extraction from messy government records**, evaluated on held-out samples.
 - **Geospatial and time-series processing at scale:** 514M AIS reports, resampling, a spatial grid for
-  pair search, closest-point-of-approach maths, and GRIB2 decoding without GIS dependencies.
-- **Modelling discipline:** time-based splits, leakage control, censoring, strong baselines, bootstrap
+  pair search and closest-point-of-approach maths.
+- **Measurement discipline:** held-out samples drawn after rules were fixed, censoring, bootstrap
   confidence intervals and pre-registered success tests.
 - **Front end:** React and TypeScript. An interactive record-by-record trace with a track map,
   accessible SVG charts on a colour-blind-checked palette in light and dark mode, a responsive layout
@@ -148,11 +136,10 @@ every source, in a way someone else can audit. Questions like:
 
 - Extend the Navy-to-AIS bridge to military-type AIS broadcasts, which would link more of the 147
   unmatched hulls.
-- Get feedback from autonomy and port practitioners on the encounter benchmark, and add higher-rate
+- Get feedback from autonomy and port practitioners on the encounter dataset, and add higher-rate
   AIS to remove its interpolation label noise.
-- Get **engine-hour or fuel data** from a tug operator, to turn activity hours into emissions.
-- Add a **partner label** for repair jobs (the Navy's estimate or schedule days), so the model forecasts
-  something public records don't already show.
+- Make the match evaluation independent: a second labeller, and identity checked on fields the rules
+  don't use (length, tonnage, vessel type).
 
 ---
 
@@ -169,9 +156,7 @@ every source, in a way someone else can audit. Questions like:
 - Built a **data-source register enforced by tests** (terms, robots.txt, honest user-agent, no
   getting past blocks), plus snapshot manifests with SHA-256 hashes and licences, so every number
   traces back to its source files.
-- Built a **collision-risk model** on 1.5M real-traffic close-quarters alerts. It beat the standard
-  CPA/TCPA projection (AUC 0.73 vs 0.61; about 17% fewer false alarms at 90% recall), was validated
-  on the following year and on unseen vessel pairs, and is published as an open benchmark (DOI).
-- Built a **Navy repair cost-growth ledger** (436 jobs, median 8.3% growth) with an early-warning
-  model tested under time-based splits and pre-registered targets, and reported where it missed.
-  Joined 3.75M vessel-hours to NOAA buoys and archived wave forecasts, using a custom GRIB2 decoder.
+- Processed **513.9M AIS reports** (two years of California traffic) into a close-quarters encounter
+  dataset, published with SHA-256 checksums and a DOI.
+- Built a **Navy repair cost-growth ledger** on top of the graph (436 jobs; median growth 8.3%, 95% CI
+  6.9–9.9%), with every figure traceable to its contract modifications.

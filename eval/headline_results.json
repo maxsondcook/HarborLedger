@@ -105,129 +105,36 @@
     "note": "Measures sensitivity to the 1-minute grid, not independent ground truth."
   },
   {
-    "area": "Collision risk",
-    "metric": "Straight-line alert precision, open alerts (> 0.25 nm at first alert, 2025)",
-    "value": 0.507,
-    "ci95": [
-      0.5,
-      0.514
-    ],
-    "n": 752017,
-    "method": "day-block",
-    "note": "This is the 51% in the collision write-up; the 57% elsewhere includes already-close pairs."
-  },
-  {
-    "area": "Collision risk",
-    "metric": "Model AUC, trained 2024, tested 2025",
-    "value": 0.732,
+    "area": "Repair cost ledger",
+    "metric": "Repair availabilities tied to one hull (closed)",
+    "value": 397,
     "ci95": null,
-    "n": 752017,
-    "method": "point only",
-    "note": "See the gain row for the interval."
-  },
-  {
-    "area": "Collision risk",
-    "metric": "Kinematic baseline AUC (logistic on CPA, TCPA)",
-    "value": 0.61,
-    "ci95": null,
-    "n": 752017,
-    "method": "point only",
-    "note": "Baseline omits current separation, the model's top feature; a stronger baseline would shrink the gain."
-  },
-  {
-    "area": "Collision risk",
-    "metric": "AUC gain over kinematic baseline",
-    "value": 0.122,
-    "ci95": [
-      0.117,
-      0.127
-    ],
-    "n": 752017,
-    "method": "day-block",
-    "note": "The stored iid bootstrap gave [0.121, 0.123]; resampling days widens it."
+    "n": null,
+    "method": "count",
+    "note": "39 more are still open and excluded (their growth so far is a lower bound)."
   },
   {
     "area": "Repair cost ledger",
-    "metric": "Error cut vs global median, day 90",
-    "value": 0.147,
+    "metric": "Median growth beyond base + options (closed availabilities)",
+    "value": 0.0832,
     "ci95": [
-      0.04,
-      0.251
+      0.069,
+      0.099
     ],
-    "n": 160,
-    "method": "paired-bootstrap",
-    "note": "Pre-set target 0.15: missed on the point estimate."
+    "n": 397,
+    "method": "bootstrap",
+    "note": "Descriptive only. Growth is in obligations, not costs."
   },
   {
     "area": "Repair cost ledger",
-    "metric": "MAE gain over persistence (growth so far), day 90",
-    "value": 0.0122,
+    "metric": "Share of closed availabilities that grew at all",
+    "value": 0.7103,
     "ci95": [
-      -0.003,
-      0.027
+      0.664,
+      0.753
     ],
-    "n": 160,
-    "method": "paired-bootstrap",
-    "note": "CI includes 0: not significantly better than carrying forward the growth seen so far."
-  },
-  {
-    "area": "Repair cost ledger",
-    "metric": "Error cut vs global median, day 180",
-    "value": 0.499,
-    "ci95": [
-      0.405,
-      0.599
-    ],
-    "n": 159,
-    "method": "paired-bootstrap",
-    "note": "Pre-set target 0.15: met on the point estimate."
-  },
-  {
-    "area": "Repair cost ledger",
-    "metric": "MAE gain over persistence (growth so far), day 180",
-    "value": 0.002,
-    "ci95": [
-      -0.004,
-      0.008
-    ],
-    "n": 159,
-    "method": "paired-bootstrap",
-    "note": "CI includes 0: not significantly better than carrying forward the growth seen so far."
-  },
-  {
-    "area": "Weather",
-    "metric": "Trip-time MAE gain from observed sea conditions (upper bound), hours",
-    "value": 0.52,
-    "ci95": [
-      0.38,
-      0.66
-    ],
-    "n": 1195,
-    "method": "iid-bootstrap",
-    "note": "Measured against the model without conditions (7.11 h). Against the best simple baseline (6.99 h) the gain is 0.4 h. Legs cluster by ship."
-  },
-  {
-    "area": "Weather",
-    "metric": "Trip-time MAE gain from archived forecasts, hours",
-    "value": 0.22,
-    "ci95": [
-      0.08,
-      0.38
-    ],
-    "n": 1195,
-    "method": "iid-bootstrap",
-    "note": "Measured against the model without conditions (7.11 h). Against the best simple baseline (6.99 h) the gain is 0.1 h. Legs cluster by ship."
-  },
-  {
-    "area": "Fishing",
-    "metric": "AUC gain from ocean conditions",
-    "value": 0.022,
-    "ci95": [
-      0.019,
-      0.027
-    ],
-    "n": 14872,
-    "method": "iid-bootstrap",
-    "note": "Cell-weeks cluster in space; the fishing label (1-5 kn plus turning) is not hand-validated."
+    "n": 397,
+    "method": "wilson",
+    "note": ""
   }
 ]

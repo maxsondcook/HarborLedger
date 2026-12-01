@@ -32,16 +32,6 @@ def test_label_definitions():
     assert s["n_descope_kw"] == 1
 
 
-def test_window_features_ignore_later_actions():
-    first = dt.date(2024, 11, 22)
-    f90 = ledger.window_features(ACTS, first, 90)     # through 2025-02-20
-    assert f90["n_mods_w"] == 2                       # the option and the 2025-02-10 growth mod
-    assert abs(f90["g_w"] - 6 / 120) < 1e-9
-    assert f90["n_delay_kw_w"] == 0                   # the Sept extension is not visible yet
-    f180 = ledger.window_features(ACTS, first, 180)
-    assert f180["n_mods_w"] == 3
-
-
 def test_fiscal_year():
     assert ledger.fy(dt.date(2024, 11, 22)) == 2025
     assert ledger.fy(dt.date(2025, 9, 30)) == 2025

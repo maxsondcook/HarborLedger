@@ -7,9 +7,8 @@ Files:
   yards.json                index of curated firms with Navy repair/construction dollars
   yards/<firm>.json         one page per firm: parents (dated), legal entities, contracts, availabilities
   ledger.json               the availability cost-growth ledger
-  growth_model.json         weeks 3-4 model results (copied from eval/)
+  ledger_summary.json       descriptive ledger statistics with bootstrap CIs (copied from eval/)
   years.json                AIS years available; per-year files carry a _YYYY suffix:
-  activity_YYYY.json        tug activity summary (+ activity_tugs_YYYY, activity_monthly_YYYY)
   encounters_YYYY.json      encounter summary (+ encounter_daily_YYYY, encounter_scenarios_YYYY,
                             encounter_validation_YYYY; scenario tracks in encounters/<id>.json)
 
@@ -144,7 +143,7 @@ def export(out=OUT):
                      "median_growth_closed": _r(med)})
     _w(os.path.join(out, "yards.json"), sorted(yidx, key=lambda y: -(y["dollars"] or 0)))
 
-    # ---------- ledger, model, activity ----------
+    # ---------- ledger ----------
     if has("availability"):
         led = q("SELECT contract_id, piid, hull, hull_class, avail_type, firm, recipient_name, pop_state, "
                 "office, first_action, last_action, start_fy, pop_end, closed, base, options, total, g_total, "
@@ -156,43 +155,24 @@ def export(out=OUT):
                 r[k] = _r(r[k])
             r["hull_slug"] = slug("hull:" + r["hull"])
         _w(os.path.join(out, "ledger.json"), led)
-    for src, dst in (("growth_model_results.json", "growth_model.json"),
+    for src, dst in (("ledger_results.json", "ledger_summary.json"),
                      ("psix_match_results.json", "psix_match.json"),
-                     ("results.json", "identity_tests.json"),
-                     ("weather_results.json", "weather.json"),
-                     ("fishing_results.json", "fishing.json"),
-                     ("collision_model_results.json", "collision.json")):
+                     ("results.json", "identity_tests.json")):
         p = os.path.join(ROOT, "eval", src)
         if os.path.exists(p):
             shutil.copy(p, os.path.join(out, dst))
 
-    # ---------- per-year AIS products (activity, encounters) ----------
+    # ---------- per-year AIS products (encounters) ----------
     import glob as _glob
     import pandas as pd
     from .years import by_year
     years = sorted({int(os.path.splitext(f)[0].rsplit("_", 1)[1])
-                    for f in _glob.glob(os.path.join(ROOT, "eval", "tug_activity_results_*.json"))
-                    + _glob.glob(os.path.join(ROOT, "eval", "encounter_results_*.json"))})
+                    for f in _glob.glob(os.path.join(ROOT, "eval", "encounter_results_*.json"))})
     for y in years:
-        for src, dst in (("tug_activity_results.json", "activity.json"),
-                         ("encounter_validation.json", "encounter_validation.json")):
+        for src, dst in (("encounter_validation.json", "encounter_validation.json"),):
             p = by_year(os.path.join(ROOT, "eval", src), y)
             if os.path.exists(p):
                 shutil.copy(p, by_year(os.path.join(out, dst), y))
-        tug = by_year(os.path.join(ROOT, "eval", "tug_activity_by_vessel.csv"), y)
-        act = by_year(os.path.join(ROOT, "eval", "tug_activity_results.json"), y)
-        if os.path.exists(tug):
-            t = pd.read_csv(tug)
-            assist = set(json.load(open(act)).get("assist_tug_mmsi", [])) if os.path.exists(act) else set()
-            t["assist_tug"] = t.mmsi.isin(assist)
-            t["name"] = t["name"].fillna("")
-            _w(by_year(os.path.join(out, "activity_tugs.json"), y),
-               t[["mmsi", "name", "days_seen", "hours_active", "hours_assist", "hours_active_dac", "spb_share",
-                  "active_hours_annualized", "assist_tug"]].round(1).to_dict("records"))
-        mon = by_year(os.path.join(ROOT, "data", "derived", "tug_activity_monthly.csv"), y)
-        if os.path.exists(mon):
-            m = pd.read_csv(mon).groupby(["month", "region", "mode", "near_dac"]).hours.sum().reset_index()
-            _w(by_year(os.path.join(out, "activity_monthly.json"), y), m.round(2).to_dict("records"))
         enc_csv = by_year(os.path.join(ROOT, "data", "derived", "encounters.csv"), y)
         if os.path.exists(enc_csv):
             export_encounters(out, enc_csv, y)

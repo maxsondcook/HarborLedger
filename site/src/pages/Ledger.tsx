@@ -11,28 +11,14 @@ type Row = {
   closed: number; base: number; options: number; total: number; g_exopt: number | null; g_exopt_noC: number | null;
   n_mods: number; delay_flag: number;
 };
-type ModelWin = {
-  window_days: number; label: string; n_train: number; n_test: number;
-  models: Record<string, { mae: number; medae: number; mae_vs_global_median: number }>;
-  pass_preregistered: boolean; gbm_vs_global_median_gain_ci95: [number, number]; gbm_minus_persistence_mae_gain_ci95: [number, number];
-};
-type DelayRes = { window_days: number; rate_test: number; auc_gbm: number; auc_office_rate_only: number; median_final_growth_if_late: number; median_final_growth_if_not: number };
-type Model = { windows: ModelWin[]; delay: DelayRes[]; censoring: { open_availabilities: { n: number; mean_growth_so_far: number } } };
+type Summary = { closed: { n_closed: number; median_growth: number; median_growth_ci95: [number, number] }; censoring: { open_availabilities: { n: number } } };
 
 const median = (v: number[]) => { const s = [...v].sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : NaN; };
 const q = (v: number[], p: number) => { const s = [...v].sort((a, b) => a - b); return s.length ? s[Math.min(s.length - 1, Math.round(p * (s.length - 1)))] : NaN; };
-const MODEL_LABEL: Record<string, string> = {
-  global_median: "Always predict the median",
-  median_by_type: "Median by availability type",
-  persistence: "Growth so far (persistence)",
-  persistence_plus_median_remaining: "Growth so far + typical remainder",
-  gbm: "Gradient-boosted model",
-};
-
 export default function Ledger() {
   useTitle("Navy repair cost ledger");
   const led = useData<Row[]>("ledger.json");
-  const model = useData<Model>("growth_model.json");
+  const summary = useData<Summary>("ledger_summary.json");
   const yards = useData<YardIndex[]>("yards.json");
   return (
     <>
@@ -43,12 +29,12 @@ export default function Ledger() {
         <span className="mono"> (total − base − options) / (base + options)</span>. Open availabilities are still
         accruing changes, so their growth is a lower bound and they are excluded from the statistics.
       </p>
-      <Async state={led}>{(rows) => <Body rows={rows} model={model.data} names={Object.fromEntries((yards.data ?? []).map((y) => [y.slug, y.name]))} />}</Async>
+      <Async state={led}>{(rows) => <Body rows={rows} summary={summary.data} names={Object.fromEntries((yards.data ?? []).map((y) => [y.slug, y.name]))} />}</Async>
     </>
   );
 }
 
-function Body({ rows, model, names }: { rows: Row[]; model?: Model; names: Record<string, string> }) {
+function Body({ rows, summary, names }: { rows: Row[]; summary?: Summary; names: Record<string, string> }) {
   const closed = rows.filter((r) => r.closed && r.g_exopt !== null);
   const g = closed.map((r) => r.g_exopt as number);
   const byType = groupMedian(closed, (r) => r.avail_type, 8);
@@ -58,7 +44,8 @@ function Body({ rows, model, names }: { rows: Row[]; model?: Model; names: Recor
     <>
       <div className="grid">
         <Stat k="Availabilities" v={num(rows.length)} sub={`${num(closed.length)} closed · ${num(rows.length - closed.length)} open`} />
-        <Stat k="Median growth (closed)" v={pct(median(g))} sub={`middle half ${pct(q(g, 0.25))} to ${pct(q(g, 0.75))}`} />
+        <Stat k="Median growth (closed)" v={pct(median(g))}
+          sub={summary ? `95% CI ${pct(summary.closed.median_growth_ci95[0], 1)} to ${pct(summary.closed.median_growth_ci95[1], 1)} · middle half ${pct(q(g, 0.25))} to ${pct(q(g, 0.75))}` : `middle half ${pct(q(g, 0.25))} to ${pct(q(g, 0.75))}`} />
         <Stat k="90th percentile" v={pct(q(g, 0.9))} sub="one in ten grows at least this much" />
         <Stat k="California only" v={pct(median(ca))} sub={`${ca.length} closed availabilities`} />
       </div>
@@ -88,7 +75,6 @@ function Body({ rows, model, names }: { rows: Row[]; model?: Model; names: Recor
         </div>
       </div>
 
-      {model && <ModelSection model={model} />}
       <AvailTable rows={rows} />
     </>
   );
@@ -100,57 +86,6 @@ function groupMedian(rows: Row[], key: (r: Row) => string, minN: number) {
   return [...m.entries()].filter(([, v]) => v.length >= minN)
     .map(([k, v]) => ({ key: k, value: median(v), note: `${v.length} closed availabilities` }))
     .sort((a, b) => b.value - a.value);
-}
-
-function ModelSection({ model }: { model: Model }) {
-  const [w, setW] = useState(90);
-  const win = model.windows.find((x) => x.window_days === w && x.label === "g_exopt");
-  const delay = model.delay.find((d) => d.window_days === w);
-  if (!win) return null;
-  const order = ["global_median", "median_by_type", "persistence", "persistence_plus_median_remaining", "gbm"];
-  return (
-    <>
-      <h2>Can public data warn early?</h2>
-      <p className="lede">
-        Train on availabilities that started in FY{2015}–2021, test on FY2022 onward, using only contract actions dated
-        within the first {w} days. The pre-registered bar was a 15% lower error than always predicting the median.
-      </p>
-      <div className="controls">
-        <select value={w} onChange={(e) => setW(+e.target.value)} aria-label="Window">
-          <option value={90}>First 90 days</option>
-          <option value={180}>First 180 days</option>
-        </select>
-        <span className={`badge ${win.pass_preregistered ? "good" : "bad"}`}>{win.pass_preregistered ? "passes" : "misses"} the pre-registered 15% bar</span>
-        <span className="muted small">train {win.n_train} · test {win.n_test}</span>
-      </div>
-      <div className="figure">
-        <h3>Mean absolute error on the test years (lower is better)</h3>
-        <HBar rows={order.filter((k) => win.models[k]).map((k) => ({
-          key: MODEL_LABEL[k], value: win.models[k].mae,
-          note: `${pct(win.models[k].mae_vs_global_median)} vs median baseline · median error ${pct(win.models[k].medae)}`,
-        }))} fmt={(v) => v.toFixed(3)} label="Model error comparison" />
-      </div>
-      <div className="note">
-        {w === 90
-          ? `At 90 days the model's gain over the median baseline is ${pct(win.models.gbm.mae_vs_global_median)} (95% CI ${pct(win.gbm_vs_global_median_gain_ci95[0], 0)} to ${pct(win.gbm_vs_global_median_gain_ci95[1], 0)}), just short of the bar.`
-          : `At 180 days the gain is large, but almost all of it comes from growth that is already on the books: "growth so far" alone does nearly as well.`}{" "}
-        Its improvement over persistence (growth so far) has a 95% interval that includes zero. Public modification
-        histories make growth visible early; they do not yet make it forecastable beyond what is visible.
-      </div>
-      {delay && (
-        <div className="figure">
-          <h3>Schedule-slip proxy</h3>
-          <p className="cap">
-            Label: a later modification mentions an extension, period-of-performance change or late-delivery penalty
-            ({pct(delay.rate_test, 0).replace("+", "")} of test availabilities). Model AUC {delay.auc_gbm.toFixed(2)}, but
-            the contracting office's historical rate alone scores {delay.auc_office_rate_only.toFixed(2)}: much of the signal is
-            how each office words its modifications. Flagged availabilities do end with more growth
-            ({pct(delay.median_final_growth_if_late)} vs {pct(delay.median_final_growth_if_not)} median).
-          </p>
-        </div>
-      )}
-    </>
-  );
 }
 
 function AvailTable({ rows }: { rows: Row[] }) {

@@ -41,7 +41,7 @@ Task: traffic alerts whose vessels are still more than 0.25 nm apart at the firs
 | Kinematic: logistic regression on CPA and TCPA | 0.610 | 0.531 |
 | Gradient boosting on all alert-time features | 0.732 | 0.576 |
 
-Code: `harborledger/collision.py` in https://github.com/maxsondcook/HarborLedger.
+Code: `harborledger/collision.py` at tag [`encounters-v1`](https://github.com/maxsondcook/HarborLedger/tree/encounters-v1) (removed from `main` on 2026-11-28, when the project dropped forecasting).
 
 ## Schema
 

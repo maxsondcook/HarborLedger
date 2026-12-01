@@ -6,7 +6,8 @@
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA.md)
 
 **Five public maritime sources that share no common key, resolved into one graph of vessels. Every link
-records the rule that made it, a confidence, its evidence and its licence.**
+records the rule that made it, a confidence, its evidence and its licence. Two descriptive products are
+built on it: a Navy repair cost ledger and an open close-quarters encounter dataset.**
 
 **Live site:** https://maxsondcook.github.io/HarborLedger/
 
@@ -36,7 +37,7 @@ flowchart LR
   S --> B[build<br/>ID-only join rules]
   C[curated/ tables<br/>firms, ownership] --> B
   B --> G[(SQLite graph<br/>edges with confidence,<br/>method, source, licence)]
-  G --> X[Analyses<br/>repair cost ledger, encounters,<br/>collision risk, weather, fishing]
+  G --> X[Built on the graph<br/>repair cost ledger,<br/>encounter dataset]
   G --> K[check<br/>integrity rules]
   X --> E[export<br/>static JSON]
   G --> E
@@ -53,14 +54,18 @@ number, is in **[docs/RESULTS.md](docs/RESULTS.md)**.
 |---|---|---|
 | AIS → Coast Guard matching: precision on 180 records labelled by hand | 100% | 97.9 – 100% |
 | AIS → Coast Guard matching: share of 4,922 vessels auto-merged | 83.6% | 82.6 – 84.7% |
-| Collision-risk model: AUC gain over a CPA/TCPA-only baseline (trained on 2024, tested on 2025) | +0.122 | +0.117 – +0.127 (resampled by day) |
-| Navy repair cost ledger: forecast error cut vs. the overall median at day 180 | 49.9% | 40.5 – 59.9% |
+| Navy repair cost ledger: median growth beyond base award + priced options (397 closed jobs) | 8.3% | 6.9 – 9.9% |
+| Encounter dataset: straight-line alerts that came true (2025, 865,576 traffic alerts) | 57.1% | 56.3 – 58.1% (resampled by day) |
 
-What didn't work is reported too:
-- The cost model is **not** significantly better than carrying forward the growth seen so far.
+What doesn't hold up yet is reported too:
+- The 180/180 Coast Guard precision was checked on the same fields the rule uses, so it tests the implementation more than true identity.
 - The hull-extraction sample (n = 30) is too small to confirm its 95% precision target.
-- A schedule-slip label turned out to encode how each contracting office words its paperwork, so it was withdrawn.
+- Only 7 of 254 Navy hulls link to AIS: most warships' IDs are not in the public AIS feed.
 - Limitations are listed in the [build log](docs/BUILD_LOG.md#known-gaps).
+
+The project is descriptive. Earlier forecasting work (a repair-cost early-warning model, a collision-risk
+model, weather and fishing models) was removed on 2026-11-28 to keep the focus on the pipeline; it remains
+in the git history.
 
 ## Quickstart
 
@@ -68,7 +73,7 @@ Requires Python 3.13 and Node 22.
 
 ```bash
 python3 -m pip install -r requirements-dev.txt
-python3 -I -m pytest tests -q          # 61 tests; needs no raw data
+python3 -I -m pytest tests -q          # 60 tests; needs no raw data
 npm --prefix site ci && npm --prefix site run dev   # site at http://localhost:5173/HarborLedger/
 ```
 
@@ -84,14 +89,13 @@ python3 -I run.py pull-txns data/raw/usaspending/awards/navy_336611_US_ge5m_FY15
 python3 -I run.py pull-ais 2024-01-01 2025-12-31
 python3 -I run.py match-psix
 python3 -I run.py build && python3 -I run.py pull-wiki-ids   # wiki IDs need a built graph
-python3 -I run.py forecast-fetch
 ```
 
 Then rebuild everything else in dependency order with one command:
 
 ```bash
-python3 -I run.py all            # tug-activity -> build -> growth -> analyses -> export -> results -> check
-python3 -I run.py all --list     # show the 15 steps
+python3 -I run.py all            # tug-activity -> build -> growth -> encounters -> export -> results -> check
+python3 -I run.py all --list     # show the 9 steps
 python3 -I run.py all --from export
 ```
 
@@ -104,7 +108,7 @@ the database. It exits non-zero on any error. The rules and tables are documente
 
 | Path | Contents |
 |---|---|
-| `harborledger/` | Pipeline modules: sources (`usaspending`, `ais`, `psix`, `mvus`, `bridge`, `ocean`), `build`, analyses (`ledger`, `model`, `encounters`, `collision`, `weather`, `forecast`, `fishing`, `activity`), `export`, `checks`, `results` |
+| `harborledger/` | Pipeline modules: sources (`usaspending`, `ais`, `psix`, `mvus`, `bridge`), `build`, `activity` (AIS hours for `ACTIVE_IN` edges), products (`ledger`, `ledger_summary`, `encounters`, `benchmark`), `export`, `checks`, `results` |
 | `run.py` | Command-line entry point (`python3 -I run.py` lists commands) |
 | `curated/` | Hand-maintained tables: firms, UEI → firm, dated ownership, extra hulls |
 | `eval/` | Hand-labelled samples and every result file |
@@ -114,10 +118,7 @@ the database. It exits non-zero on any error. The rules and tables are documente
 
 ## Write-ups
 
-- [Collision alerts against a real-traffic baseline](docs/findings/collision-alerts-real-traffic-baseline.md)
 - [Service boats inflate near-miss counts](docs/findings/service-boats-inflate-near-miss-counts.md)
-- [Harbor tugs are busier than the inventory says](docs/findings/harbor-tugs-busier-than-inventory.md)
-- [Weather adds little to coastal trip time](docs/findings/weather-adds-little-to-coastal-trips.md)
 
 ## Data collection rules
 

@@ -15,10 +15,9 @@ Label definitions (as in the Phase 3 report):
 
 Closed: period-of-performance end at least ~90 days before the data cut-off, because
 DoD contract data is published with a ~90-day lag. Open availabilities are censored:
-their growth so far is a lower bound and they are excluded from training labels.
+their growth so far is a lower bound and they are excluded from the summary statistics.
 """
 import datetime as dt
-import math
 import re
 
 from . import hulls
@@ -131,30 +130,3 @@ def build_ledger(con):
             int(s["n_delay_kw"] + s["n_penalty_kw"] > 0), c["description"]))
     con.commit()
     return stats
-
-
-# ---- early-window features ------------------------------------------------------
-
-def window_features(actions, first, days):
-    """Features using only actions dated within `days` of the first action (no leakage)."""
-    cut = first + dt.timedelta(days=days)
-    w = [a for a in actions if _date(a["action_date"]) <= cut]
-    s = summarize(w)
-    mods = [a for a in w if not is_base(a)]
-    typ = lambda t: sum(1 for a in mods if a["action_type"] == t)
-    dollars = lambda t: sum(a["obligation"] or 0 for a in mods if a["action_type"] == t)
-    denom = (s["base"] + s["options"]) or 1.0
-    return {
-        "g_w": s["g_exopt"] or 0.0,
-        "g_w_noC": s["g_exopt_noC"] or 0.0,
-        "opt_share_w": s["options"] / (s["base"] or 1.0),
-        "n_mods_w": s["n_mods"],
-        "n_growth_kw_w": s["n_growth_kw"],
-        "n_delay_kw_w": s["n_delay_kw"],
-        "n_penalty_kw_w": s["n_penalty_kw"],
-        "n_descope_kw_w": s["n_descope_kw"],
-        "n_D_w": typ("D"), "n_B_w": typ("B"), "n_A_w": typ("A"), "n_L_w": typ("L"), "n_C_w": typ("C"),
-        "d_D_w": dollars("D") / denom, "d_B_w": dollars("B") / denom, "d_A_w": dollars("A") / denom,
-        "d_C_w": dollars("C") / denom,
-        "log_base": math.log10(max(s["base"], 1.0)),
-    }

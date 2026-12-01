@@ -3,10 +3,10 @@
     python3 -I run.py <command> [args]
 
 Rebuild everything from local raw data in dependency order (no network calls):
-    python3 -I run.py all                 # build -> growth -> analyses -> export -> check
+    python3 -I run.py all                 # build -> growth -> encounters -> export -> check
     python3 -I run.py all --list          # show the steps without running them
     python3 -I run.py all --from export   # resume from a step
-Fetch steps (pull-*, match-psix, forecast-fetch) are separate: they are throttled, cached and
+Fetch steps (pull-*, match-psix) are separate: they are throttled, cached and
 partly manual. `pull-wiki-ids` needs a built database, so on a fresh checkout run
 `build`, then `pull-wiki-ids`, then `all`.
 
@@ -19,16 +19,10 @@ Commands:
     evaluate               run the week 1-2 success tests
     pull-ais START END     download national AIS days, keep California waters
     match-psix             gated AIS -> USCG PSIX matching for CA commercial vessels
-    tug-activity [YEAR..]  AIS tug hours by mode, region and DAC proximity, per AIS year (default: all)
+    tug-activity [YEAR..]  AIS tug hours by region per AIS year (feeds the graph's ACTIVE_IN edges)
     encounters [YEAR..]    close-quarters encounters (CPA/TCPA) + validation, per AIS year (default: all)
-    weather-join [YEAR..]  hourly vessel tracks joined to nearest NOAA buoy waves and wind, per AIS year
-    weather                speed loss, coastal-leg delay model, small-craft departures, operability
-    fishing                fishing activity vs SST, fronts, chlorophyll, upwelling and sea state
-    forecast-fetch         download archived NOAA GFS-Wave forecasts for every coastal-leg departure
-    forecast-legs          GFS-Wave forecast features along the reference route for each leg's departure
     export                 write static JSON for the website to site/public/data/
-    growth                 build the availability ledger and run the weeks 3-4 growth model
-    collision              collision-risk model (train 2024, test 2025)
+    growth                 build the availability ledger and its descriptive summary
     benchmark              write the open encounter benchmark files to data/benchmark/
     results                headline results table with confidence intervals (eval/headline_results.*)
     check                  integrity checks on the graph and the site JSON (exit 1 on any error)
@@ -44,23 +38,17 @@ sys.path.insert(0, HERE)  # -I drops the script dir from sys.path; add the proje
 
 # Offline pipeline, in dependency order. Each step is a run.py command.
 PIPELINE = [
-    ("tug-activity", "AIS tug hours per year (build reads these for ACTIVE_IN edges)"),
+    ("tug-activity", "AIS activity hours per year (build reads these for ACTIVE_IN edges)"),
     ("build", "graph from raw snapshots, curated tables, PSIX matches and tug hours"),
-    ("growth", "availability ledger and growth model (needs build)"),
+    ("growth", "availability ledger and descriptive summary (needs build)"),
     ("evaluate", "hull-extraction success tests (needs build)"),
     ("encounters", "close-quarters encounters and validation per year"),
-    ("weather-join", "vessel-hours joined to NOAA buoys per year"),
-    ("weather", "speed loss, small craft; writes the coastal legs (needs weather-join)"),
-    ("forecast-legs", "GFS-Wave features per coastal leg (needs weather + cached forecasts)"),
-    ("weather-final", "re-run weather so the leg model uses the fresh forecast features"),
-    ("fishing", "fishing vs ocean conditions"),
-    ("collision", "collision-risk model (needs encounters)"),
-    ("benchmark", "open encounter benchmark files (needs collision)"),
-    ("export", "site JSON (needs build, growth and the analyses)"),
+    ("benchmark", "open encounter benchmark files (needs encounters)"),
+    ("export", "site JSON (needs build, growth and encounters)"),
     ("results", "headline results table with CIs (needs the eval outputs)"),
     ("check", "integrity checks on the graph and site JSON"),
 ]
-ALIASES = {"weather-final": "weather"}
+ALIASES = {}
 
 
 def run_all(args):
@@ -135,35 +123,6 @@ def main(argv):
             print(f"== encounters {y}", flush=True)
             encounters.run(y, log=lambda s: print(s, flush=True))
             print(encounters.validate(y), flush=True)
-    elif cmd == "weather-join":
-        from harborledger import weather, years
-        for y in ([int(a) for a in args] or years.years_available()):
-            print(f"== vessel-hours + sea conditions {y}", flush=True)
-            weather.run(y)
-    elif cmd == "weather":
-        from harborledger import weather
-        r = weather.analyze()
-        print({k: r[k] for k in ("coverage", "legs")}, r["leg_model"]["mae_hours"], flush=True)
-    elif cmd == "fishing":
-        from harborledger import fishing
-        r = fishing.run()
-        print(r["models"], r["auc_gain_from_ocean_ci95"], flush=True)
-    elif cmd == "forecast-fetch":
-        import pandas as pd
-        from harborledger import forecast as fc
-        legs = pd.read_parquet(os.path.join(HERE, "data", "derived", "coastal_legs.parquet"))
-        fc.fetch_cycles([fc.cycle_for(t) for t in legs.depart], log=lambda s: print(s, flush=True))
-    elif cmd == "forecast-legs":
-        import pandas as pd
-        from harborledger import forecast as fc, weather
-        legs = pd.read_parquet(os.path.join(HERE, "data", "derived", "coastal_legs.parquet"))
-        v = pd.concat([pd.read_parquet(os.path.join(HERE, "data", "derived", f"vessel_hours_conditions_{y}.parquet"))
-                       for y in (2024, 2025)])
-        route = fc.reference_route(weather.open_water_big(v))
-        route.to_csv(os.path.join(HERE, "eval", "reference_route.csv"), index=False)
-        out = fc.leg_features(legs, route)
-        out.to_parquet(os.path.join(HERE, "data", "derived", "coastal_legs_forecast.parquet"), index=False)
-        print(len(out), "legs;", int((out.fc_steps > 0).sum()), "with forecasts", flush=True)
     elif cmd == "pull-wiki-ids":
         from harborledger import bridge, db
         con = db.connect()
@@ -172,12 +131,8 @@ def main(argv):
         from harborledger import export
         export.export()
     elif cmd == "growth":
-        from harborledger import model
-        model.run()
-    elif cmd == "collision":
-        from harborledger import collision
-        r = collision.run()
-        print({m["model"]: m["auc"] for m in r["models"]}, flush=True)
+        from harborledger import ledger_summary
+        ledger_summary.run()
     elif cmd == "benchmark":
         from harborledger import benchmark
         benchmark.build()
