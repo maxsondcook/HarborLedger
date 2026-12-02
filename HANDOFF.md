@@ -1,31 +1,37 @@
-# Handoff (2026-11-07)
+# Handoff (2026-12-01)
 
 ## State
-- **Live:** https://maxsondcook.github.io/HarborLedger/ (GitHub Pages, deployed by `.github/workflows/deploy.yml` on pushes that touch `site/**`).
-- **Repo:** https://github.com/maxsondcook/HarborLedger is public. It was recreated with a fresh single-commit history so the research notes never became public. The old history is kept locally on branch `archive/pre-public` (never pushed).
-- **Research notes** live outside the repo at `~/Desktop/HarborLedger research`.
-- **Data:** all of 2024 and 2025 California AIS is processed (2024 from MarineCadastre GeoParquet, 2025 from the daily `csv.zst` files; `ais.py` handles both). Per-year outputs use `harborledger/years.py`, and the site has a year selector on Harbor activity and Encounters. Large raw files and the `data/derived/` outputs are local and gitignored; rebuild them with the run commands in the README.
-- **Analyses done:**
-  - Graph: 10,070 vessels, 8,689 edges; Coast Guard matching 4,117 of 4,922 (180/180 held-out precision).
-  - Tug hours vs the POLA inventory, both years.
-  - Encounters: alert precision 56.8% (2024) / 57.1% (2025); validation 90.2% / 91.2%.
-  - Collision-risk model (`collision.py`): train 2024, test 2025. AUC 0.732 against 0.610 for the kinematic baseline.
-  - Weather (`weather.py`, `forecast.py`): speed loss in head seas; coastal-leg trip time; archived GFS-Wave forecasts cut MAE by 0.22 h (observed conditions: 0.52 h). A Pillow-based JPEG2000 GRIB2 decoder is used because eccodes wheels need macOS 15.
-  - Fishing vs ocean data (`fishing.py`): AUC 0.922 → 0.944.
-- **Write-ups:** four findings in `docs/findings/`; `docs/CASE_STUDY.md` has the results and résumé bullets.
-- **Benchmark release:** https://github.com/maxsondcook/HarborLedger/releases/tag/encounters-v1 holds the 27 benchmark files (24 monthly alert Parquets, scenario tracks, data card, SHA256SUMS). They were uploaded on 2026-11-07 with the GitHub CLI and checked by downloading them again (all checksums match).
-  - The released data card must stay byte-identical to its `SHA256SUMS` entry. So the release link is added only to the docs copy (`docs/benchmark/README.md`), not to `benchmark.py`'s generator.
-  - `gh` is not installed; it was run from the session scratchpad and has since been logged out.
-- **Zenodo:** the same 27 files are published as a dataset, DOI 10.5281/zenodo.24047861 (all-versions DOI 10.5281/zenodo.24047860), record https://zenodo.org/records/24047861, CC BY 4.0. Uploaded by the user through the web form; sizes and MD5s were checked against the local files before publishing. A new version should go through "New version" on that record.
-- **Lessons-learned audit (2026-11-10):** checked against `~/Desktop/Crossr/lessons-learned.md`. No block bypass, no SSL changes, no secrets or research in pushed history, no third-party data the terms forbid. Added `docs/data-sources.md` (register), a shared honest `USER_AGENT`, `tests/test_fetch_policy.py`, and collection rules in `CLAUDE.md`. Open items: ERDDAP robots.txt judgement call (email erd.data@noaa.gov if it matters); OEHHA conditions of use not read (CAPTCHA).
-- **Site restructure (2026-11-19):** Home is now "One ship, many records" (picker of 25 showcase vessels, record-by-record joins, 2025 track on a Natural Earth coastline, funnel 514.8M raw records -> 5,242 vessels, findings as joins). `/data` Data engineering replaces Methods. New: `bridge.py` (7 Navy supply ships linked to AIS on infobox IMO+MMSI, 0 conflicts; 147 hulls' IDs not in the commercial AIS set), `trace.py`, `basemap.py`, `tests/test_bridge.py`.
-- **Deploy Actions** are pinned by SHA to their Node 24 majors (checkout v6, setup-node v6, configure-pages v6, upload-pages-artifact v5, deploy-pages v5).
+- **Live:** https://maxsondcook.github.io/HarborLedger/ (GitHub Pages, deployed by `.github/workflows/deploy.yml`
+  on pushes that touch `site/**`). **Repo:** https://github.com/maxsondcook/HarborLedger (public, one `main`
+  branch; `archive/pre-public` is local only and must never be pushed).
+- **Ready for applications (SMART, LLNL, BA/MS).** README rewritten for non-specialist readers; résumé bullets
+  and experience blurb were drafted in the session (numbers below).
+- **Scope:** data engineering only, descriptive only. The vessel graph plus two products: the Navy repair cost
+  ledger (framed as maintenance planning) and the close-quarters encounter dataset (Zenodo DOI
+  10.5281/zenodo.24047861). Forecasting, weather, fishing and tug-hours analyses were removed (code at tag
+  `encounters-v1`).
+- **Responsible use:** no Navy ship movements or close passes, only finished contracts and repair periods,
+  no nuclear-hull pages, personal names removed from contract text (tested), plain-English site text.
+- **Verified 2026-12-01:** `run.py all` from raw data passes all 10 steps (40.6 min) and reproduces the
+  committed outputs; 76 tests and `run.py check` pass; CI and the Pages deploy are green on the latest push.
+
+## Headline numbers (all in docs/RESULTS.md with CIs)
+- 514.8M raw records -> 5,278 ships (4,124 in two or more sources); 5,934 matches tested.
+- AIS -> Coast Guard: 84% of 4,922 commercial ships matched; 180/180 hand-checked correct.
+- Independent field check on all 4,117 matches (flag, type, length; fields no rule uses): 98.7% with no
+  unexplained disagreement; it found and fixed 20 wrong register links (number collision).
+- Hull extraction: seven fix-and-re-test rounds on blind AI-labelled samples; last four pooled 506/510
+  (99.2%, CI 98.0-99.7%); recall about 77% (later samples skewed hard).
+- Ledger: 413 finished repair periods, typical growth 8.5% (CI 6.9-9.9%), 71% grow, top 10% grow 47%+.
 
 ## Decided
-- Portfolio piece for employers, public data only, public website (React). The encounter dataset is in scope.
-- Commits keep the NYU email (user's choice).
-- Success tests are set before running; failures are reported, not tuned away.
+- Success targets are set before testing; failures are reported, not tuned away.
+- AI labels are always called AI labels; corrections go in `eval/hullcheck_<seed>_adjudication.csv`.
+- No outside reviewers or advisors are named in the project (user's choice).
 
-## Possible next steps
-1. Outreach: send the collision write-up and benchmark to autonomy and port practitioners; post the findings.
-2. Optional: the MARAD U.S.-flag fleet sheet (manual download); a second hand-labeller for the hull samples; a higher-rate AIS source for encounters.
+## Open (needs people, not code)
+- No second human labeller has checked any sample.
+- Remaining hull misses are ambiguous (e.g. "791 DELAWARE" with no class, "ROOSEVELT" with no prefix).
+- 54 field-check disagreements (mostly wrong AIS type codes) are listed for review in
+  `eval/field_check_disagreements.csv`.
+- Only 33 unchecked contracts with a predicted hull remain, so further blind hull samples would be unfair.
